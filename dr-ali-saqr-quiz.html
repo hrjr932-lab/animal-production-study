@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=390, initial-scale=1">
+<title>Dr. Ali Saqr — Animal Production Quiz</title><style>
+html, body, #root { margin: 0; min-height: 100%; }
+body { background: var(--ds-page); }
+.file-nav { display: flex; flex-wrap: wrap; gap: 20px; border-bottom: 1px solid var(--ds-hairline); }
+.file-nav a { padding: 10px 0; color: var(--ds-ink-2); text-decoration: none; }
+.file-nav a[aria-current="page"] { color: var(--ds-ink); box-shadow: inset 0 -1px 0 var(--ds-ink); }
+@media (max-width: 600px) { .file-nav a { display: inline-flex; align-items: center; min-height: 44px; } }
+
+/* ===== pr-* ===== */
+.pr-gloss { margin: 4px 0 10px; }
+.pr-glossbtn { font: inherit; font-size: 13.5px; padding: 9px 12px; min-height: 40px; border-radius: 8px; border: 1px solid var(--ds-hairline); background: transparent; color: var(--ds-ink-2); cursor: pointer; }
+.pr-glosslist { margin-top: 8px; border: 1px solid var(--ds-hairline); border-radius: 10px; padding: 6px 10px; }
+.pr-glossrow { display: flex; flex-direction: column; gap: 2px; padding: 7px 0; border-bottom: 1px solid var(--ds-hairline); font-size: 13.5px; }
+.pr-glossrow:last-child { border-bottom: 0; }
+.pr-glossrow span[dir="ltr"] { font-family: ui-monospace, Menlo, Consolas, monospace; color: #79c0ff; }
+.pr-block { margin: 18px 0 6px; }
+.pr-block h3, .pr-quiz h3 { font-size: 16px; margin: 0 0 10px; color: #1a1a1a; }
+.pr-cards { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 560px) { .pr-cards { grid-template-columns: 1fr 1fr; } }
+.pr-card { border: 1px solid var(--ds-hairline); border-radius: 10px; padding: 10px 12px; }
+.pr-cv { color: #8a5a00; font-size: 16px; font-weight: 700; line-height: 1.5; }
+.pr-cl { font-size: 13.5px; margin-top: 2px; color: #1a1a1a; }
+.pr-cs { font-size: 11.5px; color: #5a6572; margin-top: 4px; }
+.pr-defcard { border: 1px solid var(--ds-hairline); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+.pr-term { font-family: ui-monospace, Menlo, Consolas, monospace; color: #1f4e79; font-size: 14px; }
+.pr-dtext { font-size: 13.5px; margin-top: 4px; color: #1a1a1a; }
+.pr-quiz { margin: 20px 0 8px; }
+.pr-qhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.pr-modes { display: flex; gap: 6px; }
+.pr-modes button { font: inherit; font-size: 13px; padding: 7px 10px; min-height: 38px; border-radius: 8px; border: 1px solid var(--ds-hairline); background: transparent; color: var(--ds-ink-2); cursor: pointer; }
+.pr-modes button[aria-pressed="true"] { border-color: var(--ds-ink); color: var(--ds-ink); font-weight: 600; }
+.pr-note { font-size: 12.5px; color: var(--ds-ink-2); margin: 6px 0 10px; }
+.pr-score { display: flex; gap: 14px; font-size: 12.5px; color: var(--ds-ink-2); margin-bottom: 10px; flex-wrap: wrap; }
+.pr-score .ok { color: #2f9e44; }
+.pr-score .bad { color: #e03131; }
+.pr-q { border: 1px solid var(--ds-hairline); border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+.pr-q.is-neg { border-color: #f0b429; box-shadow: inset 3px 0 0 #f0b429; }
+.pr-qtop { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--ds-ink-2); }
+.pr-qn { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; border-radius: 999px; background: var(--ds-hairline); font-size: 11px; }
+.pr-qt { border: 1px solid var(--ds-hairline); border-radius: 999px; padding: 1px 8px; }
+.pr-neg { background: #f0b429; color: #1a1a1a; border-radius: 999px; padding: 1px 8px; font-weight: 700; }
+.pr-qen { font-size: 14.5px; line-height: 1.5; margin: 8px 0; font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--ds-ink); }
+.pr-tr { margin-bottom: 8px; }
+.pr-trbtn { font: inherit; font-size: 12px; padding: 5px 9px; min-height: 32px; border-radius: 999px; border: 1px dashed var(--ds-hairline); background: transparent; color: var(--ds-ink-2); cursor: pointer; }
+.pr-trar { margin-top: 8px; font-size: 13.5px; border-right: 2px solid var(--ds-hairline); padding-right: 10px; }
+.pr-tropts { margin: 6px 0 0; padding-inline-start: 18px; font-size: 13px; }
+.pr-opts { display: grid; gap: 7px; }
+.pr-opt { display: flex; gap: 9px; align-items: flex-start; text-align: right; font: inherit; font-size: 13.5px; padding: 9px 11px; min-height: 44px; border-radius: 9px; border: 1px solid var(--ds-hairline); background: transparent; color: var(--ds-ink); cursor: pointer; }
+.pr-opt b { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--ds-ink-2); }
+.pr-opt span { font-family: ui-monospace, Menlo, Consolas, monospace; }
+.pr-opt.picked { border-color: var(--ds-ink); }
+.pr-opt.good { border-color: #2f9e44; background: rgba(47,158,68,.12); }
+.pr-opt.bad { border-color: #e03131; background: rgba(224,49,49,.12); }
+.pr-def textarea { width: 100%; font: inherit; font-size: 13.5px; padding: 9px; border-radius: 9px; border: 1px solid var(--ds-hairline); background: transparent; color: var(--ds-ink); }
+.pr-model { margin-top: 8px; font-size: 13.5px; }
+.pr-model span { font-family: ui-monospace, Menlo, Consolas, monospace; color: #2f9e44; }
+.pr-selfcheck { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: 12.5px; }
+.pr-selfcheck button { font: inherit; font-size: 12.5px; padding: 6px 12px; min-height: 34px; border-radius: 8px; border: 1px solid var(--ds-hairline); background: transparent; color: var(--ds-ink); cursor: pointer; }
+.pr-selfcheck button[aria-pressed="true"] { border-color: var(--ds-ink); font-weight: 700; }
+.pr-src { margin-top: 10px; border-top: 1px dashed var(--ds-hairline); padding-top: 8px; font-size: 12.5px; color: var(--ds-ink-2); }
+.pr-note2 { margin-bottom: 5px; }
+.pr-srcline span { color: var(--ds-ink); }
+.pr-submit, .pr-restart { font: inherit; font-size: 14px; padding: 11px 16px; min-height: 44px; border-radius: 10px; border: 1px solid var(--ds-ink); background: var(--ds-ink); color: var(--ds-page); cursor: pointer; margin: 8px 0; }
+.pr-restart { background: transparent; color: var(--ds-ink); }
+.pr-result { border: 1px solid var(--ds-hairline); border-radius: 10px; padding: 12px; font-size: 13.5px; }
+.pr-wronglist { padding-inline-start: 18px; }
+.pr-wronglist li { margin: 8px 0; }
+
+/* ===== بلوك «إزاي تتحل» ===== */
+.pr-solve { border: 1px solid #f0b42955; background: rgba(240,180,41,.06); border-radius: 12px; padding: 12px; margin: -4px 0 16px; color: #e6edf3; }
+.pr-solhead { font-weight: 800; font-size: 14px; color: #f0b429; margin-bottom: 8px; }
+.pr-diff { font-size: 13.5px; line-height: 1.75; margin-bottom: 10px; }
+.pr-sq { border: 1px solid #30363d; border-radius: 10px; padding: 10px; background: #0d1117; color: #e6edf3; }
+.pr-sqen { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13.5px; line-height: 1.5; }
+.pr-sqar { font-size: 12.5px; color: #8d9bad; margin-top: 4px; }
+.pr-optsl { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.pr-optsl li { border: 1px solid #30363d; border-radius: 8px; padding: 7px 9px; font-size: 13px; color: #e6edf3; }
+.pr-optsl li.ok { border-color: #2f9e44; background: rgba(47,158,68,.08); }
+.pr-ol { font-family: ui-monospace, Menlo, Consolas, monospace; display: block; }
+.pr-why { display: block; font-size: 12px; color: #8d9bad; margin-top: 3px; }
+.pr-optsl li.ok .pr-why { color: #1f7a33; }
+.pr-reword { margin-top: 10px; font-size: 13px; line-height: 1.7; }
+
+/* ===== مراجعة فصول د.أنور ===== */
+.rv-nav{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;border-bottom:1px solid #24344a;position:sticky;top:0;background:#0b1220;z-index:5}
+.rv-nav button{flex:0 0 auto;border:1px solid #2b3f5c;background:#111c2e;color:#cfe0f5;border-radius:9px;padding:6px 10px;font-size:13px;font-family:inherit}
+.rv-nav button[aria-pressed="true"]{background:#1d4ed8;border-color:#3b82f6;color:#fff;font-weight:700}
+.rv-hero,.rv-brain,.rv-ch{padding:12px 12px 24px}
+.rv-hero h2,.rv-brain h2,.rv-ch h2{font-size:18px;color:#ffd98a;margin:6px 0 10px}
+.rv-hero ol{margin:0;padding-inline-start:20px}
+.rv-hero li{font-size:14px;line-height:2;color:#dbe7f5;margin-bottom:8px}
+.rv-note{font-size:12.5px;color:#93a1b3;line-height:1.9;margin:0 0 12px}
+.rv-bpt{display:flex;gap:9px;align-items:flex-start;background:#111c2e;border:1px solid #24344a;border-radius:11px;padding:9px 10px;margin-bottom:8px}
+.rv-bn{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#1d4ed8;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
+.rv-bt{font-size:13.5px;line-height:1.95;color:#e6eefb}
+.rv-bx{font-size:11.5px;color:#8fb4e0;margin-top:4px;direction:ltr;text-align:right}
+.rv-chhead{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.rv-chnum{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:#1d4ed8;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:16px}
+.rv-chhead h2{font-size:17px;margin:0;color:#ffd98a}
+.rv-chsub{font-size:11.5px;color:#8fb4e0;margin:3px 0 0}
+.rv-sec{margin:16px 0 6px}
+.rv-sec h3{font-size:14px;color:#7dd3fc;margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid #1e2c42}
+.rv-pt{background:#0f1a2b;border:1px solid #1e2c42;border-radius:10px;padding:8px 10px;margin-bottom:7px}
+.rv-pt.hot{border-color:#3b5b8c;background:#101f34}
+.rv-pttop{display:flex;gap:6px;align-items:center;margin-bottom:5px;flex-wrap:wrap}
+.rv-tag{font-size:10.5px;border-radius:6px;padding:1px 6px;border:1px solid;line-height:1.7}
+.rv-tag.mcq{color:#7dd3fc;border-color:#2b5b7d;background:#0c2333}
+.rv-tag.fill{color:#fbbf24;border-color:#7a5a17;background:#2a210c}
+.rv-tag.def{color:#a7f3d0;border-color:#1f6b52;background:#0c2a22}
+.rv-hot{font-size:10px;color:#fca5a5;border:1px solid #7f1d1d;background:#2a0f12;border-radius:6px;padding:1px 6px}
+.rv-ptt{font-size:13.5px;line-height:1.95;color:#e6eefb}
+.rv-ptq{margin-top:6px;font-size:11.5px;line-height:1.8;color:#9fc0e8;background:#0a1524;border-inline-start:3px solid #1d4ed8;border-radius:6px;padding:5px 8px;text-align:left}
+.rv-nums{margin:0;padding-inline-start:18px}
+.rv-nums li{font-size:13px;line-height:1.95;color:#f0d9a8;margin-bottom:5px}
+.rv-confs{display:flex;flex-direction:column;gap:8px}
+.rv-conf{background:#111c2e;border:1px solid #24344a;border-radius:11px;padding:9px 10px}
+.rv-confpair{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:#93c5fd;margin-bottom:5px}
+.rv-confpair b{color:#64748b;font-size:10.5px;font-weight:400}
+.rv-confd{font-size:13px;line-height:1.95;color:#e6eefb}
+
+body{margin:0;background:#0b1220;color:#e6eefb;font-family:-apple-system,"SF Arabic","Segoe UI",Tahoma,sans-serif}
+.wrap{max-width:390px;margin:0 auto;padding-bottom:30px}
+.hd{padding:14px 12px 6px}
+.hd h1{font-size:19px;margin:0 0 4px;color:#ffd98a}
+.hd p{font-size:12px;color:#93a1b3;margin:0}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;border-bottom:1px solid #24344a;position:sticky;top:0;background:#0b1220;z-index:5}
+.nav button{flex:0 0 auto;border:1px solid #2b3f5c;background:#111c2e;color:#cfe0f5;border-radius:9px;padding:6px 10px;font-size:13px;font-family:inherit}
+.nav button[aria-pressed="true"]{background:#1d4ed8;border-color:#3b82f6;color:#fff;font-weight:700}
+.ft{padding:14px 12px;font-size:11px;color:#5b7089;line-height:1.9}
+.ex-head{padding:12px 12px 0}
+.ex-head h2{font-size:17px;color:#ffd98a;margin:0 0 8px}
+.ex-modes{display:flex;gap:8px;margin-bottom:8px}
+.ex-modes button{flex:1;border:1px solid #2b3f5c;background:#111c2e;color:#cfe0f5;border-radius:9px;padding:8px;font-family:inherit;font-size:13px}
+.ex-modes button[aria-pressed="true"]{background:#1d4ed8;border-color:#3b82f6;color:#fff;font-weight:700}
+.ex-status{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:#9fc0e8;padding:6px 0}
+.ex-list{padding:8px 12px}
+.ex-q{background:#0f1a2b;border:1px solid #1e2c42;border-radius:11px;padding:10px;margin-bottom:10px}
+.ex-q.is-neg{border-color:#7f1d1d}
+.ex-qtop{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.ex-n{width:22px;height:22px;border-radius:50%;background:#1d4ed8;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.ex-meta{font-size:10.5px;color:#8fb4e0}
+.ex-flag{margin-inline-start:auto;background:none;border:1px solid #2b3f5c;color:#fbbf24;border-radius:7px;padding:1px 7px;font-size:13px}
+.ex-qen{font-size:13px;line-height:1.85;color:#e6eefb;direction:ltr;text-align:left;margin-bottom:6px}
+.ex-why{margin-top:7px;font-size:12px;line-height:1.9;color:#a7f3d0;background:#0c2a22;border-radius:7px;padding:6px 8px}
+.ex-nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:5px;padding:0 12px 10px}
+.ex-cell{border:1px solid #24344a;background:#111c2e;color:#9fc0e8;border-radius:7px;padding:6px 0;font-size:11px;font-family:inherit}
+.ex-cell.done{background:#14304a;color:#dbeafe;border-color:#2b5b7d}
+.ex-cell.flag{outline:2px solid #b45309}
+.ex-submit{margin:0 12px 12px;width:calc(100% - 24px);border:0;border-radius:10px;background:#1d4ed8;color:#fff;font-weight:700;padding:11px;font-family:inherit;font-size:14px}
+.ex-result{padding:0 12px 12px}
+.ex-score{font-size:16px;color:#a7f3d0;font-weight:700;margin-bottom:6px}
+
+/* ===== قسم الأسئلة LTR ===== */
+.ex-list,.ex-q,.ex-qtop,.ex-nav,.ex-status{direction:ltr;text-align:left}
+.ex-q .ex-qen{direction:ltr;text-align:left}
+.ex-q .pr-opt{display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;text-align:left;direction:ltr}
+.ex-q .pr-opt b{flex:0 0 auto;margin:0 6px 0 0;text-align:left}
+.ex-q .pr-opt span{flex:1 1 auto;text-align:left;direction:ltr}
+.ex-q .pr-trbtn{align-self:flex-start;margin:4px 0}
+.ex-q .ex-why,.ex-q .pr-trar{direction:rtl;text-align:right}
+.ex-q .ex-meta{direction:rtl}
+.ex-nav .ex-cell{direction:ltr}
+
+/* ===== خطوط مريحة في قسم الأسئلة ===== */
+.ex-q .pr-opts{gap:10px}
+.ex-q .pr-opt{font-family:-apple-system,"SF Arabic","Segoe UI",Tahoma,Arial,sans-serif;font-size:17.5px;line-height:1.85;font-weight:400;letter-spacing:0;padding:13px 14px;min-height:52px}
+.ex-q .pr-opt b{font-family:inherit;font-weight:600;font-size:17px;color:#cfe0f5;margin:0 8px 0 0}
+.ex-q .pr-opt span{font-family:inherit;font-weight:400;letter-spacing:0;line-height:1.85}
+.ex-q .ex-qen{font-size:17px;line-height:1.8;font-weight:500}
+.ex-q .ex-why{font-family:-apple-system,"SF Arabic","Segoe UI",Tahoma,Arial,sans-serif;font-size:16px;line-height:2.05;font-weight:400;letter-spacing:0;padding:10px 12px}
+.ex-q .pr-trar{font-family:-apple-system,"SF Arabic","Segoe UI",Tahoma,Arial,sans-serif;font-size:16px;line-height:2;font-weight:400}
+.ex-q .pr-trbtn{font-size:13.5px;font-weight:500}
+
+.ex-modes button.ex-mix{flex:0 0 auto;padding:8px 14px;background:#0f2a44;border-color:#2b6cb0;color:#9fd0ff;font-weight:700}
+.shuf-badge{display:none;font-size:12px;padding:3px 9px;border-radius:999px;background:#1e3a5f;color:#9fd0ff;border:1px solid #2b6cb0;margin-bottom:8px}
+.shuf-badge.on{display:inline-block}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(10px);background:#1d4ed8;color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;transition:opacity .18s,transform .18s;pointer-events:none;z-index:999;max-width:86vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+body{margin:0;background:#0b1220;color:#e6eefb;font-family:-apple-system,"SF Arabic","Segoe UI",Tahoma,sans-serif}
+.ex-mix{background:#0f2a44;border:1px solid #2b6cb0;color:#9fd0ff;border-radius:9px;padding:7px 14px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.qa-mark{display:flex;gap:8px;margin-top:8px}
+.qa-mark .ex-mix{flex:1}
+.wrap{max-width:390px;margin:0 auto;padding-bottom:30px}
+.hd{padding:14px 12px 6px}.hd h1{font-size:19px;margin:0 0 4px;color:#ffd98a}.hd p{font-size:12px;color:#93a1b3;margin:0}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;border-bottom:1px solid #24344a;position:sticky;top:0;background:#0b1220;z-index:5}
+.nav button{flex:0 0 auto;border:1px solid #2b3f5c;background:#111c2e;color:#cfe0f5;border-radius:9px;padding:6px 10px;font-size:13px;font-family:inherit}
+.nav button[aria-pressed="true"]{background:#1d4ed8;border-color:#3b82f6;color:#fff;font-weight:700}
+.ex-head{padding:12px 12px 0}.ex-head h2{font-size:17px;color:#ffd98a;margin:0 0 6px}
+.ex-modes{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.ex-modes button.ex-mix{flex:0 0 auto;padding:8px 14px;background:#0f2a44;border-color:#2b6cb0;color:#9fd0ff;font-weight:700}
+.shuf-badge{display:none;font-size:12px;padding:3px 9px;border-radius:999px;background:#1e3a5f;color:#9fd0ff;border:1px solid #2b6cb0;margin-bottom:8px}
+.shuf-badge.on{display:inline-block}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(10px);background:#1d4ed8;color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;transition:opacity .18s,transform .18s;pointer-events:none;z-index:999;max-width:86vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.ex-modes button{flex:1;border:1px solid #2b3f5c;background:#111c2e;color:#cfe0f5;border-radius:9px;padding:8px;font-family:inherit;font-size:13px}
+.ex-modes button[aria-pressed="true"]{background:#1d4ed8;border-color:#3b82f6;color:#fff;font-weight:700}
+.ex-status{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:#9fc0e8;padding:6px 0}
+.ex-list{padding:8px 12px}
+.ex-q{background:#0f1a2b;border:1px solid #1e2c42;border-radius:11px;padding:10px;margin-bottom:10px;direction:ltr;text-align:left}
+.ex-qtop{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.ex-n{width:22px;height:22px;border-radius:50%;background:#1d4ed8;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.ex-badge{font-size:10px;border-radius:6px;padding:1px 6px;border:1px solid}
+.ex-badge.warn{color:#fbbf24;border-color:#7a5a17;background:#2a210c}
+.ex-badge.out{color:#fca5a5;border-color:#7f1d1d;background:#2a0f12}
+.ex-flag{margin-inline-start:auto;background:none;border:1px solid #2b3f5c;color:#fbbf24;border-radius:7px;padding:1px 7px;font-size:13px}
+.ex-qen{font-size:17px;line-height:1.8;font-weight:500;margin-bottom:6px}
+.pr-opts{display:grid;gap:10px;margin-top:6px}
+.pr-opt{display:flex;flex-direction:row;gap:8px;align-items:flex-start;text-align:left;direction:ltr;font-family:-apple-system,"SF Arabic","Segoe UI",Tahoma,sans-serif;font-size:17.5px;line-height:1.85;padding:13px 14px;min-height:52px;border-radius:10px;border:1px solid #24344a;background:transparent;color:#e6eefb;cursor:pointer}
+.pr-opt b{font-weight:600;font-size:17px;color:#cfe0f5;flex:0 0 auto}
+.pr-opt span{flex:1 1 auto}
+.pr-opt.picked{border-color:#93c5fd}
+.pr-opt.good{border-color:#2f9e44;background:rgba(47,158,68,.12)}
+.pr-opt.bad{border-color:#e03131;background:rgba(224,49,49,.12)}
+.pr-trbtn{align-self:flex-start;margin:6px 0;border:1px solid #2b3f5c;background:#111c2e;color:#9fc0e8;border-radius:7px;padding:4px 9px;font-size:13px;font-family:inherit}
+.pr-trar{font-size:16px;line-height:2;direction:rtl;unicode-bidi:plaintext;text-align:right;color:#cfe0f5;background:#0a1524;border-radius:8px;padding:8px 10px;margin-bottom:6px}
+.ex-why{margin-top:8px;font-size:16px;line-height:1.95;direction:rtl;text-align:right;color:#a7f3d0;background:#0c2a22;border-radius:8px;padding:10px 12px}.wy-row{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.wy-lbl{color:#6ee7b7;white-space:nowrap;font-size:15px}.wy-val{flex:1;min-width:0;direction:ltr;text-align:left;unicode-bidi:isolate;color:#d9fbe8}.wy-note{margin-top:6px;direction:rtl;text-align:right;unicode-bidi:plaintext;color:#a7f3d0}
+.ex-nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:5px;padding:0 12px 10px;direction:ltr}
+.ex-cell{border:1px solid #24344a;background:#111c2e;color:#9fc0e8;border-radius:7px;padding:6px 0;font-size:11px;font-family:inherit}
+.ex-cell.done{background:#14304a;color:#dbeafe;border-color:#2b5b7d}
+.ex-cell.flag{outline:2px solid #b45309}
+.ex-submit{margin:0 12px 12px;width:calc(100% - 24px);border:0;border-radius:10px;background:#1d4ed8;color:#fff;font-weight:700;padding:11px;font-family:inherit;font-size:14px}
+.ex-result{padding:0 12px 12px}.ex-score{font-size:16px;color:#a7f3d0;font-weight:700;margin-bottom:6px}
+.rv-note{font-size:12.5px;color:#93a1b3;line-height:1.9;margin:0 0 12px;padding:0 12px}
+</style></head><body><div class="wrap">
+<header class="hd"><h1>Dr. Ali Saqr — Animal Production</h1><p>٢٤ اختياري · ٢٤ عبارة · ٤٦ سؤال وجواب</p></header>
+<nav class="nav" id="nav"></nav><main id="view"></main></div><script>
+const DB={"sections":[{"id":"mcq","title":"اختياري — Q/Choose","sub":"١٩ سؤال","items":[{"q":".....................is the occurrence of differences among individuals of the same species.","opts":["Heredity","Trait","Genetics","Variation"],"ans":3,"ar":"حدوث اختلافات بين أفراد النوع الواحد اسمه:","wans":"Variation","wcorr":null,"wnote":"المصدر: سلايدات الفصول","out":false},{"q":"If Hardy-Weinberg equilibrium can be assumed , the frequency of homozygotes recessive among all individuals is given by..........","opts":["2pq","p2","q2","p2 + 2pq + q2"],"ans":2,"ar":"لو افترضنا توازن هاردي-فاينبرغ، تكرار الهوموزيجوت المتنحي بين كل الأفراد بيتساوي q².","wans":"q2","wcorr":null,"wnote":"المصدر: Ch1 ص17 (قانون H-W: p² + 2pq + q²، والهوموزيجوت المتنحي = q²)","out":false},{"q":"An individual is a..........relative of his great grand parents.","opts":["direct","non-direct","correlated","collateral"],"ans":0,"ar":"الفرد بيبقى قريب مباشر (direct) لأبوه وجدوده وأجداد أجداده.","wans":"direct","wcorr":null,"wnote":"المصدر: Ch4 ص3 (An individual is a direct relative of his or her parents, grandparents, great grandparents)","out":false},{"q":"The combination of these 2 procedures,............accompanied by effective........is powerful tool for genetic improvement.","opts":["a System of mating _hybrid vigour","a System of mating _Selection","Selection _ hybrid vigour","inbreeding _ selection"],"ans":1,"ar":"الاجتماع بين نظام تزاوج معين وselection فعّال هو أداة قوية للتحسين الوراثي.","wans":"a System of mating _Selection","wcorr":null,"wnote":"المصدر: Ch4 ص2 (a system of mating accompanied by effective selection)","out":false},{"q":"Inbreeding should be used for the population of........","opts":["live stock","population","seed stock","herd"],"ans":2,"ar":"ال inbreeding المفروض يستخدم في population ال seed stock (قطعان التربية).","wans":"seed stock","wcorr":null,"wnote":"المصدر: Ch4 ص8 (Inbreeding should be used only for the production of seed stock)","out":false},{"q":".............. refers to in describing how animal has performed.","opts":["measurable trait","Genotype","observable trait","Appearance"],"ans":0,"ar":"ال measurable trait هي اللي بتوصف أداء الحيوان (performance).","wans":"measurable trait","wcorr":null,"wnote":"المصدر: Ch1 ص6 (Measurable traits describe performance of an animal)","out":false},{"q":"Knowledge of mating system is important because procedures can utilize them to preserve............","opts":["hybrid vigour","prepotency","genetics superiority","gene flow"],"ans":2,"ar":"معرفة نظام التزاوج مهمة لأن الإجراءات دي بتستخدم للحفاظ على التفوق الوراثي (genetic superiority) وال hybrid vigour.","wans":"genetics superiority","wcorr":null,"wnote":"المصدر: Ch4 ص2 (Producers can utilize them to preserve genetic superiority & utilize hybrid vigour)","out":false},{"q":"...............genetics is the field of genetics that studies heredity in groups of individuals for traits that are determined by one or only few Genes.","opts":["population","molecular","transmission","biometric"],"ans":0,"ar":"ال population genetics بتدرس الوراثة في مجموعات من الأفراد لصفات يحددها جين واحد أو كام جين.","wans":"population","wcorr":null,"wnote":"المصدر: Dr Emad ص3 س16 (Population genetics)","out":false},{"q":"A.........individual stamps its characteristics on its offspring so that they resemble that parent or each other more than usual.","opts":["superior","prepotent","heterozygote","hybrid"],"ans":1,"ar":"الفرد ال prepotent بيطبع صفاته على نسله فيشبهوه أو يشبهوا بعض أكتر من المعتاد.","wans":"prepotent","wcorr":null,"wnote":"المصدر: Ch4 ص8 (A prepotent individual stamps its characteristics on its offspring)","out":false},{"q":"Mating of........ animal always results in non-inbred progeny.","opts":["selected","related","unrelated","undesirable"],"ans":2,"ar":"التزاوج بين حيوانات غير مرتبطة (unrelated) دايمًا بيدي نسل غير inbred.","wans":"unrelated","wcorr":null,"wnote":"المصدر: Ch4 ص8 (Mating of unrelated animals always results in non-inbred progeny)","out":false},{"q":"The phenotype of a......trait is a good indicator of the genotype.","opts":["measurable","quantitative","biometric","qualitative"],"ans":3,"ar":"ال phenotype في الصفات ال qualitative بيدي مؤشر كويس على ال genotype.","wans":"qualitative","wcorr":null,"wnote":"المصدر: Ch1 ص7 (The phenotype of a qualitative trait is a good indicator of the genotype)","out":false},{"q":"..................is the best described in Knowing whether the genes in an animal or animals exist primarily in a heterozygous condition.","opts":["Dominance","Relationship","phenotype","Homozygous"],"ans":1,"ar":"ال Relationship هي أفضل وصف لمعرفة إذا كانت الجينات في الحيوان موجودة أساسًا في حالة heterozygous.","wans":"Relationship","wcorr":null,"wnote":"المصدر: Ch4 ص2 (Relationship is best described in knowing whether genes exist primarily in heterozygous condition)","out":false},{"q":"If Hardy-Weinberg equilibrium can be assumed , the frequency of heterozygote among all individuals including homozygotes is given by...............","opts":["2pq","p2","q2","p2+2pq+q2"],"ans":0,"ar":"لو افترضنا توازن هاردي-فاينبرغ، تكرار ال heterozygote بين كل الأفراد = 2pq.","wans":"2pq","wcorr":null,"wnote":"المصدر: Ch1 ص17 (التردد = 2pq)","out":false},{"q":"If population is at equilibrium , the allergic frequencies...........from one generation to next.","opts":["change","constant","increase","decrease"],"ans":1,"ar":"لو ال population في حالة توازن، تكرارات الأليل بتفضل ثابتة (constant) من جيل للتاني.","wans":"constant","wcorr":null,"wnote":"المصدر: Ch1 ص14 (allelic frequencies remain constant from one generation to the next)","out":false},{"q":"..........is another tool , in addition to selection , that the animal breeder may use for the improvement of farm animal.","opts":["out breeding","line breeding","inbreeding","relationships"],"ans":2,"ar":"ال inbreeding أداة تانية غير ال selection ممكن المربي يستخدمها لتحسين حيوانات المزرعة.","wans":"inbreeding","wcorr":null,"wnote":"المصدر: Ch4 ص5 (Inbreeding: another tool, in addition to selection)","out":false},{"q":"...............normally mention in describing the appearance of an animal.","opts":["genotype","performance","measurable","observable traits"],"ans":3,"ar":"ال observable traits هي اللي بتتذكر عادة في وصف شكل الحيوان (appearance).","wans":"observable traits","wcorr":null,"wnote":"المصدر: Ch1 ص6 (Observable traits describe appearance of an animal)","out":false},{"q":"Line breeding is a mild form of inbreeding when inbreeding kept relatively.... while maintaining a.............. genetics relationship to an ancestor or line of ancestors.","opts":["low_ high","high _ low","low _ medium","medium _ high"],"ans":0,"ar":"ال line breeding صورة خفيفة من ال inbreeding: ال inbreeding بيتفضل قليل (low) مع الحفاظ على قرابة وراثية عالية (high) من جد معين.","wans":"low_ high","wcorr":null,"wnote":"المصدر: Ch4 ص9 (kept relatively low while maintaining a high genetic relationship)","out":false},{"q":"Knowledge of mating system is important because producers can utilize them to preserve...................","opts":["hybrid vigour","prepotency","genetics superiority","gene flow"],"ans":2,"ar":"معرفة نظام التزاوج مهمة لأن المنتجين بيستخدموه للحفاظ على التفوق الوراثي (genetic superiority).","wans":"genetics superiority","wcorr":null,"wnote":"المصدر: Ch4 ص2 (نفس السطر)","out":false},{"q":"...............genetics is the field of genetics that studies heredity in groups of individuals for traits that are determined by one or only few Genes.","opts":["population","molecular","transmission","biometric"],"ans":0,"ar":"ال population genetics بتدرس الوراثة في مجموعات من الأفراد لصفات يحددها جين واحد أو كام جين.","wans":"population","wcorr":null,"wnote":"المصدر: Dr Emad ص3 س16 (Population genetics)","out":false}]},{"id":"tf","title":"عبارات — صح/غلط","sub":"٢٤ سؤال","items":[{"q":"Inbreeding used to form distinct families within a breed , especially if selection is practiced along with it.","opts":["True","False"],"ans":null,"ar":"","wans":null,"wcorr":null,"wnote":"","out":true},{"q":"Classical genetics is primarily concerned with genetic processes that occur within individuals , and how Genes are possed from one individual to another.","opts":["True","False"],"ans":null,"ar":"","wans":null,"wcorr":null,"wnote":"","out":true},{"q":"Collateral relative are those that related because they have one or more common ancestor.","opts":["True","False"],"ans":null,"ar":"","wans":null,"wcorr":null,"wnote":"","out":true},{"q":"in the Hardy-Weinberg , all genotypes produced by random mating are equally viable and fertile.","opts":["True","False"],"ans":null,"ar":"","wans":null,"wcorr":null,"wnote":"","out":true},{"q":"If allelic frequencies are between 0.33 and 0.66 The Heterozygote is the most numerous genotypes.","opts":["True","False"],"ans":null,"ar":"","wans":null,"wcorr":null,"wnote":"","out":true},{"q":"Inbreeding usually cause a decline in traits related to physical fitness.","opts":["True","False"],"ans":null,"ar":"","wans":null,"wcorr":null,"wnote":"","out":true},{"q":"Biometric genetics, considers The heredity of traits in groups of individuals , but the traits of concern are determined by many genes simultaneously.","opts":["True","False"],"ans":null,"ar":"","wans":null,"wcorr":null,"wnote":"","out":true},{"q":"Mating system is based on the relationship of animals being mated.","opts":["True","False"],"ans":null,"ar":"","wans":null,"wcorr":null,"wnote":"","out":true},{"q":"Inbreeding is to increase the number of pairs of genes that exist in the homozygous state regardless of the kind of gene action involved.","opts":["True","False"],"ans":null,"ar":"","wans":null,"wcorr":null,"wnote":"","out":true},{"q":"The Maximum pregnancy of the heterozygote is 0.5 and this maximum value occurs only when the frequencies of A & a are between 0.5","opts":["True","False"],"ans":null,"ar":"","wans":null,"wcorr":null,"wnote":"","out":true},{"q":"Knowledge of mating system is Important because procedures can utilize hybrid vigour","opts":["True","False"],"ans":null,"ar":"","wans":null,"wcorr":null,"wnote":"","out":true},{"q":"The set of genetic information carried by all interbreeding members of a population is called the gene pool.","opts":["True","False"],"ans":null,"ar":"","wans":null,"wcorr":null,"wnote":"","out":true},{"q":"If population at equilibrium, parental allelic frequencies predict phenotypic frequencies.","opts":["True","False"],"ans":null,"ar":"","wans":null,"wcorr":null,"wnote":"","out":true},{"q":"Mating systems are based on the relationship of animals being mated.","opts":["True","False"],"ans":null,"ar":"","wans":null,"wcorr":null,"wnote":"","out":true},{"q":"The phenotype gives a good indication of the genetics composition of an individual in qualitative trait.","opts":["True","False"],"ans":null,"ar":"","wans":null,"wcorr":null,"wnote":"","out":true},{"q":"inbreeding other than line breeding in which related parents are mated with no particular attempt to increase the relation ship of the offspring to any one particular ancestor in the pedigree.","opts":["True","False"],"ans":null,"ar":"","wans":null,"wcorr":null,"wnote":"","out":true},{"q":"When a recessive trait like albinism is rare , the majority of those carrying the allele are heterozygous.","opts":["True","False"],"ans":null,"ar":"","wans":null,"wcorr":null,"wnote":"","out":true},{"q":"Relationship refers to the proportion of genes that 2 individuals have in common because the are members of the same family.","opts":["True","False"],"ans":null,"ar":"","wans":null,"wcorr":null,"wnote":"","out":true},{"q":"genotype frequency is the proportion of a particular genotype in the population.","opts":["True","False"],"ans":null,"ar":"","wans":null,"wcorr":null,"wnote":"","out":true},{"q":"Inbreeding tends to make all pairs of Genes homozygous regardless of their phenotypic expression.","opts":["True","False"],"ans":null,"ar":"","wans":null,"wcorr":null,"wnote":"","out":true},{"q":"The unit of study for classical genetics is the individual.","opts":["True","False"],"ans":null,"ar":"","wans":null,"wcorr":null,"wnote":"","out":true},{"q":"If allelic frequencies are between 0.33 & 0.66 the heterozygote is the most numerous genotypes.","opts":["True","False"],"ans":null,"ar":"","wans":null,"wcorr":null,"wnote":"","out":true},{"q":"Collateral relatives are those that are related because they have one or more common ancestor.","opts":["True","False"],"ans":null,"ar":"","wans":null,"wcorr":null,"wnote":"","out":true},{"q":"Inbreeding is of value to determine the type or types , of genes e action that affects the various economic traits in farm animals.","opts":["True","False"],"ans":null,"ar":"","wans":null,"wcorr":null,"wnote":"","out":true}]},{"id":"qa","title":"سؤال وجواب — Q&A","sub":"٤٦ سؤال","items":[{"q":"Frequency of allele at this locus must be.","a":"100% or unity","n":1},{"q":"Sum of genetic frequency in population","a":"1","n":2},{"q":"Number of different allele","a":"N(N+1)/2","n":3},{"q":"If there are two allele at locus they must be","a":"two allele frequency","n":4},{"q":"Relative gene frequency ranged from","a":"0-1","n":5},{"q":"Group of individual of the same type of species","a":"Population","n":6},{"q":"Dynamic / Change in size and structure","a":"Population","n":7},{"q":"Law allow prediction of frequency on particular allele","a":"Hardy- Weinberg Law","n":8},{"q":"If X2 cal less than tap this means","a":"Population equilibrium","n":9},{"q":"If X2 cal more than tap this means ( Population not equilibrium )","a":"𝑶−𝑬","n":10},{"q":"X² cal = ( ∑ … )","a":"X² cal = Σ ((O − E)² / E)","n":11},{"q":"Coat color of shorthorn cattle example to","a":"Co- Dominance","n":12},{"q":"Coat color of angus and Friesian cattle example to","a":"Complete Dominance","n":13},{"q":"q in complete dominance = ( √R/G ) و p = 1 − √R/G","a":"q = √(R/G) , p = 1 − √(R/G)","n":14},{"q":"Frequency of polled male","a":"q2","n":15},{"q":"Frequency of horned male","a":"p2","n":16},{"q":"2/3 من الجينات المرتبطة ب X بيحملها ( … ) لكن 1/3 بيحملها ( … )","a":"female / male","n":17},{"q":"Gene frequency among male in previous generation","a":"Pm`","n":18},{"q":"Gene frequency among female in present generation","a":"Pf`","n":19},{"q":"Difference between Frequency in two sexes at generation n.","a":"dn","n":20},{"q":"Difference between Frequency in two sexes at base of generation.","a":"do","n":21},{"q":"dn = ( (−½)ⁿ d₀ )","a":"dn = (−½)ⁿ d₀","n":22},{"q":"Movement of individual into immigration or emigration","a":"Migration","n":23},{"q":"Heritable change in DNA to create more allele","a":"Mutation","n":24},{"q":"Individual with certain genotype to produce off springs","a":"Selection","n":25},{"q":"Don’t change in gene frequency","a":"Non random mating","n":26},{"q":"Change in gene frequency by sampling error","a":"Random mating","n":27},{"q":"Gene in animal present primary in homozygous or heterozygous","a":"Relation Coefficient","n":28},{"q":"Have an ancestor in his or her parent or grandparent","a":"Direct relationship","n":29},{"q":"Have more than one ancestor.","a":"Collateral relationship","n":30},{"q":"Name was given to increase hybrid vigour more than parent","a":"Hybrid Vigour","n":31},{"q":"H.V = ( (Crossbred − parent breeds) / parent breeds ) × 100","a":"H.V = [(Crossbred − parent breeds) / parent breeds] × 100","n":32},{"q":"H.V = [ X̄F1 − ½(X̄P1 + X̄P2) ] / [ ½(X̄P1 + X̄P2) ] × 100","a":"H.V = [X̄F1 − ½(X̄P1 + X̄P2)] / [½(X̄P1 + X̄P2)] × 100","n":33},{"q":"Predicted average in f2 trait","a":"Average of the parent breeds + Amount of heterosis in f2 generation","n":34},{"q":"Strength inheritance of trait","a":"Heritability","n":35},{"q":"It is regression on breeding value on phenotype ( Heritability in regression )","a":"h² = V_A / V_P","n":36},{"q":"Mating animal are more closely over than parent","a":"inbreeding","n":37},{"q":"Mating animal are closely which contain several ancestor","a":"Intense inbreeding","n":38},{"q":"Mild form inbreeding","a":"Linebreeding","n":39},{"q":"Kept relative law ( inbreeding ) (𝟏/𝟐)𝐧+𝐧̀","a":"𝟏+𝐅𝐂𝐀","n":40},{"q":"Rxy = ( … )","a":"Rxy = [(½)^(n+n′) × (1 + F_CA)] / √[(1 + F_X)(1 + F_Y)]","n":41},{"q":"Fx = ( … )","a":"Fx = [(½)^(ns+nd+1) × (1 + F_CA)] / √[(1 + F_X)(1 + F_Y)]","n":42},{"q":"If inbreeding is unrelated come from","a":"(½)^(ns+nd+1)","n":43},{"q":"When (Population closed) no genetic produced from outside and number of heterozygous reduced and homozygous is increased, taken by","a":"Lush's formula: ∆F = 1/(8M) + 1/(8F)","n":44},{"q":"Each sire mated with dam produce 1 progeny","a":"half sib mating","n":45},{"q":"Each sire mated with dam produce several progeny","a":"full sib mating","n":46}],"kind":"qa"}],"out":[{"q":"Line Breeding is a mild field of inbreeding in which an attempt is made to concentrate the inheritance of one ancestor or on line of ancestor, in the....................individuals.","opts":["outbred","line breed","Inbred","hybrid"],"ans":null,"ar":"","wans":null,"wcorr":null,"wnote":"","out":true},{"q":"It is important to note How fast....... increase in a population as the value of p & q move away from zero.","opts":["homozygote dominant","homogametic","homozygote recessive","heterozygous"],"ans":null,"ar":"","wans":null,"wcorr":null,"wnote":"","out":true},{"q":"When a recessive trait cyclic fibrosis is rare , the mating of those carrying the allele are.................","opts":["homozygote dominant","homogenetics","homozygote recessive","heterozygous"],"ans":null,"ar":"","wans":null,"wcorr":null,"wnote":"","out":true},{"q":"A...........individuals stamps its characteristics on its offspring so that they resemble that parent or each other more than usual.","opts":["superior","prepotent","heterozygote","hybrid"],"ans":null,"ar":"","wans":null,"wcorr":null,"wnote":"","out":true},{"q":"When a recessive trait like cyclic fibrosis is rare , the mating of those carrying the allele are.................","opts":["homozygote dominant","homogenetics","homozygote recessive","heterozygous"],"ans":null,"ar":"","wans":null,"wcorr":null,"wnote":"","out":true}]};
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const iso=s=>{const str=String(s);const isLat=c=>/[A-Za-z0-9]/.test(c);const isAr=c=>/[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]/.test(c);let out='',cur='',cls=null;const flush=()=>{if(!cur)return;out+=cls==='lat'?'<bdi dir="ltr">'+esc(cur)+'</bdi>':esc(cur);cur='';};for(const c of str){const k=isLat(c)?'lat':(isAr(c)?'ar':(cls||'ar'));if(k!==cls){flush();cls=k;}cur+=c;}flush();return out;};
+
+function shuffleInPlace(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function shuffleQOpts(q){if(!q.opts||q.ans===null||q.ans===undefined)return;const oldAns=q.ans;const idx=q.opts.map((_,i)=>i);shuffleInPlace(idx);q.opts=idx.map(i=>q.opts[i]);q.ans=idx.indexOf(oldAns);}
+function toast(msg){let t=document.getElementById('__toast');if(!t){t=document.createElement('div');t.id='__toast';t.className='toast';document.body.appendChild(t);}t.textContent=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1900);}
+const TABS=DB.sections.map(s=>({id:s.id,label:s.title.split('—')[0].trim()+' '+s.sub}));
+TABS.push({id:'out',label:'مش متأكد ('+AR(DB.out.length)+')'});
+const nav=document.getElementById('nav');
+TABS.forEach(t=>{const b=el('button',null,t.label);b.dataset.id=t.id;b.onclick=()=>go(t.id);nav.appendChild(b);});
+function go(id){
+ document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+ const v=document.getElementById('view');v.innerHTML='';
+ if(id==='out')v.appendChild(renderSection({id:'out',title:'مش متأكد',sub:AR(DB.out.length)+' سؤال',items:DB.out},true));
+ else {const s=DB.sections.find(x=>x.id===id); if(s)v.appendChild(renderSection(s,false));}
+ window.scrollTo(0,0);
+}
+
+function renderQA(sec){
+ const d=el('div');
+ const head=el('div','ex-head');
+ head.appendChild(el('h2',null,esc(sec.title)+' — '+AR(sec.items.length)+' سؤال'));
+ const modes=el('div','ex-modes');const shufBtn=el('button','ex-mix','خلط');modes.appendChild(shufBtn);head.appendChild(modes);
+ const shufBadge=el('span','shuf-badge','الترتيب مخلوط');head.appendChild(shufBadge);
+ const status=el('div','ex-status');head.appendChild(status);
+ d.appendChild(head);
+ const list=el('div','ex-list');d.appendChild(list);
+ let known={},unknown={},shown={};
+ function render(){
+  list.innerHTML='';
+  const k=Object.keys(known).length,u=Object.keys(unknown).length;
+  status.innerHTML='<span>'+AR(sec.items.length)+' سؤال</span><span>عرفت: '+AR(k)+'</span><span>معرفتش: '+AR(u)+'</span><span>الباقي: '+AR(sec.items.length-k-u)+'</span>';
+  sec.items.forEach((it,i)=>{
+   const card=el('div','ex-q');const top=el('div','ex-qtop');
+   top.appendChild(el('span','ex-n',AR(i+1)));
+   if(known[i])top.appendChild(el('span','ex-badge ok','✓ عرفت'));
+   if(unknown[i])top.appendChild(el('span','ex-badge warn','✗ معرفتش'));
+   card.appendChild(top);
+   card.appendChild(el('div','ex-qen',esc(it.q)));
+   const btn=el('button','pr-trbtn','اكشف الإجابة');
+   const box=el('div','ex-why');box.setAttribute('dir','rtl');
+   const row=el('div','wy-row');row.appendChild(el('span','wy-lbl','الإجابة'));
+   const val=el('span','wy-val',esc(it.a||'—'));val.setAttribute('dir','ltr');row.appendChild(val);
+   box.appendChild(row);box.style.display=shown[i]?'block':'none';
+   const mark=el('div','qa-mark');
+   const b1=el('button','ex-mix','عرفت'),b2=el('button','ex-mix','معرفتش');
+   b1.onclick=()=>{known[i]=1;delete unknown[i];render();};
+   b2.onclick=()=>{unknown[i]=1;delete known[i];render();};
+   mark.appendChild(b1);mark.appendChild(b2);mark.style.display=shown[i]?'flex':'none';
+   btn.textContent=shown[i]?'اقفل الإجابة':'اكشف الإجابة';
+   btn.onclick=()=>{shown[i]=!shown[i];render();};
+   card.appendChild(btn);card.appendChild(box);card.appendChild(mark);
+   list.appendChild(card);
+  });
+ }
+ shufBtn.onclick=()=>{shuffleInPlace(sec.items);known={};unknown={};shufBadge.classList.add('on');render();window.scrollTo(0,0);toast('الترتيب اتخلط');};
+ render();
+ return d;
+}
+
+function renderSection(sec,isOut){
+ if(sec.kind==='qa')return renderQA(sec);
+ const d=el('div');
+ const head=el('div','ex-head');
+ head.appendChild(el('h2',null,esc(sec.title)+' — '+AR(sec.items.length)+' سؤال'));
+ if(isOut)head.appendChild(el('p','rv-note','الأسئلة دي مفيش لها إجابة معلَّمة في المصادر اللي عندنا (امتحانات 2022 و2025 المحلولة وسلايدات الفصول). معلّمة ⚠️ ومش بتتحسب في الدرجة — راجعها من السلايد بنفسك.'));
+ const modes=el('div','ex-modes');const bP=el('button',null,'تدريب'),bE=el('button',null,'وضع الامتحان');
+ const shufBtn=el('button','ex-mix','خلط');modes.appendChild(bP);modes.appendChild(bE);modes.appendChild(shufBtn);head.appendChild(modes);
+ const shufBadge=el('span','shuf-badge','الترتيب مخلوط');head.appendChild(shufBadge);
+ const status=el('div','ex-status');head.appendChild(status);d.appendChild(head);
+ const list=el('div','ex-list');d.appendChild(list);
+ const grid=el('div','ex-nav');const submit=el('button','ex-submit','تسليم');
+ d.appendChild(grid);d.appendChild(submit);const result=el('div','ex-result');d.appendChild(result);
+ const items=sec.items;
+ let mode='practice',picked={},flagged={},submitted=false,timer=null,left=items.length*45;
+ const fmt=s=>{s=Math.max(0,s);return AR(Math.floor(s/60))+':'+AR(String(s%60).padStart(2,'0'));};
+ function render(){
+  list.innerHTML='';grid.innerHTML='';result.innerHTML='';
+  bP.setAttribute('aria-pressed',mode==='practice');bE.setAttribute('aria-pressed',mode==='exam');
+  const answered=items.filter((_,i)=>picked[i]!==undefined).length;
+  status.innerHTML='<span>'+AR(items.length)+' سؤال</span><span>متجاوب: '+AR(answered)+'</span>'+(mode==='exam'?'<span id="clock">'+fmt(left)+'</span>':'');
+  if(mode==='exam'&&!timer&&!submitted){timer=setInterval(()=>{left--;const c=document.getElementById('clock');if(c)c.textContent=fmt(left);if(left<=0)submitAll();},1000);}
+  items.forEach((q,i)=>{
+   const card=el('div','ex-q');const top=el('div','ex-qtop');
+   top.appendChild(el('span','ex-n',AR(i+1)));
+   if(q.ans===null)top.appendChild(el('span','ex-badge warn','⚠️ مفيش إجابة في المصدر'));
+   if(isOut||q.out)top.appendChild(el('span','ex-badge out','مش متأكد'));
+   const fb=el('button','ex-flag',flagged[i]?'★':'☆');fb.onclick=()=>{flagged[i]=!flagged[i];fb.textContent=flagged[i]?'★':'☆';};
+   top.appendChild(fb);card.appendChild(top);
+   card.appendChild(el('div','ex-qen',esc(q.q)));
+   if(q.ar){const trb=el('button','pr-trbtn','ترجم');const arBox=el('div','pr-trar',iso(q.ar));arBox.setAttribute('dir','rtl');arBox.style.display='none';
+    trb.onclick=()=>{const open=arBox.style.display==='none';arBox.style.display=open?'block':'none';trb.textContent=open?'اقفل الترجمة':'ترجم';};
+    card.appendChild(trb);card.appendChild(arBox);}
+   const opts=el('div','pr-opts');
+   q.opts.forEach((o,oi)=>{
+    const b=el('button','pr-opt');b.appendChild(el('b',null,'ABCD'[oi]));b.appendChild(el('span',null,esc(o)));
+    const chosen=picked[i]===oi;const reveal=submitted||(mode==='practice'&&picked[i]!==undefined);
+    if(chosen)b.classList.add('picked');
+    if(reveal&&q.ans!==null&&oi===q.ans)b.classList.add('good');
+    if(reveal&&chosen&&oi!==q.ans)b.classList.add('bad');
+    b.onclick=()=>{if(submitted)return;if(mode==='practice'&&picked[i]!==undefined)return;picked[i]=oi;render();};
+    opts.appendChild(b);
+   });
+   card.appendChild(opts);
+   if(submitted||(mode==='practice'&&picked[i]!==undefined)){
+     const wb=el('div','ex-why');wb.setAttribute('dir','rtl');
+     const row=(lbl,val)=>{const r=el('div','wy-row');r.appendChild(el('span','wy-lbl',lbl));const v=el('span','wy-val',esc(val));v.setAttribute('dir','ltr');r.appendChild(v);return r;};
+     if(q.wans)wb.appendChild(row('الإجابة الصح',q.wans));
+     if(q.wcorr)wb.appendChild(row('التصحيح',q.wcorr));
+     if(q.wnote)wb.appendChild(el('div','wy-note',iso(q.wnote)));
+     if(!q.wans&&!q.wcorr)wb.appendChild(el('div','wy-note',iso(q.why||'')));
+     card.appendChild(wb);
+   }
+   list.appendChild(card);
+  });
+  items.forEach((_,i)=>{
+   const b=el('button','ex-cell'+(picked[i]!==undefined?' done':'')+(flagged[i]?' flag':''),AR(i+1));
+   b.onclick=()=>{const cards=list.querySelectorAll('.ex-q');if(cards[i])cards[i].scrollIntoView({block:'start'});};
+   grid.appendChild(b);
+  });
+  if(submitted){
+   const scored=items.filter(q=>!q.out&&q.ans!==null);
+   const correct=items.filter((q,i)=>!q.out&&q.ans!==null&&picked[i]===q.ans).length;
+   result.innerHTML='<div class="ex-score">الدرجة: '+AR(correct)+' / '+AR(scored.length)+'</div><div class="rv-note" style="padding:0">'+AR(items.length-scored.length)+' سؤال مش في القايمة ومش محسوب في الدرجة.</div>';
+  }
+  submit.style.display=submitted?'none':'block';
+ }
+ function submitAll(){submitted=true;if(timer){clearInterval(timer);timer=null;}render();}
+ bP.onclick=()=>{mode='practice';picked={};flagged={};submitted=false;if(timer){clearInterval(timer);timer=null;}left=items.length*45;render();};
+ bE.onclick=()=>{mode='exam';picked={};flagged={};submitted=false;if(timer){clearInterval(timer);timer=null;}left=items.length*45;render();};
+ submit.onclick=submitAll;
+ shufBtn.onclick=()=>{
+  const running=submitted||Object.keys(picked).length>0;
+  shuffleInPlace(items);
+  const targets=items.map((_,i)=>i%4);shuffleInPlace(targets);
+  items.forEach((q,i)=>{
+    if(!q.opts||q.ans===null||q.ans===undefined||q.opts.length!==4){return;}
+    const correct=q.opts[q.ans];
+    const rest=q.opts.filter((_,k)=>k!==q.ans);shuffleInPlace(rest);
+    const slot=targets[i]%4;
+    const arr=[];let r=0;
+    for(let k=0;k<4;k++){arr.push(k===slot?correct:rest[r++]);}
+    q.opts=arr;q.ans=slot;
+  });
+  picked={};flagged={};submitted=false;if(timer){clearInterval(timer);timer=null;}left=items.length*45;
+  shufBadge.classList.add('on');render();window.scrollTo(0,0);
+  toast(running?'الترتيب اتخلط — بدأنا من الأول':'الترتيب اتخلط');
+ };
+ render();
+ return d;
+}
+go('s22');
+</script></body></html>

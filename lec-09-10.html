@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animal Production – File 5 | StudyFlow</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1e2530;
+    --border: #30363d;
+    --accent: #58a6ff;
+    --accent2: #3fb950;
+    --accent3: #f78166;
+    --accent4: #d2a8ff;
+    --accent5: #ffa657;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --warn: #f0883e;
+    --danger: #ff7b72;
+    --correct: #3fb950;
+    --wrong: #ff7b72;
+    --tag-bg: #1f3a5f;
+    --tag-text: #79c0ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', Tahoma, Arial, sans-serif; font-size: 16px; line-height: 1.7; }
+  
+  /* HEADER */
+  .header { background: linear-gradient(135deg, #0d1117 0%, #1a2332 50%, #0d1117 100%); border-bottom: 2px solid var(--accent); padding: 30px 20px; text-align: center; position: relative; overflow: hidden; }
+  .header::before { content:''; position:absolute; inset:0; background: radial-gradient(ellipse at 50% 0%, rgba(88,166,255,0.12) 0%, transparent 70%); pointer-events:none; }
+  .header h1 { font-size: clamp(1.4rem, 4vw, 2.2rem); color: var(--accent); font-weight: 800; letter-spacing: 1px; }
+  .header p { color: var(--muted); margin-top: 6px; font-size: 0.95rem; }
+  .parts-badge { display: inline-flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; justify-content: center; }
+  .parts-badge span { background: var(--tag-bg); color: var(--tag-text); border: 1px solid var(--accent); border-radius: 20px; padding: 4px 14px; font-size: 0.82rem; font-weight: 700; }
+
+  /* NAV */
+  .nav { display: flex; gap: 8px; padding: 16px 20px; overflow-x: auto; border-bottom: 1px solid var(--border); background: var(--surface); flex-wrap: wrap; }
+  .nav-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--muted); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; white-space: nowrap; transition: all .2s; }
+  .nav-btn:hover, .nav-btn.active { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 700; }
+
+  /* MAIN */
+  .main { max-width: 900px; margin: 0 auto; padding: 24px 16px 60px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* TOPIC CARD */
+  .topic-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 20px; overflow: hidden; }
+  .topic-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; cursor: pointer; user-select: none; transition: background .2s; }
+  .topic-header:hover { background: var(--surface2); }
+  .topic-header h2 { font-size: 1.1rem; color: var(--accent); display: flex; align-items: center; gap: 10px; }
+  .topic-header h2 .icon { font-size: 1.3rem; }
+  .toggle-icon { color: var(--muted); font-size: 1.2rem; transition: transform .3s; }
+  .topic-body { padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height .4s ease, padding .3s; }
+  .topic-body.open { max-height: 9999px; padding: 0 20px 24px; }
+
+  /* BLOCKS */
+  .block { margin-bottom: 22px; }
+  .block-label { font-size: 0.78rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .explain-box { background: var(--surface2); border-right: 4px solid var(--accent); border-radius: 8px; padding: 14px 16px; font-size: 0.97rem; line-height: 1.8; }
+  .warn-box { background: rgba(240,136,62,0.1); border: 1px solid var(--warn); border-radius: 8px; padding: 14px 16px; }
+  .warn-box .warn-title { color: var(--warn); font-weight: 800; margin-bottom: 6px; }
+  .memory-box { background: rgba(63,185,80,0.08); border: 1px solid var(--accent2); border-radius: 8px; padding: 14px 16px; }
+  .memory-box .mem-title { color: var(--accent2); font-weight: 800; margin-bottom: 6px; }
+  .exam-box { background: rgba(210,168,255,0.07); border: 1px solid var(--accent4); border-radius: 8px; padding: 14px 16px; }
+  .exam-box .exam-title { color: var(--accent4); font-weight: 800; margin-bottom: 8px; }
+
+  /* ENGLISH TERM */
+  .en { color: var(--accent); font-weight: 700; }
+  .en2 { color: var(--accent5); font-weight: 700; }
+  .en3 { color: var(--accent4); font-weight: 700; }
+  .highlight { color: var(--accent3); font-weight: 700; }
+
+  /* TABLE */
+  .comp-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.9rem; }
+  .comp-table th { background: var(--surface2); color: var(--accent); padding: 10px 12px; border: 1px solid var(--border); text-align: right; }
+  .comp-table td { padding: 9px 12px; border: 1px solid var(--border); vertical-align: top; }
+  .comp-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+
+  /* STEPS */
+  .steps { counter-reset: step; }
+  .step { display: flex; gap: 14px; margin-bottom: 14px; align-items: flex-start; }
+  .step-num { background: var(--accent); color: #000; font-weight: 900; min-width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; flex-shrink: 0; margin-top: 2px; }
+  .step-content { flex: 1; }
+  .step-title { color: var(--accent5); font-weight: 700; margin-bottom: 4px; }
+
+  /* CYCLE VISUAL */
+  .cycle-visual { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px; margin: 16px 0; }
+  .cycle-step { background: var(--surface2); border: 2px solid var(--border); border-radius: 10px; padding: 10px 14px; text-align: center; font-size: 0.82rem; min-width: 90px; }
+  .cycle-step .temp { color: var(--accent3); font-weight: 800; font-size: 1rem; }
+  .cycle-step .name { color: var(--text); margin-top: 2px; }
+  .cycle-step .time { color: var(--muted); font-size: 0.75rem; }
+  .cycle-arrow { color: var(--accent); font-size: 1.3rem; }
+  .cycle-step.special { border-color: var(--accent2); }
+  .cycle-step.special .temp { color: var(--accent2); }
+
+  /* DNA VISUAL */
+  .dna-box { background: var(--surface2); border-radius: 10px; padding: 16px; font-family: monospace; font-size: 0.9rem; overflow-x: auto; margin: 10px 0; }
+  .dna-box .strand1 { color: var(--accent); }
+  .dna-box .strand2 { color: var(--accent3); }
+  .dna-box .cut { color: var(--warn); font-weight: bold; }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+  /* NIGHT REVISION */
+  .night-section { background: linear-gradient(135deg, #0d2137, #0d1117); border: 2px solid var(--accent); border-radius: 16px; padding: 24px; margin-bottom: 30px; }
+  .night-title { color: var(--accent); font-size: 1.3rem; font-weight: 900; text-align: center; margin-bottom: 20px; }
+  .night-item { background: rgba(88,166,255,0.07); border-right: 3px solid var(--accent); border-radius: 6px; padding: 10px 14px; margin-bottom: 10px; font-size: 0.92rem; }
+  .night-item strong { color: var(--accent5); }
+
+  /* MCQ */
+  .mcq-container { }
+  .mcq-progress { background: var(--surface2); border-radius: 20px; height: 8px; margin-bottom: 20px; overflow: hidden; }
+  .mcq-progress-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .3s; border-radius: 20px; }
+  .mcq-stats { display: flex; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+  .stat-box { background: var(--surface2); border-radius: 10px; padding: 10px 16px; text-align: center; flex: 1; min-width: 80px; }
+  .stat-box .stat-num { font-size: 1.4rem; font-weight: 900; }
+  .stat-box .stat-label { font-size: 0.75rem; color: var(--muted); }
+  .stat-box.correct .stat-num { color: var(--correct); }
+  .stat-box.wrong .stat-num { color: var(--wrong); }
+  .stat-box.total .stat-num { color: var(--accent); }
+  
+  .question-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+  .question-num { font-size: 0.78rem; color: var(--muted); font-weight: 700; letter-spacing: 2px; margin-bottom: 8px; }
+  .question-text { font-size: 1rem; color: var(--text); margin-bottom: 16px; line-height: 1.6; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); padding: 12px 16px; border-radius: 10px; cursor: pointer; text-align: right; font-size: 0.9rem; transition: all .2s; display: flex; align-items: center; gap: 10px; }
+  .option-btn:hover:not(:disabled) { border-color: var(--accent); background: rgba(88,166,255,0.08); }
+  .option-btn .opt-letter { background: var(--border); color: var(--muted); width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; flex-shrink: 0; }
+  .option-btn.correct-ans { background: rgba(63,185,80,0.15); border-color: var(--correct); }
+  .option-btn.correct-ans .opt-letter { background: var(--correct); color: #000; }
+  .option-btn.wrong-ans { background: rgba(255,123,114,0.15); border-color: var(--wrong); }
+  .option-btn.wrong-ans .opt-letter { background: var(--wrong); color: #000; }
+  .option-btn:disabled { cursor: default; }
+  .feedback { margin-top: 14px; padding: 14px 16px; border-radius: 10px; font-size: 0.9rem; display: none; }
+  .feedback.show { display: block; }
+  .feedback.correct { background: rgba(63,185,80,0.1); border: 1px solid var(--correct); }
+  .feedback.wrong { background: rgba(255,123,114,0.1); border: 1px solid var(--wrong); }
+  .feedback-icon { font-size: 1.1rem; font-weight: 900; margin-bottom: 6px; }
+  .feedback.correct .feedback-icon { color: var(--correct); }
+  .feedback.wrong .feedback-icon { color: var(--wrong); }
+
+  .mcq-nav { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+  .mcq-nav button { background: var(--surface2); border: 1px solid var(--border); color: var(--text); padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 0.9rem; transition: all .2s; }
+  .mcq-nav button:hover { border-color: var(--accent); color: var(--accent); }
+  .mcq-nav button.primary { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 700; }
+
+  /* CONFUSE LIST */
+  .confuse-item { background: rgba(255,123,114,0.07); border: 1px solid rgba(255,123,114,0.3); border-radius: 8px; padding: 12px 16px; margin-bottom: 10px; }
+  .confuse-item .confuse-title { color: var(--danger); font-weight: 800; margin-bottom: 4px; }
+
+  /* RESPONSIVE */
+  @media(max-width:600px) {
+    .cycle-visual { flex-direction: column; align-items: center; }
+    .cycle-arrow { transform: rotate(90deg); }
+    .comp-table { font-size: 0.8rem; }
+  }
+
+  /* LIST STYLE */
+  .ar-list { padding-right: 20px; margin: 8px 0; }
+  .ar-list li { margin-bottom: 6px; line-height: 1.7; }
+
+  .tag { display: inline-block; background: var(--tag-bg); color: var(--tag-text); border-radius: 4px; padding: 1px 7px; font-size: 0.8rem; font-weight: 700; margin: 0 2px; }
+
+  .breadcrumb { color: var(--muted); font-size: 0.82rem; margin-bottom: 16px; }
+
+  footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 30px 20px; border-top: 1px solid var(--border); margin-top: 40px; }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  /* English runs inside Arabic text: keep them left-to-right and isolated */
+  .en, .en2, .en3 { direction: ltr; unicode-bidi: isolate; display: inline-block; text-align: left; }
+  .comp-table .en { display: inline; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🐄 Animal Production – Lec 9 &amp; 10</h1>
+  <p>StudyFlow | شرح بالعربي مع كل المصطلحات العلمية بالإنجليزي</p>
+  <div class="parts-badge">
+    <span>Lecture 9 – Out-breeding &amp; Hybrid Vigor</span>
+    <span>Lecture 10 – Types of Out-breeding (Part 2)</span>
+  </div>
+</div>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="showSection('lec9')">📘 المحاضرة التاسعة</button>
+  <button class="nav-btn" onclick="showSection('lec10')">📗 المحاضرة العاشرة</button>
+  <button class="nav-btn" onclick="showSection('revision')">🔥 ليلة الامتحان</button>
+  <button class="nav-btn" onclick="showSection('mcq')">📝 100 MCQ</button>
+</nav>
+
+<div class="main">
+
+<div id="lec9" class="section active">
+  <div class="breadcrumb">File 5 → Lecture 9 → Out-breeding &amp; Hybrid Vigor</div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🌍</span> Outbreeding إيه؟ وقاعدة الخمس-ستة أجيال</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body open">
+      <div class="block">
+        <div class="block-label">التعريف</div>
+        <div class="explain-box">
+          التزاوج الخارجي (<span class="en">outbreeding</span>) هو <span class="highlight">عكس التزاوج الداخلي</span>: تزاوج حيوانات <b>أقل ارتباطًا</b> من متوسط العلاقة جوه السلالة.
+          <br><br>
+          والقاعدة العملية (<span class="en">rule of thumb</span>): لو فردين مفيش بينهم أسلاف مشتركة في <span class="highlight">خمس أو ست أجيال</span>، يبقى عادةً ما هما أقرب من متوسط المجتمع.
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ خلي بالك من الفرق</div>
+        Inbreeding = أقرب من المتوسط. Outbreeding = أبعد من المتوسط. والاتنين بيتقاسوا بالنسبة لمتوسط العلاقة جوه السلالة، مش بالحكم الشخصي.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>مفيش سلف مشترك في 5–6 أجيال → مش أقرب من المتوسط</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🔀</span> نتائج Outbreeding: عكس Inbreeding بالظبط</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الجدول</div>
+        <div class="comp-table">
+          <tbody><tr><th>Inbreeding</th><th>Outbreeding</th></tr>
+          <tr><td>Homozygote ↑ (تماثل)</td><td>Heterozygote ↑ (اختلاف)</td></tr>
+          <tr><td>Purity ↑ (نقاء)</td><td>Purity ↓</td></tr>
+          <tr><td>Recessive gene تظهر</td><td>Recessive gene تتخفي</td></tr>
+          <tr><td>Physical fitness ↓</td><td>Physical fitness ↑</td></tr>
+          <tr><td>تأثيرات لحد الجيل الخامس</td><td>تأثيرات بعد الجيل الخامس</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="explain-box">
+        والنقطة الأساسية: <span class="highlight">Outbreeding بيزود عدد أزواج الجينات المتخالفة (heterozygous) في الفرد</span>، وأقصى قدر من التخالف بيتم الوصول له في <span class="en">F1</span>.
+      </div>
+
+      <div class="block">
+        <div class="block-label">الأرقام المهمة</div>
+        <table class="comp-table">
+          <tbody><tr><th>الجيل</th><th>الطرز الجينية</th><th>الأفراد المتخالفة</th></tr>
+          <tr><td>P (الآباء)</td><td>AA × aa</td><td>0</td></tr>
+          <tr><td>F1</td><td>Aa</td><td>100</td></tr>
+          <tr><td>F2</td><td>AA : 2Aa : aa</td><td>50</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ الفخ</div>
+        الـF1 هو أعلى نسبة تخالف (100%)، وبعدها الـF2 بينزل لـ50%. وده بيفسّر ليه قوة الهجين في الـF2 بتبقى نص اللي في الـF1.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>P = 0 → F1 = 100 → F2 = 50</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">💪</span> قوة الهجين (Hybrid Vigor = Heterosis)</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">التعريف</div>
+        <div class="explain-box">
+          <span class="en">Heterosis</span> أو <span class="en">hybrid vigor</span> = الاسم اللي بيتقال على <span class="highlight">زيادة قوة النسل عن الآباء</span> لما تتزاوج أفراد غير مرتبطة.
+          <br><br>
+          يعني: زيادة الأداء أو الإنتاج في النسل مقارنةً بالآباء لما يكون الأب والأم غير مرتبطين.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">قوة الهجين أشمل من مجرد «الصلابة»</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content">قدرة أكبر على البقاء (<span class="en">greater viability</span>).</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content">معدل نمو أسرع (<span class="en">faster growth rate</span>).</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-content">قدرة أكبر على إنتاج اللبن.</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-content">خصوبة أعلى (<span class="en">greater fertility</span>).</div></div>
+        </div>
+      </div>
+
+      <div class="explain-box">
+        وأشهر مثال في الحيوانات هو <span class="highlight">البغل (Mule)</span> = ذكر الحمار × الفرس، ومعروف بقدرته على تحمّل الجو الحار والشغل الشاق. والتزاوج العكسي (<span class="en">reciprocal cross</span>) اسمه <span class="en">hinney</span> أو <span class="en">jenne</span>.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>Vigor = viability + growth + milk + fertility</strong> — وأشهر مثال: البغل.
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🧩</span> مكونات الصفة: Direct و Maternal و Paternal</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">التقسيم</div>
+        <div class="explain-box">
+          • <b>كل الصفات</b> ليها مكوّن مباشر (<span class="en">direct component</span>).
+          <br>• <b>بعض الصفات</b> ليها مكوّن أمي (<span class="en">maternal component</span>).
+          <br>• <b>صفات قليلة نسبيًا</b> ليها مكوّن أبوي (<span class="en">paternal component</span>).
+        </div>
+        <table class="comp-table">
+          <tbody><tr><th>المكوّن</th><th>معناه</th></tr>
+          <tr><td>Direct</td><td>تأثير الجينات في الجنين اللي بيأثر على بقائه.</td></tr>
+          <tr><td>Maternal</td><td>تأثير الجينات في الأم اللي بيأثر على بيئة الرحم وقدرتها على الحمل.</td></tr>
+          <tr><td>Paternal</td><td>جينات في الطلوقة بتأثر على قدرتها على تلقيح الإناث.</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="explain-box">
+        وأحسن مثال بيجمع التلاتة: <span class="highlight">معدل الإخصاب (conception rate)</span> — فيه المكونات التلاتة مع بعض.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>Direct = كل الصفات</strong> | <strong>Maternal = بعضها</strong> | <strong>Paternal = قليلة</strong> — ومثال التلاتة: conception rate.
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🐑</span> وزن الفطام: المكوّن المباشر والأمي</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          وزن الفطام (<span class="en">weaning weight</span>) دالة في حاجتين:
+          <br><br>
+          • <b>قدرة الحيوان الذاتية على النمو</b> (<span class="en">inherent ability for growth rate</span>): بتتحدد بجينات الحيوان نفسه = <span class="highlight">المكوّن المباشر (D)</span>.
+          <br>• <b>إنتاج اللبن وقدرة الأم على الرعاية</b> (<span class="en">milk production &amp; mothering ability of its dam</span>): بتتحدد بجينات الأم + البيئة = <span class="highlight">المكوّن الأمي (M)</span>.
+        </div>
+      </div>
+
+      <div class="explain-box">
+        والنقطة الدقيقة: <span class="highlight">جينات الأم لصفات الرعاية مش بتأثر على معدل نمو النسل بشكل مباشر</span>، لكنها بتأثر على <b>البيئة اللي النسل بيعيش فيها</b>. وصفات تانية ليها مكوّن أمي مهم: <span class="en">dystocia</span> و<span class="en">survivability</span>، والمكوّن المباشر فيها بيرتبط بحجم وشكل الجنين، والأمي بيرتبط بحجم حوض الأم وشكله وعوامل فسيولوجية ونفسية.
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ المكوّن الأبوي</div>
+        نادر جدًا، لأن الطلائق مالهاش دور في تربية النسل، فمفيش تأثير بيئي منها على أداء النسل. والمكوّن الأبوي بيتطبق على صفات الخصوبة.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>Weaning weight = Direct (نمو النسل) + Maternal (لبن ورعاية الأم)</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">📈</span> إيه اللي بيحدد درجة الهجين؟ (وصفات متأثرة أكتر)</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الصفات ودرجة تأثرها</div>
+        <div class="explain-box">
+          مش كل الصفات بتتأثر بنفس الدرجة:
+          <br>• <span class="highlight">الأكثر تأثرًا</span>: الصفات اللي بتظهر بدري في الحياة، زي البقاء ومعدل النمو لحد الفطام.
+          <br>• <span class="highlight">متوسط التأثر</span>: أداء التسمين في الحظيرة، زي معدل وكفاءة الزيادة بعد الفطام.
+          <br>• <span class="highlight">تأثير قليل جدًا</span>: جودة الذبيحة.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">العاملان اللي بيحددوا مقدار قوة الهجين</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">درجة عدم القرابة (Degree of non-relationship)</div>قوة الهجين من تزاوج الأنواع أكبر من التزاوج بين السلالات، لأن الاختلاف الوراثي أكبر. والتزاوج بين السلالات أكبر من الـout crossing.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">حجم الـheritability</div>الصفات اللي heritability بتاعها أقل بتبدي هجين أكتر من الصفات العالية. عشان كده <b>الخصوبة</b> بتستفيد أكتر حاجة، بينما <b>صفات الذبيحة</b> في الأبقار الخليطة بتكون أعلى بفرق بسيط جدًا أو مش أعلى خالص.</div></div>
+        </div>
+      </div>
+
+      <div class="explain-box">
+        والسبب في كده: الصفات عالية الـheritability بتتأثر أساسًا بجينات <span class="en">additive</span>، والتفاعلات بين الجينات الإضافية بتنتج قوة هجين قليلة جدًا. <span class="highlight">فالخلاصة: الهجين بيعتمد على الـnon-additive gene action</span>، وعلى إن واحد من الأبوين متماثل لأليل والتاني متماثل للأليل التاني (AA و aa).
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>البقاء والنمو بدري = أعلى هجين</strong> | <strong>التسمين = متوسط</strong> | <strong>الذبيحة = أقل</strong> | والسبب: non-additive + heritability واطية.
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🧮</span> حساب قوة الهجين</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">المعادلة</div>
+        <div class="explain-box">
+          بيتقدّر بدقة أكبر بمقارنة مجموعات من الحيوانات الخليطة والنقية:
+          <br><br>
+          <span class="highlight">قوة الهجين في F1 = متوسط النسل الخليط − متوسط سلالات الآباء</span>
+          <br><br>
+          و<span class="highlight">قوة الهجين في F2 عادةً بتتشاف نص اللي في F1</span>.
+        </div>
+      </div>
+
+      <div class="exam-box">
+        <div class="exam-title">🎯 في الامتحان</div>
+        لو السؤال بيديك متوسط النسل الخليط ومتوسط الآباء، اطرح بس. ولو بيسأل عن F2، اقسم على 2.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>F1 = crossbred − parent average</strong> | <strong>F2 = ½ F1</strong>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end lec9 -->
+
+<div id="lec10" class="section">
+  <div class="breadcrumb">File 5 → Lecture 10 → Types of Out-breeding (Part 2)</div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🗂️</span> أنواع التزاوج الخارجي التسعة</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">القائمة</div>
+        <div class="explain-box">
+          1) <span class="en">Crossing species</span> — 2) <span class="en">Crossing strains (lines)</span> — 3) <span class="en">Crossing inbred lines</span> — 4) <span class="en">Cross-breeding</span> — 5) <span class="en">Out-crossing</span> — 6) <span class="en">Back-crossing</span> — 7) <span class="en">Top-crossing &amp; grading up</span> — 8) <span class="en">Mating likes</span> — 9) <span class="en">Mating unlike</span>.
+        </div>
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        من الأوسع للأضيق: <strong>Species → Strains → Inbred lines → Breeds (crossbreeding) → Outcross</strong>، وبعدين أنظمة <strong>Back / Top / Grading</strong>، وأخيرًا <strong>Mating like / unlike</strong>.
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🦁</span> تزاوج الأنواع (Crossing species)</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          مش مستخدم بشكل واسع في الإنتاج الحيواني، بسبب صعوبة تزاوج أنواع عندها <span class="highlight">أعداد كروموسومات مختلفة</span>.
+          <br><br>
+          • الحيوان المنوي ممكن يلقّح البويضة، لكن <span class="highlight">بقاء الجنين قليل جدًا</span>.
+          <br>• ولو الخليط عاش لحد النضج الجنسي، عادةً بيكون <span class="highlight">عقيم (sterile)</span>.
+          <br>• وممكن التطوير في الهندسة الوراثية يغيّر ده لو احتجنا نربي من الخلائط.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">أمثلة</div>
+        <div class="explain-box">
+          • معظم خلائط الأنواع دلوقتي ذات أهمية حيوانية (زولوجية)، زي الأسد × النمر = <span class="en">Liger</span>.
+          <br>• لكن ليها إمكانيات في البيئات الصعبة (الحارة جدًا أو الباردة جدًا).
+          <br><br>
+          <b>للبيئات الحارة:</b> الحمار × الحمار الوحشي = <span class="en">Asbra</span> (أفريقيا) — الحصان × حمار الزرد = <span class="en">Zebroid</span> (أمريكا) — الحصان × الحمار = <span class="en">Mule</span>.
+          <br><b>للبيئات الباردة:</b> البقر × الجاموس = <span class="en">Beefalo</span> (كندا وأمريكا) — <span class="en">Zebu × Yak</span> (الهيمالايا).
+          <br><br>
+          وخلائط الماعز والأغنام دائمًا بتثير الاهتمام.
+        </div>
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>Species cross = كروموسومات مختلفة → جنين بيعيش قليل → نسل عقيم</strong> — والاستثناءات زي mule و beefalo.
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🧬</span> تزاوج السلالات والخطوط</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          • <b>Crossing strains or lines:</b> تزاوج سلالات أو خطوط أو عائلات <span class="highlight">داخل أو بين المجتمعات</span>.
+          <br>• <b>Crossing inbred lines:</b> تزاوج خطوط مربّاة داخليًا (<span class="en">inbred lines</span>) داخل مجتمع — وبيتسمى أحيانًا <span class="en">in-cross-breeding</span>.
+        </div>
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>Strains = خطوط/عائلات</strong> | <strong>Inbred lines = خطوط متزاوجة داخليًا</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🐄</span> التزاوج بين السلالات (Crossbreeding) والتكامل بينها</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">التعريف</div>
+        <div class="explain-box">
+          <span class="en">Crossbreeding</span> = تزاوج حيوانات من <span class="highlight">سلالتين أو أكتر مختلفة</span>، وهو أشد من الـoutcrossing في تأثيره الجيني والظاهري.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">الفوائد والغرضان</div>
+        <div class="explain-box">
+          فوائد التزاوج بين السلالات بتتطبق أساسًا على مربيي أبقار اللحم، ومعاها فوائد في الأغنام والدواجن. أما إنتاج اللبن فمش بيتزاوج فيه عادةً، لأن الخليط غالبًا مش هيقدر يتجاوز إنتاج أحسن سلالة هولشتاين متاحة.
+          <br><br>
+          وفيه <span class="highlight">غرضان مختلفان</span>:
+          <br><b>1)</b> تزاوج حيوانات ممتازة من سلالتين عشان نطلع جيل ظاهريًا أفضل من متوسط السلالتين بسبب قوة الهجين.
+          <br><b>2)</b> تزاوج سلالات مختلفة جدًا في الصفات والقدرة على التكيف، عشان نطلع سلالة جديدة فيها أحسن صفات كل أب — وده اسمه <span class="highlight">Breed complementation</span>.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">أمثلة السلايد</div>
+        <div class="explain-box">
+          <b>الغرض الأول:</b> مربي أغنام عنده نعاج <span class="en">Targhee</span> عايز يزوّد معدل الولادات المتعددة — التزاوج مع سلالة غزيرة زي <span class="en">Finnish Landrace</span> بيرفع معدل التوائم بشكل كبير. ومثال تاني: تزاوج <span class="en">Border Leicester</span> مع <span class="en">Cheviot</span> في أراضي اسكتلندا وشمال إنجلترا — حيوانات ممتازة في سرعة النمو لكن صغيرة الحجم.
+          <br><br>
+          <b>الغرض الثاني (complementation):</b>
+          <br>في الأغنام: <span class="en">Rambouillet × Lincoln = Columbia</span> — <span class="en">Merino × Lincoln × Leicester = Corriedale</span> — <span class="en">Rambouillet × Lincoln × Corriedale = Targhee</span>.
+          <br>في أبقار اللحم: <span class="en">Shorthorn × Brahman = Santa Gertrudis</span> — <span class="en">Brahman × Angus = Brangus</span>.
+          <br><br>
+          وسبب مثال البرانجوس: الأنجوس سلالة لحم ممتازة في جودة الذبيحة، لكن أدائها في البيئات الحارة ممكن ميكنش زي سلالات المناطق الحارة المتكيفة زي البراهمان.
+        </div>
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>Crossbreeding = بين سلالتين</strong> | <strong>Complementarity = نجمع أحسن صفات الاتنين في سلالة جديدة</strong> (Columbia / Santa Gertrudis / Brangus).
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🔄</span> بعد الـF1: أنظمة التربية الأربعة</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          المربي بيسأل: بعد أول تزاوج (F1)، أزوّج إناث الـF1 لمين عشان أكمل البرنامج؟ والحروف بتستخدم للدلالة على السلالات: التزاوج الأساسي A × B بيدّي C.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">البدائل الأربعة</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">Backcrossing (تزاوج راجع)</div>C × طلوقة من A أو B. الميزة إن البقرة والعجل الاتنين خليط وبيعبّروا عن قوة الهجين. وبعد جيلين أو أكتر من التزاوج الراجع، قوة الهجين في العجول بتستقر عند حوالي <span class="highlight">65–70%</span> من المقدار الأصلي.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">Two-breed rotational cross (Crisscrossing)</div>C × طلوقة A، بعدها D × طلوقة B، بعدها E × طلوقة A تاني… يعني A و B بالتبادل وممكن يكمل باستمرار. مفيد للمنتج التجاري اللي عنده قطيع صغير، والعجول الخليطة سعرها كويس كعجول تسمين. بس لو البرنامج هيفضل على التزاوج الثنائي، مشكلة الحصول على عجلات بديلة هتظهر عاجلًا أو آجلًا.</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">Three-breed rotational cross</div>دورة من تلات سلالات (X, Y, Z). مفيد جدًا في المستودعات الكبيرة من التنوّع الوراثي اللي ممكن نبني عليها برنامج اختيار، ولو الطلائق اتستخدمت بالترتيب بالظبط، بيتحفظ حوالي <span class="highlight">87%</span> من قوة الهجين من جيل لجيل.</div></div>
+          <div class="step"><div class="step-content step-num">4</div><div class="step-title">Interbreeding</div>تربية الخليط الـF1 (C) داخل مجتمع مغلق، والاختيار بيتم جواه. وفيه تعديل: تستمر في تربية الإناث مع تجاهل مرحلة الخليط مع استخدام طلوقة F1 في كل مرة. وللنجاح لازم اختيار إيجابي، لأن الأداء المتفوق في الـF1 بينزل لـ<span class="highlight">50%</span> في الـF2. والاختيار ممكن يعوّض جزء من النزول ويثبّت الخليط. ومن الطريقة دي اتكوّنت سلالات زي <span class="en">Santa Gertrudis</span> و<span class="en">Brangus</span>.</div></div>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ الأرقام اللي بتتسأل</div>
+        Backcrossing → <b>65–70%</b> | Three-breed rotation → <b>87%</b> | Interbreeding F1 → F2 → <b>50%</b>.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>Back 65-70 | Three-breed 87 | F1→F2 50</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🌱</span> Out-crossing و Top crossing و Grading up</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">Out-crossing</div>
+        <div class="explain-box">
+          <span class="en">Out-crossing</span> = تزاوج حيوانات <span class="highlight">غير مرتبطة داخل نفس السلالة</span>. المربي بيعمله لما يجيب تنوّع وراثي جديد (دم جديد) لقطيعه، وغالبًا بشراء طلوقة جديدة. وحجم الـoutcross بيعتمد على قد إيه التغيير المطلوب: طلوقة من مربي ببرنامج مشابه = <span class="en">mild outcross</span>، وطلوقة من مصدر مختلف جدًا = <span class="en">severe outcross</span>.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Top crossing &amp; Grading up</div>
+        <div class="explain-box">
+          التقنيتان متشابهتان جدًا.
+          <br><br>
+          • <b>Top-cross:</b> المربي بيرجع للمصدر الوراثي الأصلي للسلالة عشان يجيب مادة وراثية جديدة. مثال: مربو أنجوس في الأرجنتين أو أستراليا بيرجعوا لبيرث في اسكتلندا يشتغلوا طلوقة — ولما يرجعوا، ده اسمه top-cross.
+          <br>• <b>Grading up:</b> تزاوج متتالي لحيوانات <span class="en">grade</span> مع حيوانات مسجلة من نفس السلالة. يعني سلالة بتتحول لسلالة تانية بالتزاوج المستمر. وأكبر تحسين بيحصل في <span class="highlight">التزاوج الأول</span>، وبعدها التحسين بيقل كل جيل. وجزء من تحسين التزاوج الأول سببه قوة الهجين، واللي بترجع لطبيعتها في الأجيال اللاحقة.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">برنامج الـGrading up بالأرقام</div>
+        <table class="comp-table">
+          <tbody><tr><th>الجيل</th><th>النسبة</th></tr>
+          <tr><td>أنثى أصلية × طلوقة مسجل</td><td>50%</td></tr>
+          <tr><td>× طلوقة مسجل</td><td>75%</td></tr>
+          <tr><td>× طلوقة مسجل</td><td>87.5%</td></tr>
+          <tr><td>× طلوقة مسجل</td><td>93.75%</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="explain-box">
+        الجيل الرابع (F4) اللي نسبته <span class="highlight">93.75%</span> بيتقبل كحيوان <span class="en">purebred</span> — لأن معظم جمعيات السلالات بتقبل أربع أجيال من التزاوج مع طلوقة مسجل. وأكبر نجاح بيتم باستخدام طلائق مختبرة ومثبتة سواء في النسب أو الأداء.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>50 → 75 → 87.5 → 93.75 = F4 purebred</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🤝</span> Mating likes و Mating unlike</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">Mating likes (Assortative mating)</div>
+        <div class="explain-box">
+          تقنية قديمة جدًا ولسه مستخدمة. نظريًا معناها أكتر من «تزويج الأحسن بالأحسن»: لازم كمان تزويج الأسوأ بالأسوأ والمتوسط بالمتوسط.
+          <br><br>
+          و«الأحسن» و«المتوسط» و«الأسوأ» مش دايمًا بيشيروا لصفات الإنتاج، لكن غالبًا للطراز الظاهري للحيوان. والتقنية عادةً بتقتصر على تزويج الأحسن بالأحسن وبتتعلق بالصفات الشكلية.
+          <br><br>
+          وحذّر <span class="en">Lush</span> من الخلط بين الـ<span class="en">assortative mating</span> والـ<span class="en">inbreeding</span>: الأول تزويج حيوانات <span class="highlight">شكلها متشابه</span>، والتاني تزويج حيوانات <span class="highlight">جيناتها متشابهة</span>. وكمان أشار إن الـmating likes مش فعّال في تغيير تكرار الجينات مقارنة بطرق الاختيار والتزاوج التانية.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Mating unlike (Negative assortative / Compensatory mating)</div>
+        <div class="explain-box">
+          هنا <span class="highlight">نقص في صفة عند حيوان بيتعوّض بتفوق حيوان تاني</span> في نفس الصفة. تقنية تصحيح شائعة، وبتتعلق عادةً بالصفات الجسمية. وهدفها «تسوية» المجتمع، وبتستغل الارتداد نحو المتوسط (<span class="en">regression to the mean</span>) من أطراف الصفة.
+          <br><br>
+          وزي الـmating likes، أي تقدم بيتم بيفضل بيضيع بسرعة، لأن بعد ما التقنية تتوقف المجتمع بيرجع لحالة التباين الأصلية تحت التزاوج العشوائي.
+        </div>
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>Like = شبيه بشبيه (شكل)</strong> | <strong>Unlike = النقص يتعوّض بالتفوق</strong> | والاتنين تقدّمهم مؤقت.
+      </div>
+    </div>
+  </div>
+
+</div><!-- end lec10 -->
+
+<div id="revision" class="section">
+  <div class="night-section">
+    <div class="night-title">🔥 ليلة الامتحان في 10 دقايق</div>
+
+    <div class="night-item"><strong>Outbreeding:</strong> عكس inbreeding — تزاوج أقل ارتباطًا من متوسط السلالة — ولو مفيش سلف مشترك في 5–6 أجيال يبقى مش أقرب من المتوسط</div>
+    <div class="night-item"><strong>النتائج:</strong> heterozygote ↑ | purity ↓ | recessive تتخفي | fitness ↑</div>
+    <div class="night-item"><strong>التخالف:</strong> P = 0 → F1 = 100 → F2 = 50 (أقصى heterozygosity في F1)</div>
+    <div class="night-item"><strong>Hybrid vigor = heterosis:</strong> زيادة قوة النسل عن الآباء لما يتزاوج غير مرتبطين</div>
+    <div class="night-item"><strong>مكوناته:</strong> greater viability – faster growth – greater milk – greater fertility. وأشهر مثال: Mule (حمار × فرس) والreciprocal = hinney/jenne</div>
+    <div class="night-item"><strong>مكونات الصفة:</strong> Direct (كل الصفات) – Maternal (بعضها) – Paternal (قليلة) — ومثال التلاتة: conception rate</div>
+    <div class="night-item"><strong>Weaning weight</strong> = Direct (نمو النسل) + Maternal (لبن ورعاية الأم)</div>
+    <div class="night-item"><strong>درجة الهجين:</strong> أعلى في الصفات البدري (بقاء ونمو للفطام) – متوسط في التسمين – قليل جدًا في الذبيحة</div>
+    <div class="night-item"><strong>العاملان:</strong> درجة عدم القرابة (species > crossbreeding > outcrossing) + حجم heritability (الأقل heritability = هجين أكتر، والخصوبة أكبر مستفيد)</div>
+    <div class="night-item"><strong>الهجين بيعتمد على non-additive gene action</strong> + إن واحد متماثل AA والتاني متماثل aa</div>
+    <div class="night-item"><strong>الحساب:</strong> F1 = متوسط الخليط − متوسط الآباء | F2 = ½ F1</div>
+
+    <div class="divider"></div>
+
+    <div class="night-item"><strong>أنواع out-breeding (9):</strong> Crossing species – strains/lines – inbred lines – crossbreeding – out-crossing – back-crossing – top-crossing &amp; grading up – mating likes – mating unlike</div>
+    <div class="night-item"><strong>Crossing species:</strong> كروموسومات مختلفة → جنين بيعيش قليل → نسل عقيم. أمثلة: Liger – Asbra – Zebroid – Mule – Beefalo – Zebu × Yak</div>
+    <div class="night-item"><strong>Crossbreeding:</strong> بين سلالتين أو أكتر — أشد من outcrossing — وغرضان: قوة هجين أو breed complementation</div>
+    <div class="night-item"><strong>Complementarity:</strong> Columbia – Corriedale – Targhee (أغنام) | Santa Gertrudis – Brangus (بقر)</div>
+    <div class="night-item"><strong>بعد الـF1:</strong> Backcrossing (65–70%) – Crisscrossing – Three-breed rotation (87%) – Interbreeding (F1 → F2 = 50%)</div>
+    <div class="night-item"><strong>Out-crossing:</strong> غير مرتبطين داخل نفس السلالة (mild / severe)</div>
+    <div class="night-item"><strong>Top-cross:</strong> رجوع للمصدر الوراثي الأصلي (أنجوس الأرجنتين → بيرث اسكتلندا)</div>
+    <div class="night-item"><strong>Grading up:</strong> 50 → 75 → 87.5 → 93.75% = F4 purebred — وأكبر تحسين في التزاوج الأول</div>
+    <div class="night-item"><strong>Mating likes (assortative):</strong> شبيه بشبيه — مش inbreeding (الشبه في الشكل مش في الجينات) — ومش فعّال في تغيير تكرار الجينات</div>
+    <div class="night-item"><strong>Mating unlike (compensatory):</strong> النقص يتعوّض بالتفوق — بيعتمد على regression to the mean — والتقدم بيضيع بعد التوقف</div>
+
+    <div class="divider"></div>
+
+    <div class="night-item"><strong>أرقام متتغيّرش:</strong> 5–6 أجيال – 0/100/50 – 65–70% – 87% – 50% – 50/75/87.5/93.75%</div>
+  </div>
+</div>
+
+<div id="mcq" class="section">
+  <div class="mcq-stats">
+    <div class="stat-box total"><div class="stat-num" id="totalCount">0</div><div class="stat-label">Answered</div></div>
+    <div class="stat-box correct"><div class="stat-num" id="correctCount">0</div><div class="stat-label">Correct</div></div>
+    <div class="stat-box wrong"><div class="stat-num" id="wrongCount">0</div><div class="stat-label">Wrong</div></div>
+  </div>
+  <div class="mcq-progress"><div class="mcq-progress-bar" id="progressBar" style="width:0%"></div></div>
+  <div id="mcq-container"></div>
+  <div class="mcq-nav">
+    <button onclick="prevQ()">← Previous</button>
+    <button onclick="nextQ()">Next →</button>
+    <button class="primary" onclick="resetMCQ()">🔄 Restart</button>
+  </div>
+</div>
+
+</div><!-- end .main -->
+
+<footer>
+  صُنع بـ ❤️ لطلاب الطب البيطري | StudyFlow
+</footer>
+
+<script>
+// ===================== NAVIGATION =====================
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+// ===================== TOGGLE =====================
+function toggle(header) {
+  const body = header.nextElementSibling;
+  const icon = header.querySelector('.toggle-icon');
+  body.classList.toggle('open');
+  icon.style.transform = body.classList.contains('open') ? 'rotate(180deg)' : '';
+}
+
+// ===================== MCQ DATA =====================
+const questions = [{"q": "Outbreeding is defined as:", "o": ["The mating of animals less closely related than the average relationship within the breed", "The mating of closely related animals", "Mating of animals of the same family", "Mating of identical twins"], "a": 0, "e": "Outbreeding is mating animals less related than the breed average."}, {"q": "Outbreeding is:", "o": ["The opposite of inbreeding", "The same as inbreeding", "A type of mutation", "A type of selection"], "a": 0, "e": "Outbreeding is the opposite of inbreeding."}, {"q": "As a rule of thumb, two individuals with no common ancestors for how many generations are not considered more related than the population average?", "o": ["Five or six generations", "Two generations", "Ten generations", "Twenty generations"], "a": 0, "e": "The rule of thumb is five or six generations."}, {"q": "The genotypic and phenotypic effects of outbreeding are:", "o": ["Exactly the opposite of those of inbreeding", "The same as inbreeding", "Unrelated to inbreeding", "Always harmful"], "a": 0, "e": "Outbreeding effects are the opposite of inbreeding effects."}, {"q": "Outbreeding increases the number of pairs of:", "o": ["Heterozygous genes in the individual", "Homozygous genes in the individual", "Lethal genes", "Chromosomes"], "a": 0, "e": "Outbreeding increases heterozygosity."}, {"q": "The maximum amount of heterozygosity is attained in:", "o": ["The F1 generation", "The parent generation", "The F2 generation", "The F3 generation"], "a": 0, "e": "Maximum heterozygosity occurs in F1."}, {"q": "In the outbreeding table, the percentage of heterozygous individuals in the parent generation is:", "o": ["0", "50", "100", "25"], "a": 0, "e": "Parents AA and aa have no heterozygotes."}, {"q": "In the outbreeding table, the percentage of heterozygous individuals in F1 is:", "o": ["100", "50", "0", "25"], "a": 0, "e": "All F1 individuals are Aa."}, {"q": "In the outbreeding table, the percentage of heterozygous individuals in F2 is:", "o": ["50", "100", "0", "75"], "a": 0, "e": "F2 is AA : 2Aa : aa, so 50% heterozygotes."}, {"q": "Phenotypically, outbreeding usually improves traits related to:", "o": ["Physical fitness", "Carcass fat colour", "Horn shape", "Blood type"], "a": 0, "e": "Outbreeding improves fitness traits."}, {"q": "When the average of crossbreds for a trait exceeds the average of the pure breeds producing the cross, this is called:", "o": ["Hybrid vigour (heterosis)", "Inbreeding depression", "Genetic drift", "Selection response"], "a": 0, "e": "This phenomenon is hybrid vigour or heterosis."}, {"q": "The amount of heterosis exhibited by an F2 generation is commonly:", "o": ["Half of that manifested by the F1 hybrids", "Equal to F1", "Double that of F1", "Zero"], "a": 0, "e": "F2 heterosis is about half of F1."}, {"q": "Heterosis (hybrid vigour) is the name given to:", "o": ["The increased vigour of offspring over that of the parents when unrelated individuals are mated", "The decline in vigour with inbreeding", "The increase in homozygosity", "The change in gene frequency"], "a": 0, "e": "Heterosis is increased vigour of offspring over parents."}, {"q": "Hybrid vigour includes all of the following EXCEPT:", "o": ["Lower fertility", "Greater viability", "Faster growth rate", "Greater milk-producing ability"], "a": 0, "e": "Hybrid vigour includes greater, not lower, fertility."}, {"q": "The best-known example of hybrid vigour in animals is:", "o": ["The mule (male ass x mare)", "The liger", "The beefalo", "The zebroid"], "a": 0, "e": "The mule is the classic example of hybrid vigour."}, {"q": "The mule is noted for:", "o": ["Its ability to withstand hot weather and hard work", "Its high milk production", "Its rapid reproduction", "Its wool production"], "a": 0, "e": "The mule withstands hot weather and hard work."}, {"q": "The reciprocal cross of the mule is called:", "o": ["Hinney or jenne", "Liger", "Beefalo", "Zebroid"], "a": 0, "e": "The reciprocal cross is the hinney or jenne."}, {"q": "All traits have a:", "o": ["Direct component", "Maternal component", "Paternal component", "Lethal component"], "a": 0, "e": "Every trait has a direct component."}, {"q": "Only relatively few traits have a:", "o": ["Paternal component", "Direct component", "Genetic basis", "Phenotype"], "a": 0, "e": "Paternal components are relatively rare."}, {"q": "The direct component refers to:", "o": ["The effects of genes in the embryo that influence its survival", "The effects of genes in the dam on uterine environment", "Genes in the sire affecting impregnation", "The effect of feed on growth"], "a": 0, "e": "The direct component is the embryo's own genes affecting survival."}, {"q": "The maternal component refers to:", "o": ["The effects of genes in the dam that influence uterine environment and her ability to conceive", "Genes in the embryo", "Genes in the sire", "Genes in the feed"], "a": 0, "e": "The maternal component acts through the dam's uterine environment."}, {"q": "The paternal component refers to:", "o": ["Genes in the sire affecting his ability to impregnate females", "Genes in the dam", "Genes in the embryo", "Environmental effects after birth"], "a": 0, "e": "The paternal component concerns the sire's fertility."}, {"q": "Which trait makes a good example because it has all three components?", "o": ["Conception rate", "Coat colour", "Horn shape", "Blood type"], "a": 0, "e": "Conception rate has direct, maternal and paternal components."}, {"q": "Weaning weight is a function of:", "o": ["The animal's inherent ability for growth and the milk production and mothering ability of its dam", "Only the animal's own genes", "Only the dam's milk", "Only the environment"], "a": 0, "e": "Weaning weight combines direct growth ability and maternal ability."}, {"q": "The animal's inherent ability for rate of growth comprises:", "o": ["The direct component", "The maternal component", "The paternal component", "The environmental component only"], "a": 0, "e": "Inherent growth ability is the direct component."}, {"q": "The dam's genes for milk production and mothering ability:", "o": ["Do not affect the offspring's growth rate directly but affect the environment it experiences", "Directly determine the offspring's growth genes", "Have no effect at all", "Only affect the offspring's genotype"], "a": 0, "e": "Maternal genes act through the offspring's environment."}, {"q": "Other traits having an important maternal component include:", "o": ["Dystocia and survivability", "Coat colour and horn shape", "Blood type", "Comb shape"], "a": 0, "e": "Dystocia and survivability have important maternal components."}, {"q": "For dystocia, the direct component is related to:", "o": ["The size and shape of the fetus", "The dam's pelvic size", "The sire's fertility", "The feed intake"], "a": 0, "e": "The direct component of dystocia relates to fetal size and shape."}, {"q": "For dystocia, the maternal component is associated with:", "o": ["The dam's pelvic size and conformation plus physiological and psychological factors", "The fetus size only", "The sire's genes only", "The environment after birth"], "a": 0, "e": "The maternal component relates to the dam's pelvis and physiology."}, {"q": "Paternal components are rare because:", "o": ["Sires have little to do with the upbringing of their progeny and therefore have no environmental effect on them", "Sires are infertile", "Sires have no genes", "Paternal genes do not exist"], "a": 0, "e": "Sires contribute little environmental influence to progeny."}, {"q": "Paternal components apply mainly to:", "o": ["Fertility traits", "Carcass traits", "Coat colour", "Growth after weaning"], "a": 0, "e": "Paternal components apply to fertility traits."}, {"q": "Crossbred offspring performing better than their purebred parents is attributed to:", "o": ["Individual hybrid vigour", "Maternal hybrid vigour", "Paternal hybrid vigour", "Inbreeding depression"], "a": 0, "e": "The offspring's own performance reflects individual hybrid vigour."}, {"q": "Crossbred dams that are better mothers show:", "o": ["Maternal hybrid vigour", "Individual hybrid vigour", "Paternal hybrid vigour", "No hybrid vigour"], "a": 0, "e": "Better mothering in crossbred dams is maternal hybrid vigour."}, {"q": "Crossbred parents that are more fertile show:", "o": ["Paternal hybrid vigour", "Individual hybrid vigour", "Maternal hybrid vigour", "Inbreeding depression"], "a": 0, "e": "Fertility of crossbred parents reflects paternal hybrid vigour."}, {"q": "The traits most affected by heterosis are those expressed:", "o": ["Early in life such as survival and growth rate to weaning", "Only at slaughter", "Only in old age", "Only in the carcass"], "a": 0, "e": "Early-life traits are most affected by heterosis."}, {"q": "Feedlot performance measured after weaning is affected by heterosis:", "o": ["Moderately", "Most strongly", "Very little", "Not at all"], "a": 0, "e": "Feedlot performance is moderately affected."}, {"q": "Carcass quality in farm animals is affected by heterosis:", "o": ["Very little", "Most strongly", "Moderately", "Completely"], "a": 0, "e": "Carcass quality shows very little heterosis."}, {"q": "The amount of hybrid vigour from species crossing compared with crossbreeding is usually:", "o": ["Greater, because genetic dissimilarity is greater", "Smaller", "The same", "Zero"], "a": 0, "e": "Species crossing gives more hybrid vigour due to greater dissimilarity."}, {"q": "Traits with lower heritabilities tend to exhibit:", "o": ["More heterosis from outbreeding", "Less heterosis", "No heterosis", "The same heterosis"], "a": 0, "e": "Lower heritability traits show more heterosis."}, {"q": "Which trait tends to reap the greatest benefits from outbreeding?", "o": ["Fertility", "Carcass quality", "Coat colour", "Mature weight"], "a": 0, "e": "Fertility benefits most from outbreeding."}, {"q": "Carcass traits from crossbred cattle compared with purebred cattle are:", "o": ["Only very slightly if any higher", "Much higher", "Much lower", "Identical"], "a": 0, "e": "Carcass traits show little or no advantage in crossbreds."}, {"q": "Traits with higher heritability are largely affected by:", "o": ["Additive genes", "Non-additive genes", "The environment only", "Mutation"], "a": 0, "e": "High heritability traits are mainly additive."}, {"q": "Interactions among additive genes seem to produce:", "o": ["Very little hybrid vigour", "Most of the hybrid vigour", "All of the heterosis", "Inbreeding depression"], "a": 0, "e": "Additive gene interactions produce little hybrid vigour."}, {"q": "Heterosis depends upon:", "o": ["Non-additive gene action and one parent being homozygous for one allele while the other is homozygous for the other", "Additive gene action only", "Environmental variance only", "Mutation rate"], "a": 0, "e": "Heterosis depends on non-additive action with AA and aa parents."}, {"q": "The amount of heterosis in the F1 generation equals:", "o": ["Average of crossbred progeny minus average of parent breeds", "Average of parent breeds minus crossbred average", "The sum of the two averages", "The product of the two averages"], "a": 0, "e": "Heterosis = crossbred average minus parent average."}, {"q": "Heterosis is estimated more accurately by:", "o": ["Comparing groups of crossbred and purebred animals", "Measuring one animal only", "Counting chromosomes", "Measuring the environment"], "a": 0, "e": "Group comparison of crossbreds and purebreds is more accurate."}, {"q": "Which of the following is a consequence of outbreeding?", "o": ["Increase in the number of heterozygous gene pairs", "Increase in homozygosity", "Expression of hidden recessive genes", "Decline in physical fitness"], "a": 0, "e": "Outbreeding increases heterozygosity."}, {"q": "Outbreeding compared with inbreeding for recessive genes means recessive genes are:", "o": ["Masked (hidden)", "Expressed more", "Fixed", "Deleted"], "a": 0, "e": "Outbreeding masks recessive genes."}, {"q": "The effects of outbreeding are seen:", "o": ["After the fifth generation", "Until the fifth generation", "Only in the parent generation", "Only in inbred lines"], "a": 0, "e": "Outbreeding effects appear after the fifth generation."}, {"q": "Out-breeding can be classified into how many types in the lecture?", "o": ["Nine", "Five", "Seven", "Twelve"], "a": 0, "e": "The lecture lists nine types of out-breeding."}, {"q": "Crossing species has not been widely exploited in animal production because:", "o": ["Of the technical difficulty of crossing species with different numbers of chromosomes", "Species never mate", "The offspring are always fertile", "It is illegal"], "a": 0, "e": "Different chromosome numbers make species crossing difficult."}, {"q": "In species crosses, if the sperm fertilizes the egg:", "o": ["Embryo survival is generally low", "Embryo survival is always high", "The embryo is always sterile", "No embryo forms"], "a": 0, "e": "Embryo survival is generally low."}, {"q": "If a species cross survives to sexual maturity it is usually:", "o": ["Sterile", "Highly fertile", "Larger than both parents", "Identical to the dam"], "a": 0, "e": "Species crosses are usually sterile."}, {"q": "Lion x Tiger produces:", "o": ["A liger", "A mule", "A beefalo", "A zebroid"], "a": 0, "e": "The lion-tiger cross is the liger."}, {"q": "Horse x Ass produces:", "o": ["A mule", "A liger", "A beefalo", "An asbra"], "a": 0, "e": "Horse x ass gives the mule."}, {"q": "Ass x Zebra produces:", "o": ["Asbra", "Mule", "Zebroid", "Beefalo"], "a": 0, "e": "Ass x zebra gives the asbra in Africa."}, {"q": "Cattle x Buffalo produces:", "o": ["Beefalo", "Liger", "Mule", "Hinney"], "a": 0, "e": "Cattle x buffalo gives the beefalo."}, {"q": "Crossing strains or lines means:", "o": ["Crossing strains, lines or families within or between populations", "Crossing two species", "Crossing inbred lines only", "Mating unrelated animals within a breed"], "a": 0, "e": "Strains, lines or families are crossed within or between populations."}, {"q": "Crossing inbred lines is sometimes called:", "o": ["In-cross-breeding", "Out-crossing", "Grading up", "Back-crossing"], "a": 0, "e": "Crossing inbred lines may be called in-cross-breeding."}, {"q": "Crossbreeding is defined as:", "o": ["The mating of animals of two or more different breeds", "The mating of unrelated animals within a breed", "The mating of closely related animals", "Crossing two species"], "a": 0, "e": "Crossbreeding involves two or more different breeds."}, {"q": "Compared with outcrossing, crossbreeding is:", "o": ["More extreme in its genotypic and phenotypic effects", "Less extreme", "Identical", "Only different in poultry"], "a": 0, "e": "Crossbreeding is more extreme than outcrossing."}, {"q": "Benefits of crossbreeding generally apply to:", "o": ["Beef cattle breeders, with definite benefits in sheep and poultry", "Only dairy cattle", "Only poultry", "Only sheep"], "a": 0, "e": "Benefits apply mainly to beef, with benefits in sheep and poultry."}, {"q": "Crossbreeding is not commonly used for milk production because:", "o": ["Crossbreeds usually cannot exceed the production of the best Holstein cattle available", "Crossbreeds are always sterile", "Milk traits show no heterosis", "Crossbreeding is illegal in dairy"], "a": 0, "e": "Crossbreeds rarely exceed the best Holstein production."}, {"q": "Breed complementation means:", "o": ["Crossing breeds of widely different characteristics and adaptability to produce a new breed with many of the best characteristics of each", "Crossing closely related animals", "Mating the best to the best", "Increasing inbreeding"], "a": 0, "e": "Complementation combines the best characteristics of parent breeds."}, {"q": "Rambouillet x Lincoln produces:", "o": ["Columbia", "Corriedale", "Targhee", "Brangus"], "a": 0, "e": "Rambouillet x Lincoln gives Columbia."}, {"q": "Merino x Lincoln x Leicester produces:", "o": ["Corriedale", "Columbia", "Targhee", "Santa Gertrudis"], "a": 0, "e": "That combination gives the Corriedale."}, {"q": "Shorthorn x Brahman produces:", "o": ["Santa Gertrudis", "Brangus", "Columbia", "Corriedale"], "a": 0, "e": "Shorthorn x Brahman gives Santa Gertrudis."}, {"q": "Brahman x Angus produces:", "o": ["Brangus", "Santa Gertrudis", "Targhee", "Corriedale"], "a": 0, "e": "Brahman x Angus gives Brangus."}, {"q": "In backcrossing, the F1 (C) is crossed with:", "o": ["A sire from either of the original parent breeds", "An unrelated breed", "A species cross", "An inbred line"], "a": 0, "e": "Backcrossing returns to one of the original parent breeds."}, {"q": "The advantage of backcrossing is that:", "o": ["Both the cow and calf are crossbred and express hybrid vigour", "Inbreeding is maximized", "No hybrid vigour occurs", "Only the calf is purebred"], "a": 0, "e": "In backcrossing both cow and calf are crossbred."}, {"q": "After two or more generations of backcrossing, the amount of hybrid vigour in the calves stabilizes at about:", "o": ["65 to 70 percent of the original amount", "87 percent", "50 percent", "25 percent"], "a": 0, "e": "Backcrossing stabilizes at 65-70% of original heterosis."}, {"q": "Crisscrossing is:", "o": ["A two-breed rotational cross where breeds A and B are used alternately", "A three-breed rotation", "Mating related animals", "Crossing two species"], "a": 0, "e": "Crisscrossing alternates two breeds."}, {"q": "A problem with staying with the two-breed cross is:", "o": ["Obtaining replacement heifers becomes a problem sooner or later", "Hybrid vigour is too high", "Calves have no sale value", "The herd becomes inbred immediately"], "a": 0, "e": "Replacement heifers become a problem in a two-breed cross."}, {"q": "In a three-breed rotational cross, about how much of the heterosis is maintained from generation to generation?", "o": ["87%", "50%", "65%", "100%"], "a": 0, "e": "About 87% of heterosis is maintained with exact rotation."}, {"q": "In interbreeding, the F1 crossbred population is:", "o": ["Closed and selection of male and female parents is made within it", "Opened to new breeds each generation", "Crossed with a third breed", "Always mated to a parent breed"], "a": 0, "e": "Interbreeding keeps the population closed with internal selection."}, {"q": "In interbreeding, the superior performance found in F1 is reduced to what percentage in F2?", "o": ["50%", "87%", "65%", "25%"], "a": 0, "e": "F1 superiority is reduced to 50% in F2."}, {"q": "Santa Gertrudis and Brangus were developed by:", "o": ["Interbreeding", "Crossing species", "Grading up only", "Line breeding"], "a": 0, "e": "Both breeds were developed by interbreeding."}, {"q": "Out-crossing is defined as:", "o": ["The mating of unrelated animals within a breed", "Mating animals of different breeds", "Mating closely related animals", "Crossing two species"], "a": 0, "e": "Outcrossing is mating unrelated animals within a breed."}, {"q": "A breeder makes an outcross when he wants to:", "o": ["Bring new genetic variation (new blood) into his herd", "Increase inbreeding", "Fix a single ancestor", "Cross two species"], "a": 0, "e": "Outcrossing brings in new blood."}, {"q": "Buying a sire from another breeder with a similar programme is called:", "o": ["A mild outcross", "A severe outcross", "Grading up", "Top crossing"], "a": 0, "e": "A similar programme sire is a mild outcross."}, {"q": "A top-cross is made when a breeder:", "o": ["Goes back to the original genetic source of the breed or strain for new genetic material", "Crosses two breeds for the first time", "Mates closely related animals", "Crosses two species"], "a": 0, "e": "A top-cross returns to the original genetic source."}, {"q": "Angus breeders from Argentine or Australia returning to Perth (Scotland) to buy a stud sire is an example of:", "o": ["A top-cross", "A backcross", "Interbreeding", "Crossing species"], "a": 0, "e": "That is the top-cross example given."}, {"q": "Grading up originally referred to:", "o": ["Successive matings of grade cattle to registered animals within the same breed", "Mating two different breeds", "Crossing species", "Mating relatives"], "a": 0, "e": "Grading up is successive mating to registered animals of the same breed."}, {"q": "In a grading-up programme, the greatest improvement is usually made with:", "o": ["The first cross", "The fourth cross", "The tenth cross", "Every cross equally"], "a": 0, "e": "The greatest improvement occurs with the first cross."}, {"q": "In a grading-up programme, the F4 female is what percentage pure?", "o": ["93.75%", "87.5%", "75%", "50%"], "a": 0, "e": "The F4 female is 93.75% pure and acceptable as purebred."}, {"q": "In grading up, the third generation female is:", "o": ["87.5% pure", "75% pure", "93.75% pure", "50% pure"], "a": 0, "e": "Generation percentages are 50, 75, 87.5, 93.75."}, {"q": "Most breed associations accept how many generations of crossing with a registered sire as purebred status?", "o": ["Four", "Two", "Six", "Ten"], "a": 0, "e": "Four generations are accepted as purebred."}, {"q": "Mating likes is also called:", "o": ["Assortative mating", "Compensatory mating", "Grading up", "Crisscrossing"], "a": 0, "e": "Mating likes is assortative mating."}, {"q": "In theory, mating likes means:", "o": ["Mating the best to best, the worst to worst and average to average", "Only mating the best to best", "Mating unrelated animals", "Mating animals of different breeds"], "a": 0, "e": "Theoretically it covers best-best, worst-worst and average-average."}, {"q": "The terms best, average and worst in mating likes generally apply to:", "o": ["The phenotype of the animal", "The genotype of the animal", "Gene frequency", "Chromosome number"], "a": 0, "e": "These terms generally apply to phenotype."}, {"q": "Lush warned against confusing assortative mating with:", "o": ["Inbreeding", "Crossbreeding", "Grading up", "Out-crossing"], "a": 0, "e": "Assortative mating must not be confused with inbreeding."}, {"q": "The difference between assortative mating and inbreeding is that assortative mating mates animals with similar:", "o": ["Looks, while inbreeding mates animals with similar genes", "Genes, while inbreeding mates similar looks", "Breeds, while inbreeding mates species", "Ages, while inbreeding mates sizes"], "a": 0, "e": "Assortative mating is about looks; inbreeding about genes."}, {"q": "Mating likes was pointed out to be inefficient in:", "o": ["Altering gene frequency compared with other selection and mating methods", "Improving phenotype", "Producing offspring", "Forming breeds"], "a": 0, "e": "It is inefficient at altering gene frequency."}, {"q": "Mating unlike is also called:", "o": ["Negative assortative mating or compensatory mating", "Assortative mating", "Grading up", "Crisscrossing"], "a": 0, "e": "Mating unlike is negative assortative or compensatory mating."}, {"q": "In mating unlike:", "o": ["Deficiencies in the characteristics of one animal are balanced by the superior characteristics of another", "Animals with similar looks are mated", "Only the best are mated", "Related animals are mated"], "a": 0, "e": "Mating unlike compensates deficiencies."}, {"q": "Mating unlike aims to:", "o": ["Even up the population and exploits regression to the mean from the extremes", "Increase inbreeding", "Create new breeds", "Cross two species"], "a": 0, "e": "It evens up the population using regression to the mean."}, {"q": "Any progress made by mating likes or mating unlike is:", "o": ["Soon lost after the technique is stopped, as the population returns to its original variability", "Permanent", "Inherited for many generations", "Fixed in the breed"], "a": 0, "e": "Progress is lost when the technique stops and random mating resumes."}, {"q": "The magnitude of an outcross depends on:", "o": ["How drastic a change is needed", "The number of chromosomes", "The species", "The age of the breeder"], "a": 0, "e": "The magnitude depends on how drastic a change is needed."}, {"q": "Species crosses do have potential for animal production in:", "o": ["Difficult environments such as very hot and very cold areas", "Only temperate climates", "Only laboratory conditions", "No environments"], "a": 0, "e": "Species crosses may help in difficult environments."}, {"q": "Which statement about outbreeding and hybrid vigour is correct?", "o": ["Outbreeding increases heterozygosity and the F1 shows the maximum heterosis", "Outbreeding decreases heterozygosity and F1 shows the least heterosis", "Hybrid vigour is highest in the F2", "Hybrid vigour depends only on additive genes"], "a": 0, "e": "Outbreeding raises heterozygosity, maximum heterozygosity and heterosis occur in F1, and heterosis depends on non-additive gene action."}];
+
+// ===================== MCQ STATE =====================
+let current = 0;
+let answered = 0;
+let correct = 0;
+let wrong = 0;
+const answerState = {};
+
+function renderQuestion(index) {
+  const q = questions[index];
+  const state = answerState[index];
+  const container = document.getElementById('mcq-container');
+  
+  let optionsHTML = q.o.map((opt, i) => {
+    let cls = 'option-btn';
+    if (state !== undefined) {
+      if (i === q.a) cls += ' correct-ans';
+      else if (i === state && state !== q.a) cls += ' wrong-ans';
+    }
+    return `<button class="${cls}" onclick="checkAnswer(${index}, ${i})" ${state !== undefined ? 'disabled' : ''}><span class="opt-letter">${String.fromCharCode(65+i)}</span>${opt}</button>`;
+  }).join('');
+  
+  let feedbackHTML = '';
+  if (state !== undefined) {
+    const isCorrect = state === q.a;
+    feedbackHTML = `<div class="feedback ${isCorrect ? 'correct' : 'wrong'} show">
+      <div class="feedback-icon">${isCorrect ? '✅ Correct!' : '❌ Wrong!'}</div>
+      <div>${q.e}</div>
+    </div>`;
+  }
+  
+  container.innerHTML = `<div class="question-card">
+    <div class="question-num">QUESTION ${index+1} / ${questions.length}</div>
+    <div class="question-text">${q.q}</div>
+    <div class="options">${optionsHTML}</div>
+    ${feedbackHTML}
+  </div>`;
+  
+  // update progress
+  document.getElementById('progressBar').style.width = (answered / questions.length * 100) + '%';
+  document.getElementById('totalCount').textContent = answered;
+  document.getElementById('correctCount').textContent = correct;
+  document.getElementById('wrongCount').textContent = wrong;
+}
+
+function checkAnswer(qIndex, optIndex) {
+  if (answerState[qIndex] !== undefined) return;
+  answerState[qIndex] = optIndex;
+  answered++;
+  if (optIndex === questions[qIndex].a) correct++;
+  else wrong++;
+  renderQuestion(qIndex);
+}
+
+function nextQ() {
+  if (current < questions.length - 1) { current++; renderQuestion(current); }
+}
+function prevQ() {
+  if (current > 0) { current--; renderQuestion(current); }
+}
+function resetMCQ() {
+  current = 0; answered = 0; correct = 0; wrong = 0;
+  for (let k in answerState) delete answerState[k];
+  renderQuestion(0);
+}
+
+// Init MCQ
+document.getElementById('mcq').addEventListener('click', function(e) {
+  if (this.classList.contains('active') && !document.querySelector('#mcq-container .question-card')) {
+    renderQuestion(0);
+  }
+});
+
+// Also init when tab clicked
+document.querySelector('[onclick="showSection(\'mcq\')"]').addEventListener('click', function() {
+  setTimeout(() => { if (!document.querySelector('#mcq-container .question-card')) renderQuestion(0); }, 50);
+});
+
+renderQuestion(0);
+</script>
+
+
+</body></html>

@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animal Production – File 2 | StudyFlow</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1e2530;
+    --border: #30363d;
+    --accent: #58a6ff;
+    --accent2: #3fb950;
+    --accent3: #f78166;
+    --accent4: #d2a8ff;
+    --accent5: #ffa657;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --warn: #f0883e;
+    --danger: #ff7b72;
+    --correct: #3fb950;
+    --wrong: #ff7b72;
+    --tag-bg: #1f3a5f;
+    --tag-text: #79c0ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', Tahoma, Arial, sans-serif; font-size: 16px; line-height: 1.7; }
+  
+  /* HEADER */
+  .header { background: linear-gradient(135deg, #0d1117 0%, #1a2332 50%, #0d1117 100%); border-bottom: 2px solid var(--accent); padding: 30px 20px; text-align: center; position: relative; overflow: hidden; }
+  .header::before { content:''; position:absolute; inset:0; background: radial-gradient(ellipse at 50% 0%, rgba(88,166,255,0.12) 0%, transparent 70%); pointer-events:none; }
+  .header h1 { font-size: clamp(1.4rem, 4vw, 2.2rem); color: var(--accent); font-weight: 800; letter-spacing: 1px; }
+  .header p { color: var(--muted); margin-top: 6px; font-size: 0.95rem; }
+  .parts-badge { display: inline-flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; justify-content: center; }
+  .parts-badge span { background: var(--tag-bg); color: var(--tag-text); border: 1px solid var(--accent); border-radius: 20px; padding: 4px 14px; font-size: 0.82rem; font-weight: 700; }
+
+  /* NAV */
+  .nav { display: flex; gap: 8px; padding: 16px 20px; overflow-x: auto; border-bottom: 1px solid var(--border); background: var(--surface); flex-wrap: wrap; }
+  .nav-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--muted); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; white-space: nowrap; transition: all .2s; }
+  .nav-btn:hover, .nav-btn.active { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 700; }
+
+  /* MAIN */
+  .main { max-width: 900px; margin: 0 auto; padding: 24px 16px 60px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* TOPIC CARD */
+  .topic-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 20px; overflow: hidden; }
+  .topic-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; cursor: pointer; user-select: none; transition: background .2s; }
+  .topic-header:hover { background: var(--surface2); }
+  .topic-header h2 { font-size: 1.1rem; color: var(--accent); display: flex; align-items: center; gap: 10px; }
+  .topic-header h2 .icon { font-size: 1.3rem; }
+  .toggle-icon { color: var(--muted); font-size: 1.2rem; transition: transform .3s; }
+  .topic-body { padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height .4s ease, padding .3s; }
+  .topic-body.open { max-height: 9999px; padding: 0 20px 24px; }
+
+  /* BLOCKS */
+  .block { margin-bottom: 22px; }
+  .block-label { font-size: 0.78rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .explain-box { background: var(--surface2); border-right: 4px solid var(--accent); border-radius: 8px; padding: 14px 16px; font-size: 0.97rem; line-height: 1.8; }
+  .warn-box { background: rgba(240,136,62,0.1); border: 1px solid var(--warn); border-radius: 8px; padding: 14px 16px; }
+  .warn-box .warn-title { color: var(--warn); font-weight: 800; margin-bottom: 6px; }
+  .memory-box { background: rgba(63,185,80,0.08); border: 1px solid var(--accent2); border-radius: 8px; padding: 14px 16px; }
+  .memory-box .mem-title { color: var(--accent2); font-weight: 800; margin-bottom: 6px; }
+  .exam-box { background: rgba(210,168,255,0.07); border: 1px solid var(--accent4); border-radius: 8px; padding: 14px 16px; }
+  .exam-box .exam-title { color: var(--accent4); font-weight: 800; margin-bottom: 8px; }
+
+  /* ENGLISH TERM */
+  .en { color: var(--accent); font-weight: 700; }
+  .en2 { color: var(--accent5); font-weight: 700; }
+  .en3 { color: var(--accent4); font-weight: 700; }
+  .highlight { color: var(--accent3); font-weight: 700; }
+
+  /* TABLE */
+  .comp-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.9rem; }
+  .comp-table th { background: var(--surface2); color: var(--accent); padding: 10px 12px; border: 1px solid var(--border); text-align: right; }
+  .comp-table td { padding: 9px 12px; border: 1px solid var(--border); vertical-align: top; }
+  .comp-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+
+  /* STEPS */
+  .steps { counter-reset: step; }
+  .step { display: flex; gap: 14px; margin-bottom: 14px; align-items: flex-start; }
+  .step-num { background: var(--accent); color: #000; font-weight: 900; min-width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; flex-shrink: 0; margin-top: 2px; }
+  .step-content { flex: 1; }
+  .step-title { color: var(--accent5); font-weight: 700; margin-bottom: 4px; }
+
+  /* CYCLE VISUAL */
+  .cycle-visual { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px; margin: 16px 0; }
+  .cycle-step { background: var(--surface2); border: 2px solid var(--border); border-radius: 10px; padding: 10px 14px; text-align: center; font-size: 0.82rem; min-width: 90px; }
+  .cycle-step .temp { color: var(--accent3); font-weight: 800; font-size: 1rem; }
+  .cycle-step .name { color: var(--text); margin-top: 2px; }
+  .cycle-step .time { color: var(--muted); font-size: 0.75rem; }
+  .cycle-arrow { color: var(--accent); font-size: 1.3rem; }
+  .cycle-step.special { border-color: var(--accent2); }
+  .cycle-step.special .temp { color: var(--accent2); }
+
+  /* DNA VISUAL */
+  .dna-box { background: var(--surface2); border-radius: 10px; padding: 16px; font-family: monospace; font-size: 0.9rem; overflow-x: auto; margin: 10px 0; }
+  .dna-box .strand1 { color: var(--accent); }
+  .dna-box .strand2 { color: var(--accent3); }
+  .dna-box .cut { color: var(--warn); font-weight: bold; }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+  /* NIGHT REVISION */
+  .night-section { background: linear-gradient(135deg, #0d2137, #0d1117); border: 2px solid var(--accent); border-radius: 16px; padding: 24px; margin-bottom: 30px; }
+  .night-title { color: var(--accent); font-size: 1.3rem; font-weight: 900; text-align: center; margin-bottom: 20px; }
+  .night-item { background: rgba(88,166,255,0.07); border-right: 3px solid var(--accent); border-radius: 6px; padding: 10px 14px; margin-bottom: 10px; font-size: 0.92rem; }
+  .night-item strong { color: var(--accent5); }
+
+  /* MCQ */
+  .mcq-container { }
+  .mcq-progress { background: var(--surface2); border-radius: 20px; height: 8px; margin-bottom: 20px; overflow: hidden; }
+  .mcq-progress-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .3s; border-radius: 20px; }
+  .mcq-stats { display: flex; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+  .stat-box { background: var(--surface2); border-radius: 10px; padding: 10px 16px; text-align: center; flex: 1; min-width: 80px; }
+  .stat-box .stat-num { font-size: 1.4rem; font-weight: 900; }
+  .stat-box .stat-label { font-size: 0.75rem; color: var(--muted); }
+  .stat-box.correct .stat-num { color: var(--correct); }
+  .stat-box.wrong .stat-num { color: var(--wrong); }
+  .stat-box.total .stat-num { color: var(--accent); }
+  
+  .question-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+  .question-num { font-size: 0.78rem; color: var(--muted); font-weight: 700; letter-spacing: 2px; margin-bottom: 8px; }
+  .question-text { font-size: 1rem; color: var(--text); margin-bottom: 16px; line-height: 1.6; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); padding: 12px 16px; border-radius: 10px; cursor: pointer; text-align: right; font-size: 0.9rem; transition: all .2s; display: flex; align-items: center; gap: 10px; }
+  .option-btn:hover:not(:disabled) { border-color: var(--accent); background: rgba(88,166,255,0.08); }
+  .option-btn .opt-letter { background: var(--border); color: var(--muted); width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; flex-shrink: 0; }
+  .option-btn.correct-ans { background: rgba(63,185,80,0.15); border-color: var(--correct); }
+  .option-btn.correct-ans .opt-letter { background: var(--correct); color: #000; }
+  .option-btn.wrong-ans { background: rgba(255,123,114,0.15); border-color: var(--wrong); }
+  .option-btn.wrong-ans .opt-letter { background: var(--wrong); color: #000; }
+  .option-btn:disabled { cursor: default; }
+  .feedback { margin-top: 14px; padding: 14px 16px; border-radius: 10px; font-size: 0.9rem; display: none; }
+  .feedback.show { display: block; }
+  .feedback.correct { background: rgba(63,185,80,0.1); border: 1px solid var(--correct); }
+  .feedback.wrong { background: rgba(255,123,114,0.1); border: 1px solid var(--wrong); }
+  .feedback-icon { font-size: 1.1rem; font-weight: 900; margin-bottom: 6px; }
+  .feedback.correct .feedback-icon { color: var(--correct); }
+  .feedback.wrong .feedback-icon { color: var(--wrong); }
+
+  .mcq-nav { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+  .mcq-nav button { background: var(--surface2); border: 1px solid var(--border); color: var(--text); padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 0.9rem; transition: all .2s; }
+  .mcq-nav button:hover { border-color: var(--accent); color: var(--accent); }
+  .mcq-nav button.primary { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 700; }
+
+  /* CONFUSE LIST */
+  .confuse-item { background: rgba(255,123,114,0.07); border: 1px solid rgba(255,123,114,0.3); border-radius: 8px; padding: 12px 16px; margin-bottom: 10px; }
+  .confuse-item .confuse-title { color: var(--danger); font-weight: 800; margin-bottom: 4px; }
+
+  /* RESPONSIVE */
+  @media(max-width:600px) {
+    .cycle-visual { flex-direction: column; align-items: center; }
+    .cycle-arrow { transform: rotate(90deg); }
+    .comp-table { font-size: 0.8rem; }
+  }
+
+  /* LIST STYLE */
+  .ar-list { padding-right: 20px; margin: 8px 0; }
+  .ar-list li { margin-bottom: 6px; line-height: 1.7; }
+
+  .tag { display: inline-block; background: var(--tag-bg); color: var(--tag-text); border-radius: 4px; padding: 1px 7px; font-size: 0.8rem; font-weight: 700; margin: 0 2px; }
+
+  .breadcrumb { color: var(--muted); font-size: 0.82rem; margin-bottom: 16px; }
+
+  footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 30px 20px; border-top: 1px solid var(--border); margin-top: 40px; }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  /* English runs inside Arabic text: keep them left-to-right and isolated */
+  .en, .en2, .en3 { direction: ltr; unicode-bidi: isolate; display: inline-block; text-align: left; }
+  .comp-table .en { display: inline; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🐄 Animal Production – File 2</h1>
+  <p>StudyFlow | شرح بالعربي مع كل المصطلحات العلمية بالإنجليزي</p>
+  <div class="parts-badge">
+    <span>Lecture 3 – Hardy-Weinberg Law</span>
+    <span>Lecture 4 – Factors Altering Gene &amp; Genotype Frequencies</span>
+  </div>
+</div>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="showSection('lec3')">📘 المحاضرة الثالثة</button>
+  <button class="nav-btn" onclick="showSection('lec4')">📗 المحاضرة الرابعة</button>
+  <button class="nav-btn" onclick="showSection('revision')">🔥 ليلة الامتحان</button>
+  <button class="nav-btn" onclick="showSection('mcq')">📝 100 MCQ</button>
+</nav>
+
+<div class="main">
+
+<div id="lec3" class="section active">
+  <div class="breadcrumb">File 2 → Lecture 3 → Hardy-Weinberg Law</div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">⚖️</span> مين هاردي وواينبرج، وإيه حكاية القانون ده؟</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body open">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          في سنة <span class="highlight">1908</span>، عالم رياضيات إنجليزي اسمه <span class="en">Goodfrey-Hardy</span> وطبيب ألماني اسمه <span class="en">Wilhelm Weinberg</span> عملوا موديلات ومعادلات رياضية بتوصف إيه اللي بيحصل لـ<span class="en">gene pool</span> المجتمع تحت ظروف مختلفة.
+          <br><br>
+          الناتج كان مجموعة معادلات بتوصف تأثير <span class="highlight">التزاوج العشوائي</span> على تكرارات الأليلات وتكرارات الطُرز الجينية في مجتمع كبير. المجموعة دي اسمها <span class="highlight">قانون هاردي-واينبرج</span>.
+          <br><br>
+          يعني القانون مش اكتشاف جديد للوراثة، ده <span class="highlight">أداة حسابية</span> بتقولك: لو التزاوج عشوائي والمجتمع كبير، التكرارات هتفضل ثابتة، وفي علاقة بسيطة بين تكرار الجين وتكرار الطراز.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">نص القانون (State of the law)</div>
+        <div class="explain-box">
+          في مجتمع كبير، تزاوجه عشوائي، ومفيش <span class="en">selection</span> ولا <span class="en">mutation</span> ولا <span class="en">migration</span> ولا <span class="en">chance</span>:
+          <br><br>
+          • تكرارات الجينات وتكرارات الطُرز الجينية <span class="highlight">ثابتة من جيل لجيل</span>.
+          <br>• وفيه <span class="highlight">علاقة بسيطة</span> بين تكرار الجين وتكرار الطراز الجيني.
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ خلي بالك – الشروط الخمسة</div>
+        المجتمع كبير + تزاوج عشوائي + مفيش selection + مفيش mutation + مفيش migration. لو أي شرط اتكسر، القانون مش بينطبق والتكرارات هتتغير.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>1908 – Hardy (رياضيات) + Weinberg (طب) – قانون التزاوج العشوائي</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🎯</span> أهمية القانون (ليه أصلاً بنستخدمه؟)</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الأهمية بوجهين</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">بيحدد شروط مثالية</div>القانون بيحط مجموعة شروط مثالية (<span class="en">ideal conditions</span>) بتخلينا نقدر نقدّر تكرارات الأليلات وتكرارات الطُرز في المجتمعات اللي الافتراضات بتتحقق فيها.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">بيتنبأ بالنسل</div>بيدّي علاقة رياضية بين تكرارات الطُرز وتكرارات الجينات، وده بيسمح بالتنبؤ بتكرارات طُرز النسل اعتمادًا على تكرارات أليلات الآباء.</div></div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">بس في الواقع…</div>
+        <div class="explain-box">
+          صعب جدًا تلاقي مجتمع طبيعي بيحقق كل الشروط دي. في الطبيعة المجتمعات <span class="highlight">ديناميكية</span> (<span class="en">populations are dynamic</span>)، والتغيّر في الحجم والتركيب جزء من دورة حياتها. عشان كده القانون بيبقى <span class="highlight">مقياس مثالي</span> بنقارن بيه الواقع.
+        </div>
+      </div>
+
+      <div class="exam-box">
+        <div class="exam-title">🎯 في الامتحان</div>
+        <b>Importance of Hardy-Weinberg law is two folds:</b> (1) شروط مثالية لتقدير التكرارات، (2) علاقة رياضية للتنبؤ بتكرارات طُرز النسل.
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">📋</span> افتراضات القانون (شروط التوازن)</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الست شروط (MCQ مهم جدًا)</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">المجتمع كبير بما يكفي</div>عشان أخطاء المعاينة والتأثيرات العشوائية تبقى مهملة (<span class="en">sampling errors &amp; random effects are negligible</span>).</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">التزاوج عشوائي</div><span class="en">Mating within the population occurs at random</span>.</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">مفيش ميزة انتقائية لطراز معين</div>يعني مفيش اختلاف في الوفاة ولا اختلاف في التكاثر (<span class="en">no differential mortality &amp; no differential reproduction</span>).</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">المجتمع مغلق</div>مفيش هجرة داخلة ولا خارجة (<span class="en">no immigration nor emigration</span>).</div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-content"><div class="step-title">مفيش طفرة</div>مفيش تحوّل من حالة أليلية لحالة تانية (<span class="en">no mutation from one allelic state to another</span>).</div></div>
+          <div class="step"><div class="step-num">6</div><div class="step-content"><div class="step-title">الانقسام الميوزي طبيعي</div>عشان <span class="en">chance</span> تبقى العامل الوحيد المؤثر في تكوين الأمشاج (<span class="en">gametogenesis</span>).</div></div>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ الفخ</div>
+        «وجود ميزة انتقائية» أو «معدل طفرة عالي» أو «هجرة» = <b>مش</b> من الافتراضات. أي سؤال بيسأل «إيه اللي مش من شروط التوازن؟» الإجابة بتكون حاجة من دول.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>«كبير – عشوائي – مفيش انتقاء – مغلق – مفيش طفرة – ميوزيس طبيعي»</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">📐</span> خصائص القانون والتنبؤ: p² و 2pq و q²</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          لو شروط القانون اتحققت، المجتمع هيبقى في <span class="highlight">توازن وراثي</span> (<span class="en">genetic equilibrium</span>)، والنتيجة حاجتين:
+          <br><br>
+          • تكرارات الأليلات مش بتتغير من جيل لجيل، وأكثر من كده: تكرارات الأليلات هي اللي بتتنبأ بتكرارات الطُرز.
+          <br>• تكرارات الطُرز الجينية هتكون بالنسب <span class="en">p²</span> و<span class="en">pq</span> و<span class="en">q²</span> بعد جيل واحد من التزاوج العشوائي.
+        </div>
+        <table class="comp-table">
+          <tbody><tr><th>أمشاج الذكر / الأنثى</th><th>P (A)</th><th>q (a)</th></tr>
+          <tr><th>P (A)</th><td>P² (AA)</td><td>Pq (Aa)</td></tr>
+          <tr><th>q (a)</th><td>Pq (Aa)</td><td>q² (aa)</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="explain-box">
+        الطُرز: <span class="en">AA – Aa – aa</span>، وتكراراتها: <span class="en">p² – 2pq – q²</span>.
+        <br><br>
+        وفيه نقطة جميلة في السلايد: تكرار أليل A في النسل = تكرار AA + نص تكرار Aa = <span class="en">P² + pq = P (p + q) = P</span>. يعني التكرار فضل زي ما هو، وده معنى الثبات.
+      </div>
+
+      <div class="explain-box">
+        والنقطة التانية: <span class="highlight">التوازن بيتحقق في جيل واحد بس من التزاوج العشوائي</span>، مهما كانت تكرارات الطُرز عند الآباء. لو تكرارات الأليلات P و q في الذكور والإناث، فتكرارات الطُرز في النسل هتبقى <span class="en">p², 2pq, q²</span>.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>P² (AA) + 2pq (Aa) + q² (aa)</strong>، والتوازن بيحصل في جيل واحد.
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🧮</span> إثبات القانون: التسع تزاوجات</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          إثبات القانون (<span class="en">verification or proofing</span>) بيتم بمجتمع افتراضي بيتزاوج عشوائيًا، وفيه موضع بأليلين، وتكرارات الجينات والطُرز في الآباء كالتالي: <span class="en">AA = P²</span>، <span class="en">Aa = 2pq</span>، <span class="en">aa = q²</span>، وتكرار الأليلين <span class="en">P</span> و<span class="en">q</span>.
+          <br><br>
+          مع التزاوج العشوائي، فيه <span class="highlight">تسع أنواع تزاوج</span>، وكل نوع ليه تكرار. وبعد ما نحسبهم كلهم، بنلاقي إن تكرارات الطُرز في النسل رجعت تاني <span class="en">p², 2pq, q²</span>.
+        </div>
+        <table class="comp-table">
+          <tbody><tr><th>التزاوج</th><th>تكرار التزاوج</th><th>AA</th><th>Aa</th><th>aa</th></tr>
+          <tr><td>AA × AA</td><td>P⁴</td><td>P⁴</td><td>—</td><td>—</td></tr>
+          <tr><td>AA × Aa</td><td>4p³q</td><td>2p³q</td><td>2p³q</td><td>—</td></tr>
+          <tr><td>Aa × AA</td><td>4p³q</td><td>2p³q</td><td>2p³q</td><td>—</td></tr>
+          <tr><td>AA × aa</td><td>2p²q²</td><td>—</td><td>2p²q²</td><td>—</td></tr>
+          <tr><td>aa × AA</td><td>2p²q²</td><td>—</td><td>2p²q²</td><td>—</td></tr>
+          <tr><td>Aa × Aa</td><td>4p²q²</td><td>p²q²</td><td>2p²q²</td><td>p²q²</td></tr>
+          <tr><td>Aa × aa</td><td>4pq³</td><td>—</td><td>2pq³</td><td>2pq³</td></tr>
+          <tr><td>aa × Aa</td><td>4pq³</td><td>—</td><td>2pq³</td><td>2pq³</td></tr>
+          <tr><td>aa × aa</td><td>q⁴</td><td>—</td><td>—</td><td>q⁴</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="explain-box">
+        لما تجمع الأعمدة التلاتة الأخيرة، هتلاقي المجموع رجع <span class="en">p²</span> و<span class="en">2pq</span> و<span class="en">q²</span>. وده معنى إن <span class="highlight">التكرارات ثابتة بعد جيل واحد من التزاوج العشوائي</span>.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        تسع تزاوجات = <strong>3 × 3</strong> (AA, Aa, aa × AA, Aa, aa). والمجموع النهائي دايمًا p² + 2pq + q².
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">📊</span> العلاقات المهمة: 0.5 و 0.33–0.66 والأليل النادر</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">أربع ملاحظات بتيجي MCQ</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">أقصى تكرار للمتخالف = 0.5</div>أقصى تكرار للـ<span class="en">heterozygote</span> هو <span class="highlight">0.5</span>، والقيمة دي بتحصل بس لما تكرار A و a الاتنين <span class="en">0.5</span>.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">بين 0.33 و 0.66</div>لو تكرارات الأليلات بين <span class="en">0.33</span> و<span class="en">0.66</span>، يبقى المتخالف هو <b>أكثر طراز جيني عددًا</b>.</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">الأليل النادر</div>لما تكرار أليل يبقى قليل، المتماثل (<span class="en">homozygote</span>) بالنسبة للأليل ده يبقى <b>أندر</b> الطُرز. وده اللي بيفسّر انتشار الأمراض الوراثية المتنحية زي <span class="en">albinism</span> و<span class="en">cystic fibrosis</span> و<span class="en">phenylketonuria (PKU)</span>.</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">سرعة الزيادة</div>المتخالف بيزيد بسرعة في المجتمع لما قيم P و q تتحرك بعيد عن الصفر.</div></div>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ خلي بالك</div>
+        أقصى تكرار للمتخالف <b>0.5</b> مش 1.0، وده بيفرق في حسابات كتير. ولو p = q = 0.5، يبقى 2pq = 2 × 0.5 × 0.5 = <b>0.5</b>.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>0.5 أقصى متخالف</strong> | <strong>0.33–0.66 المتخالف أكثر طراز</strong> | <strong>الأليل النادر → متماثله أندر طراز</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🏥</span> استخدامات القانون: تقدير الأليلات وحاملي الأمراض</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          القانون بيستخدم في تلات حاجات:
+          <br>• تحديد تكرارات أليلات جين معين في مجتمع معين.
+          <br>• تتبّع وتوقّع انتقال تكرارات الجينات من جيل لجيل.
+          <br>• تمثيل <span class="highlight">مجتمع مثالي</span> (ممكن ميحصلش أبدًا)، نقدر نقارن بيه المجتمع الحقيقي.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">تقدير حاملي الأمراض المتنحية</div>
+        <div class="explain-box">
+          كتير من الأمراض الوراثية متنحية، فبتظهر بس في الأفراد <span class="en">homozygous recessive</span> زي <span class="en">cystic fibrosis</span> و<span class="en">PKU</span> و<span class="en">albinism</span>.
+          <br><br>
+          • تكرار الطراز المتنحي = <span class="en">q²</span>، وبنعرفه ببساطة بعدّ الأفراد المصابين في عينة من المجتمع (بشرط التزاوج العشوائي وتحقق شروط القانون في الجيل اللي قبله).
+          <br>• تكرار الحاملين (<span class="en">heterozygotes</span>) بين كل الأفراد = <span class="en">2pq</span>.
+          <br>• وتكرار الحاملين بين الأفراد الطبيعيين بس = <span class="en">Aa / (AA + Aa)</span>.
+        </div>
+      </div>
+
+      <div class="explain-box">
+        مثال يوضح الفكرة: لو مرض متنحي بيصيب 1 من كل 10,000 فرد، يبقى q² = 0.0001، و q = 0.01، و p = 0.99، وتكرار الحاملين 2pq = 2 × 0.99 × 0.01 = <span class="en">0.0198</span> يعني تقريبًا 2% من المجتمع حاملين من غير ما يظهروا مرضى.
+      </div>
+
+      <div class="exam-box">
+        <div class="exam-title">🎯 في الامتحان</div>
+        <b>Diseased animal by cystic fibrosis / PKU / albinism is ……, while the carrier is …….</b> الإجابة: المريض <b>aa</b> والحامل <b>Aa</b>.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>المريض = q²</strong> | <strong>الحامل = 2pq</strong> | <strong>الحامل بين الطبيعيين = Aa/(AA+Aa)</strong>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end lec3 part a -->
+
+<div id="lec4" class="section">
+  <div class="breadcrumb">File 2 → Lecture 4 → Factors Altering Gene &amp; Genotype Frequencies</div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🔀</span> نوعان من العمليات: منتظمة ومشتتة</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          القانون بيقول إن التكرارات ثابتة في مجتمع كبير بتزاوج عشوائي ومفيش حاجة بتغيّرها. لكن في الطبيعة المجتمعات <span class="highlight">ديناميكية</span>، والتغيّر في الحجم والتركيب جزء من دورة حياتها.
+          <br><br>
+          فالقانون بيبقى أداة: بنستخدمه كمرجع، وبندرس كل عامل بيخرجنا عن الشروط. والعوامل دي نوعين (<span class="en">the two sorts of process</span>).
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">النوعان</div>
+        <div class="comp-table" style="overflow-x:auto">
+          <table class="comp-table" style="min-width:520px">
+            <tbody><tr><th>النوع</th><th>بيحصل فين؟</th><th>بنقدر نتوقع إيه؟</th><th>أمثلة</th></tr>
+            <tr><td><b>Systematic process</b><br>(عملية منتظمة)</td><td>مجتمعات كبيرة، تغيير جماعي</td><td>الكمية <b>والاتجاه</b> — الاتنين بنتوقعهم</td><td>Migration – Mutation – Selection</td></tr>
+            <tr><td><b>Dispersive process</b><br>(عملية مشتتة / disruptive)</td><td>مجتمعات صغيرة، نتيجة المعاينة (<span class="en">sampling</span>)</td><td>الكمية بس، <b>مش الاتجاه</b></td><td>Random genetic drift (chance)</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ الفرق اللي بيتسأل عليه</div>
+        Systematic = <b>الكمية والاتجاه</b> معروفين. Dispersive = <b>الكمية بس</b> معروفة والاتجاه عشوائي، وبيحصل في <b>المجتمعات الصغيرة</b>.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>Systematic = MMS (Migration, Mutation, Selection)</strong> — كمّية + اتجاه.<br>
+        <strong>Dispersive = Drift</strong> — كمّية بس.
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🧾</span> العوامل الخمسة: مين بيغيّر الجين ومين بيغيّر الجينوتيب</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">التقسيم المهم</div>
+        <div class="explain-box">
+          في المحاضرة خمس عوامل، بس مش كلهم بيعملوا نفس الحاجة. أربعة منهم بيغيّروا <span class="highlight">تكرار الجين</span>، وواحد بس بيغيّر <span class="highlight">تكرار الطراز الجيني والصفات الظاهرة</span>.
+        </div>
+        <table class="comp-table">
+          <tbody><tr><th>العامل</th><th>بيغيّر إيه؟</th></tr>
+          <tr><td>1. Migration (gene flow)</td><td>Gene frequency</td></tr>
+          <tr><td>2. Mutations</td><td>Gene frequency</td></tr>
+          <tr><td>3. Selection</td><td>Gene frequency</td></tr>
+          <tr><td>4. Drift</td><td>Gene frequency</td></tr>
+          <tr><td>5. Mating system</td><td>Genotypic frequency &amp; phenotypic frequency</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="explain-box">
+        ونقطة منهجية مهمة من السلايد: بندرس العوامل دي <span class="highlight">واحد واحد</span>، على افتراض إن عامل واحد بس شغال في المرة الواحدة.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>«هجرة – طفرة – انتقاء – انجراف» = تغيّر الجين</strong> | <strong>«نظام التزاوج» = تغيّر الجينوتيب</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🚚</span> الهجرة (Gene flow) والمعادلات</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          الهجرة (<span class="en">migration</span>) = حركة الأفراد <span class="highlight">جوّه</span> المجتمع (<span class="en">immigration</span>) أو <span class="highlight">برّه</span> المجتمع (<span class="en">emigration</span>). وبكده ممكن تغيّر تكرار الأليل لأنها بتضيف أليلات أو بتشيل أليلات من المجتمع.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">تأثير الهجرة على المجتمع: حاجتان</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">بتدخّل أليلات جديدة</div>يعني بتزود التنوّع داخل المجتمع (<span class="en">increases variability within a population</span>).</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">بتغيّر تكرارات الأليلات في المجتمع المستقبِل</div>وده بيحصل لما تكرارات المهاجرين تختلف عن تكرارات السكان الأصليين (<span class="en">native / recipient population</span>).</div></div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">المعادلات</div>
+        <div class="explain-box">
+          افترض إن في كل جيل نسبة <span class="en">m</span> من المجتمع مهاجرين، والباقي <span class="en">(1 - m)</span> أصلاء. وتكرار الجين عند المهاجرين <span class="en">qm</span>، وعند الأصليين <span class="en">q0</span>.
+          <br><br>
+          • تكرار الجين في المجتمع المخلوط: <span class="highlight">q1 = m·qm + (1 - m)·q0</span>
+          <br>• والتغيّر في تكرار الجين بعد جيل واحد من الهجرة: <span class="highlight">Δq = q1 - q0 = m(qm - q0)</span>
+          <br>• وبعد <span class="en">t</span> جيل: <span class="highlight">qt - qm = (1 - m)^t (q0 - qm)</span>
+        </div>
+      </div>
+
+      <div class="explain-box">
+        يعني معدل التغيّر في تكرار الجين بيعتمد على حاجتين: <span class="highlight">نسبة المهاجرين</span> (<span class="en">immigration rate</span>)، و<span class="highlight">الفرق بين تكرار الجين عند المهاجرين والأصليين</span>. ولو مفيش فرق (qm = q0)، مفيش تغيّر أصلاً.
+      </div>
+
+      <div class="exam-box">
+        <div class="exam-title">🎯 في الامتحان</div>
+        المعادلة <b>Δq = m(qm - q0)</b> بتتسأل كتير. ولو مطلوب معدل الهجرة: <b>m</b>، بتتحسب من نفس العلاقة لو عندك التكرارات قبل وبعد وعدد الأجيال.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>q1 = m·qm + (1-m)·q0</strong> — «المخلوط = نصيب المهاجرين + نصيب الأصليين». و<strong>Δq = m(qm - q0)</strong>.
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">⚡</span> الطفرة (Mutation)</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          الطفرة الجينية (<span class="en">gene mutation</span>) = <span class="highlight">تغيّر وراثي في الـDNA</span> بييجي بأليل جديد (<span class="en">heritable change in the DNA to create new alleles</span>). وعادةً بتحوّل شكل أليلي لجين لشكل تاني.
+          <br><br>
+          الطفرات <span class="highlight">نادرة</span>، لكنها ممكن تكون <span class="en">beneficial</span> (مفيدة) أو <span class="en">neutral</span> (محايدة) أو <span class="en">harmful</span> (ضارة) أو <span class="en">lethal</span> (قاتلة).
+        </div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">Harmful mutation</div>بتقلل لياقة الكائن (<span class="en">fitness</span>) — يعني بتقلل الخصوبة والحيوية.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">Lethal mutation</div>بتقتل الكائن.</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">Beneficial mutation</div>بتطلع أفراد أكتر تكيّفًا مع ظروف البيئة الحالية.</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">Neutral mutation</div>ملهاش فايدة في الظروف الحالية، لكن ممكن تبقى مفيدة لو الظروف اتغيرت.</div></div>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ نقطة جوهرية</div>
+        الطفرات لوحدها نادرًا ما بتعمل تغيّر كبير في تكرارات الأليلات، لكنها بتتراكم على ملايين السنين. و<span class="highlight">الطفرة هي المصدر الوحيد للأليلات الجديدة</span>. أما التوليفات الجديدة فبتحصل بالـ<span class="en">recombination</span>.
+      </div>
+
+      <div class="block">
+        <div class="block-label">نوعان من الطفرة (من ناحية التكرار)</div>
+        <div class="comp-table" style="overflow-x:auto">
+          <table class="comp-table" style="min-width:520px">
+            <tbody><tr><th>النوع</th><th>المعنى</th><th>الأهمية</th></tr>
+            <tr><td><b>Non-recurrent</b> (غير متكررة)</td><td>طفرة بتحصل مرة ومش بتتكرر</td><td><b>قليلة الأهمية</b> — لأن الفرد الناتج فرصته في البقاء صغيرة جدًا في مجتمع كبير</td></tr>
+            <tr><td><b>Recurrent</b> (متكررة)</td><td>بتحصل بانتظام وبمعدل مميز، في اتجاه واحد أو في الاتجاهين</td><td><b>مهمة جدًا</b> — هي العامل الرئيسي اللي بيغيّر تكرار الجين</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">الحسابات</div>
+        <div class="explain-box">
+          <b>اتجاه واحد:</b> لو A1 بيتحول لـ A2 بمعدل <span class="en">μ</span>، وتكرار A1 في الجيل <span class="en">p0</span>، يبقى تكرار A1 الجديد = <span class="en">p0 - μp0</span>، والتغيّر = <span class="highlight">-μp0</span>.
+          <br><br>
+          <b>الاتجاهان:</b> لو A1 → A2 بمعدل <span class="en">μ</span> و A2 → A1 بمعدل <span class="en">v</span>، يبقى بعد جيل: <span class="en">p = p0 - μp0 + vq0</span>، والتغيّر <span class="highlight">Δp = vq0 - μp0</span>.
+          <br><br>
+          <b>التوازن:</b> بيحصل لما <span class="en">Δp = 0</span>، يعني <span class="en">μp = vq</span>، ومنها:
+          <br><span class="highlight">P = v / (μ + v)</span> و <span class="highlight">q = μ / (μ + v)</span>
+        </div>
+      </div>
+
+      <div class="explain-box">
+        ومثال من السلايد يوضح بطء الطفرة: لو معدل الطفرة A → a هو <span class="en">10⁻⁵</span> ومفيش طفرة عكسية، التوازن هيبقى تكرار A = 0. ولو تكرار A بدأ 1.00 محتاج <span class="en">1000 جيل</span> عشان يوصل 0.99، و<span class="en">2000 جيل</span> عشان ينزل من 0.50 لـ 0.49، و<span class="en">10,000 جيل</span> عشان ينزل من 0.1 لـ 0.09.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>Recurrent = مهمة</strong> | <strong>Non-recurrent = مش مهمة</strong> | <strong>Δp = vq0 - μp0</strong> | <strong>P = v/(μ+v)</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">💞</span> نظام التزاوج (Mating system)</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          ده العامل الوحيد اللي <span class="highlight">مش بيغيّر تكرار الجينات</span>، لكنه بيغيّر <span class="highlight">تكرارات الطُرز الجينية</span>، وبالتالي بيغيّر الصفات الظاهرة للمجتمع.
+          <br><br>
+          التزاوج غير العشوائي (<span class="en">non-random mating</span>) يعني إنك بتختار بنفسك مين يتزاوج مع مين، مش فرصة متساوية للكل. مثال من المزرعة: تجيب حيوان ممتاز من هنا وتزوّجه من حيوان ممتاز من هناك بالاختيار، عشان النسل يطلع بصفات عالية.
+          <br><br>
+          • التزاوج العشوائي = <span class="en">panmixia</span>.
+          <br>• الكمية = <span class="en">quantitative genetics = biometric genetics</span>.
+          <br>• النوعية = <span class="en">qualitative genetics = Mendelian</span>.
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ خلي بالك</div>
+        نظام التزاوج <b>مش</b> بيغيّر تكرار الأليل، هو بيعيد توزيع الأليلات على الطُرز. عشان كده تأثيره على التكرارات الجينية صفر، وعلى تكرارات الطُرز كبير.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>Mating system = يغيّر الجينوتيب مش الجين</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🎲</span> الانجراف الجيني (Drift) والانتقاء (Selection)</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          العاملان دول مذكوران في قائمة العوامل الخمسة، والسلايد بيشرح مكانهم في التقسيم:
+          <br><br>
+          • <span class="en">Selection</span> = عملية <span class="highlight">منتظمة</span> (systematic)، زي الهجرة والطفرة، بتغيّر تكرار الجين في كمية واتجاه معروفين. ومعناها إن فيه ميزة لطراز معين (وفيات مختلفة أو تكاثر مختلف).
+          <br>• <span class="en">Drift</span> = عملية <span class="highlight">مشتتة</span> (dispersive) بتحصل في المجتمعات الصغيرة نتيجة المعاينة، وبنقدر نتوقع <span class="highlight">الكمية</span> بس مش <span class="highlight">الاتجاه</span>، لأنها شغل <span class="en">chance</span>.
+        </div>
+      </div>
+
+      <div class="explain-box">
+        وافتكر إن القانون نفسه بيفترض «مفيش ميزة انتقائية لأي طراز» و«مفيش تأثيرات عشوائية». يعني <span class="en">selection</span> و<span class="en">drift</span> هما بالظبط الحاجتين اللي بيكسروا الافتراضات دي.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>Selection = منتظمة (اتجاه معروف)</strong> | <strong>Drift = مشتتة (اتجاه عشوائي، مجتمعات صغيرة)</strong>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end lec4 -->
+
+<div id="revision" class="section">
+  <div class="night-section">
+    <div class="night-title">🔥 ليلة الامتحان في 10 دقايق</div>
+
+    <div class="night-item"><strong>Hardy &amp; Weinberg:</strong> 1908 — عالم رياضيات إنجليزي + طبيب ألماني — معادلات بتوصف تأثير random mating على التكرارات في مجتمع كبير</div>
+    <div class="night-item"><strong>State:</strong> مجتمع كبير + تزاوج عشوائي + مفيش selection/mutation/migration/chance → التكرارات ثابتة من جيل لجيل + علاقة بسيطة بين gene freq و genotype freq</div>
+    <div class="night-item"><strong>Importance (two folds):</strong> شروط مثالية لتقدير التكرارات + علاقة رياضية للتنبؤ بتكرارات طُرز النسل من تكرارات أليلات الآباء</div>
+    <div class="night-item"><strong>Assumptions (6):</strong> مجتمع كبير – تزاوج عشوائي – مفيش ميزة انتقائية (no differential mortality/reproduction) – مجتمع مغلق – مفيش طفرة – meiosis طبيعي (chance هو العامل الوحيد)</div>
+    <div class="night-item"><strong>النتيجة:</strong> p² (AA) + 2pq (Aa) + q² (aa) = 1 — والتوازن بيحصل في جيل واحد</div>
+    <div class="night-item"><strong>Freq. of A in offspring</strong> = P² + pq = P — يعني التكرار ثابت</div>
+    <div class="night-item"><strong>Proof:</strong> 9 تزاوجات (3 × 3) وكل واحد ليه تكرار — والمجموع يرجع p², 2pq, q²</div>
+    <div class="night-item"><strong>Max heterozygote = 0.5</strong> (لما p = q = 0.5) | <strong>0.33–0.66</strong> = المتخالف أكثر طراز عددًا | <strong>أليل نادر</strong> = متماثله أندر طراز</div>
+    <div class="night-item"><strong>Applications:</strong> تقدير تكرارات الأليلات – تتبّع الانتقال بين الأجيال – مجتمع مثالي للمقارنة</div>
+    <div class="night-item"><strong>Recessive diseases</strong> (CF, PKU, albinism): المريض = q²، الحامل = 2pq، الحامل بين الطبيعيين = Aa/(AA+Aa)</div>
+
+    <div class="divider"></div>
+
+    <div class="night-item"><strong>Systematic process:</strong> Migration – Mutation – Selection — <strong>الكمية والاتجاه معروفين</strong> — مجتمعات كبيرة</div>
+    <div class="night-item"><strong>Dispersive process:</strong> Random genetic drift (chance) — <strong>الكمية بس</strong> — مجتمعات صغيرة</div>
+    <div class="night-item"><strong>5 عوامل:</strong> Migration – Mutation – Selection – Drift = يغيّروا <b>gene frequency</b> | Mating system = يغيّر <b>genotypic &amp; phenotypic frequency</b></div>
+    <div class="night-item"><strong>Migration:</strong> حركة أفراد جوّه (immigration) أو برّه (emigration). تأثيران: تدخّل أليلات جديدة (تزود التنوّع) + تغيّر تكرارات المجتمع المستقبِل</div>
+    <div class="night-item"><strong>معادلات الهجرة:</strong> q1 = m·qm + (1-m)·q0 | Δq = m(qm - q0) | qt - qm = (1-m)^t (q0 - qm)</div>
+    <div class="night-item"><strong>Mutation:</strong> تغيّر وراثي في DNA بييجي بأليل جديد — نادرة، وممكن beneficial / neutral / harmful / lethal</div>
+    <div class="night-item"><strong>الطفرة = المصدر الوحيد للأليلات الجديدة</strong> — التوليفات الجديدة بتيجي من recombination</div>
+    <div class="night-item"><strong>Non-recurrent</strong> = قليلة الأهمية | <strong>Recurrent</strong> = العامل الرئيسي لتغيّر تكرار الجين</div>
+    <div class="night-item"><strong>معادلات الطفرة:</strong> اتجاه واحد: تغيّر = -μp0 | اتجاهين: Δp = vq0 - μp0 | التوازن: P = v/(μ+v) و q = μ/(μ+v)</div>
+    <div class="night-item"><strong>Mating system:</strong> مش بيغيّر تكرار الجين، بيغيّر تكرار الطُرز → panmixia = random mating</div>
+
+    <div class="divider"></div>
+
+    <div class="night-item"><strong>أرقام متتغيّرش:</strong> 1908 – 0.5 أقصى متخالف – 0.33 و 0.66 – μ = 10⁻⁵ – 1000 / 2000 / 10,000 جيل</div>
+  </div>
+</div>
+
+<div id="mcq" class="section">
+  <div class="mcq-stats">
+    <div class="stat-box total"><div class="stat-num" id="totalCount">0</div><div class="stat-label">Answered</div></div>
+    <div class="stat-box correct"><div class="stat-num" id="correctCount">0</div><div class="stat-label">Correct</div></div>
+    <div class="stat-box wrong"><div class="stat-num" id="wrongCount">0</div><div class="stat-label">Wrong</div></div>
+  </div>
+  <div class="mcq-progress"><div class="mcq-progress-bar" id="progressBar" style="width:0%"></div></div>
+  <div id="mcq-container"></div>
+  <div class="mcq-nav">
+    <button onclick="prevQ()">← Previous</button>
+    <button onclick="nextQ()">Next →</button>
+    <button class="primary" onclick="resetMCQ()">🔄 Restart</button>
+  </div>
+</div>
+
+</div><!-- end .main -->
+
+<footer>
+  صُنع بـ ❤️ لطلاب الطب البيطري | StudyFlow
+</footer>
+
+<script>
+// ===================== NAVIGATION =====================
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+// ===================== TOGGLE =====================
+function toggle(header) {
+  const body = header.nextElementSibling;
+  const icon = header.querySelector('.toggle-icon');
+  body.classList.toggle('open');
+  icon.style.transform = body.classList.contains('open') ? 'rotate(180deg)' : '';
+}
+
+// ===================== MCQ DATA =====================
+const questions = [{"q": "The Hardy-Weinberg law was developed in which year?", "o": ["1908", "1856", "1953", "1920"], "a": 0, "e": "Hardy and Weinberg developed the models and equations in 1908."}, {"q": "The Hardy-Weinberg law describes the influence of random mating on allelic and genotypic frequencies in:", "o": ["A large population", "A small population", "An inbred line", "A single individual"], "a": 0, "e": "It describes a large population under random mating."}, {"q": "Hardy was an English mathematician and Weinberg was a:", "o": ["German physician", "French chemist", "American geneticist", "Dutch botanist"], "a": 0, "e": "Hardy was an English mathematician and Weinberg a German physician."}, {"q": "According to the law, gene and genotype frequencies remain constant from generation to generation only when:", "o": ["No selection, no mutation, no migration, and random mating occur in a large population", "Selection and mutation occur", "Migration and random mating occur", "The population is small and closed"], "a": 0, "e": "Those are the conditions of the Hardy-Weinberg equilibrium."}, {"q": "Which of the following is NOT an assumption of Hardy-Weinberg equilibrium?", "o": ["Large population size", "Random mating", "Selective advantage for certain genotypes", "Absence of mutation"], "a": 2, "e": "Selective advantage for a genotype is a violation, not an assumption."}, {"q": "One of the ideal conditions required for Hardy-Weinberg equilibrium is:", "o": ["Absence of immigration and emigration", "Presence of selection", "High mutation rate", "Small population size"], "a": 0, "e": "The population must be closed - no immigration or emigration."}, {"q": "In the Hardy-Weinberg model, the effect of random mating is:", "o": ["It ensures genotype frequencies remain predictable from allele frequencies", "It increases mutation rate", "It causes gene frequencies to fluctuate", "It selects dominant traits"], "a": 0, "e": "Random mating makes genotype frequencies predictable from allele frequencies."}, {"q": "The Hardy-Weinberg law can be applied only if:", "o": ["Chance is the only factor affecting gamete formation (normal meiosis)", "Meiosis is abnormal", "Sampling errors are frequent", "Selective mortality occurs"], "a": 0, "e": "Normal meiosis means chance is the only operative factor in gametogenesis."}, {"q": "Why is it rare to find natural populations in Hardy-Weinberg equilibrium?", "o": ["Because populations are dynamic and conditions constantly change", "Because mutation never stops only", "Because mating is always assortative", "Because selection acts equally on all genotypes"], "a": 0, "e": "Natural populations are dynamic, so the ideal conditions rarely all hold."}, {"q": "Which factor does NOT disturb Hardy-Weinberg equilibrium?", "o": ["Random mating", "Selection", "Mutation", "Migration"], "a": 0, "e": "Random mating is a condition of the equilibrium, not a disturbance."}, {"q": "The Hardy-Weinberg equilibrium provides:", "o": ["A mathematical model for predicting allele and genotype frequencies under ideal conditions", "A theory of mutation", "A model of species evolution", "A measure of selection pressure"], "a": 0, "e": "It is a mathematical model under ideal conditions."}, {"q": "The importance of the Hardy-Weinberg law is two folds: it establishes ideal conditions and:", "o": ["Provides a mathematical relationship allowing prediction of offspring genotypes from parental allele frequencies", "Explains dominance relationships", "Describes meiosis stages", "Measures mutation rates directly"], "a": 0, "e": "The second fold is the mathematical prediction relationship."}, {"q": "The assumption 'no differential mortality and no differential reproduction' means:", "o": ["There is no selective advantage for any genotype", "Mutation is absent", "The population is large", "Mating is random"], "a": 0, "e": "No selective advantage means no differential mortality or reproduction."}, {"q": "The assumption that the population is closed means:", "o": ["No immigration and no emigration", "No mutation", "No selection", "Random mating"], "a": 0, "e": "A closed population has no immigration or emigration."}, {"q": "Under Hardy-Weinberg equilibrium, genotypic frequencies after one generation of random mating are in the proportions:", "o": ["p², 2pq, q²", "p, 2q, q", "p², pq, q²", "p, q, pq"], "a": 0, "e": "The proportions are p squared, 2pq and q squared."}, {"q": "The equilibrium genotypic frequencies are attained:", "o": ["In one single generation of random mating", "After ten generations", "Only in very large populations after many generations", "Never"], "a": 0, "e": "Equilibrium is reached in one generation of random mating."}, {"q": "The frequency of the A allele among the offspring equals:", "o": ["Frequency of AA + 1/2 frequency of Aa", "Frequency of AA only", "Frequency of Aa only", "Frequency of aa + frequency of AA"], "a": 0, "e": "Allele frequency = P² + pq = P."}, {"q": "In the Hardy-Weinberg proof, the number of mating types considered is:", "o": ["Nine", "Four", "Six", "Sixteen"], "a": 0, "e": "With three genotypes there are nine types of mating."}, {"q": "In the proof of the law, the frequency of the mating AA x AA is:", "o": ["P⁴", "P²", "2P²q²", "4P³q"], "a": 0, "e": "AA x AA has frequency P squared x P squared = P to the fourth."}, {"q": "After summing all nine mating types in the proof, the genotypic frequencies among progeny are:", "o": ["p², 2pq, q²", "p, 2q, q²", "p³, 2p²q, q³", "p⁴, 4p²q², q⁴"], "a": 0, "e": "The sum returns to p squared, 2pq and q squared."}, {"q": "The maximum frequency of the heterozygote is:", "o": ["0.5", "1.0", "0.25", "0.75"], "a": 0, "e": "The maximum heterozygote frequency is 0.5."}, {"q": "The maximum heterozygote frequency occurs when the frequencies of A and a are:", "o": ["Both 0.5", "0.9 and 0.1", "1.0 and 0", "0.7 and 0.3"], "a": 0, "e": "It occurs only when both allele frequencies equal 0.5."}, {"q": "The heterozygote is the most numerous genotype when allele frequencies are between:", "o": ["0.33 and 0.66", "0.01 and 0.10", "0.80 and 0.99", "0 and 0.20"], "a": 0, "e": "Between 0.33 and 0.66 the heterozygote is the most numerous genotype."}, {"q": "When the frequency of one allele is low, the homozygote for that allele is:", "o": ["The rarest of the genotypes", "The most common genotype", "Equal in frequency to heterozygotes", "Absent"], "a": 0, "e": "A rare allele's homozygote is the rarest genotype."}, {"q": "Albinism, cystic fibrosis and phenylketonuria (PKU) are examples of:", "o": ["Rare recessive conditions in humans", "Dominant conditions", "Sex-linked lethal mutations", "Quantitative traits"], "a": 0, "e": "These are rare recessive conditions used to illustrate the rule."}, {"q": "One major purpose of the Hardy-Weinberg principle is:", "o": ["To determine allele frequencies in a population", "To measure mutation rate", "To describe dominance", "To study meiosis stages"], "a": 0, "e": "It is used to determine allele frequencies."}, {"q": "The Hardy-Weinberg law can be used to track and predict:", "o": ["How gene frequencies will be transmitted from generation to generation", "The feed intake of animals", "The phenotype of a single animal", "The number of chromosomes"], "a": 0, "e": "It tracks and predicts transmission of gene frequencies across generations."}, {"q": "The Hardy-Weinberg model represents:", "o": ["An idealized population that may never occur", "A real farm population", "A population under strong selection", "A small inbred herd"], "a": 0, "e": "It represents an idealised population used as a reference for real populations."}, {"q": "Many genetic diseases are recessive, so their expression is exhibited only by:", "o": ["Homozygous recessive individuals", "Heterozygotes", "Homozygous dominant individuals", "Males only"], "a": 0, "e": "Recessive diseases appear only in homozygous recessive individuals."}, {"q": "The frequency of a recessive phenotype in a sample is represented by:", "o": ["q²", "2pq", "p²", "q"], "a": 0, "e": "Under Hardy-Weinberg, recessive phenotype frequency is q squared."}, {"q": "The frequency of heterozygotes (carriers) among all individuals is given by:", "o": ["2pq", "q²", "p²", "pq"], "a": 0, "e": "Carrier frequency among all individuals is 2pq."}, {"q": "The frequency of heterozygotes among normal individuals is:", "o": ["Aa / (AA + Aa)", "2pq / q²", "p² / 2pq", "Aa / aa"], "a": 0, "e": "Among normal individuals the proportion is Aa divided by AA + Aa."}, {"q": "Diseased animals by cystic fibrosis, PKU or albinism are …… while carriers are ……:", "o": ["aa and Aa", "Aa and aa", "AA and Aa", "AA and aa"], "a": 0, "e": "The affected animal is homozygous recessive aa and the carrier is Aa."}, {"q": "If a recessive disease affects 1 in 10,000 individuals, q² equals:", "o": ["0.0001", "0.01", "0.00001", "0.1"], "a": 0, "e": "1/10,000 = 0.0001."}, {"q": "If q² = 0.0001, the allele frequency q equals:", "o": ["0.01", "0.0001", "0.1", "0.001"], "a": 0, "e": "q is the square root of 0.0001 = 0.01."}, {"q": "If q = 0.01 and p = 0.99, the carrier frequency 2pq is approximately:", "o": ["0.0198", "0.0001", "0.5", "0.99"], "a": 0, "e": "2 x 0.99 x 0.01 = 0.0198, about 2%."}, {"q": "The Hardy-Weinberg law allows estimation of allele frequencies of:", "o": ["Recessive genetic disorders", "Quantitative traits only", "Dominant lethal traits only", "Chromosomal abnormalities only"], "a": 0, "e": "It is used to estimate allele frequencies of recessive genetic disorders."}, {"q": "A systematic process changes gene frequency in a manner predictable:", "o": ["Both in amount and in direction", "In amount only", "In direction only", "Neither in amount nor direction"], "a": 0, "e": "Systematic processes are predictable in both amount and direction."}, {"q": "Which of the following is a systematic process?", "o": ["Migration", "Random genetic drift", "Chance sampling in small populations", "Random fixation"], "a": 0, "e": "Migration, mutation and selection are systematic processes."}, {"q": "A dispersive (disruptive) process is predictable:", "o": ["In amount but not in direction", "In direction but not in amount", "In both amount and direction", "In neither"], "a": 0, "e": "Dispersive processes are predictable in amount only."}, {"q": "The dispersive process arises in:", "o": ["Small populations from effects of sampling", "Large populations from selection", "All populations from mutation", "Populations under migration"], "a": 0, "e": "It arises in small populations from sampling effects."}, {"q": "Random genetic drift is an example of:", "o": ["A dispersive process", "A systematic process", "A mating system", "A mutation type"], "a": 0, "e": "Drift is the classic dispersive process."}, {"q": "Systematic processes include:", "o": ["Migration, mutation and selection", "Drift only", "Mating system only", "Recombination only"], "a": 0, "e": "Migration, mutation and selection are the systematic processes."}, {"q": "Which statement about natural populations is correct?", "o": ["Populations are dynamic and changes in size and structure are part of their life cycles", "Populations are always in Hardy-Weinberg equilibrium", "Populations never change in size", "Populations always mate at random"], "a": 0, "e": "Natural populations are dynamic, which is why equilibrium conditions rarely hold."}, {"q": "Studying the factors that alter gene frequencies is possible because:", "o": ["The Hardy-Weinberg law provides a baseline of stable frequencies to compare against", "Populations never change", "Mutation rates are known exactly", "Selection can be switched off"], "a": 0, "e": "Hardy-Weinberg gives a baseline of stable frequencies; deviations reveal the factors."}, {"q": "Which process changes gene frequency by chance alone?", "o": ["Random genetic drift", "Migration", "Mutation", "Selection"], "a": 0, "e": "Drift is change by chance, especially in small populations."}, {"q": "The rate of change of gene frequency under immigration depends on:", "o": ["The proportion of immigrants and the difference in gene frequency between immigrants and natives", "Only the number of immigrants", "Only the population size", "Only the mutation rate"], "a": 0, "e": "It depends on m and on (qm - q0)."}, {"q": "Which of the following factors alters genotypic frequencies but NOT gene frequencies?", "o": ["Mating system", "Migration", "Mutation", "Selection"], "a": 0, "e": "The mating system changes genotypic (and phenotypic) frequencies only."}, {"q": "Migration, mutation, selection and drift all change:", "o": ["Gene frequency", "Only phenotypic frequency", "Only genotype frequency", "Chromosome number"], "a": 0, "e": "These four alter gene frequencies."}, {"q": "The mating system alters:", "o": ["Genotypic and phenotypic frequencies", "Gene frequencies only", "Mutation rates", "Chromosome structure"], "a": 0, "e": "Mating systems alter genotypic frequencies and thereby phenotypic properties."}, {"q": "How many main factors altering gene and genotype frequencies are listed in the lecture?", "o": ["Five", "Three", "Four", "Seven"], "a": 0, "e": "Migration, mutation, selection, drift and mating system = five."}, {"q": "In studying these factors, the lecture assumes:", "o": ["Only one process is operating at a time", "All processes operate together", "No process operates at all", "Only selection operates"], "a": 0, "e": "The factors are studied separately, assuming one process at a time."}, {"q": "Non-random mating is also described as:", "o": ["A factor that changes phenotypic properties of the population", "A factor that changes allele frequencies directly", "A form of mutation", "A form of migration"], "a": 0, "e": "Non-random mating changes genotypic and phenotypic properties."}, {"q": "Random mating is also called:", "o": ["Panmixia", "Inbreeding", "Assortative mating", "Drift"], "a": 0, "e": "Random mating = panmixia."}, {"q": "Migration is defined as:", "o": ["The movement of individuals into (immigration) or out (emigration) of a population", "A change in the DNA sequence", "Differential survival of genotypes", "Random union of gametes"], "a": 0, "e": "Migration is movement of individuals in or out of a population."}, {"q": "Gene flow has two major effects. The first is:", "o": ["It introduces new alleles and increases variability within a population", "It reduces variability", "It fixes alleles", "It increases mutation rate"], "a": 0, "e": "Gene flow introduces new alleles and increases variability."}, {"q": "The second major effect of gene flow is:", "o": ["It changes allelic frequencies within the native population when immigrant frequencies differ", "It stops selection", "It prevents mutation", "It makes mating non-random"], "a": 0, "e": "When immigrant and native frequencies differ, gene flow changes native frequencies."}, {"q": "In the migration model, m represents:", "o": ["The proportion of new immigrants in each generation", "The mutation rate", "The selection coefficient", "The population size"], "a": 0, "e": "m is the proportion of immigrants per generation."}, {"q": "In the migration model, (1 - m) represents:", "o": ["The proportion of natives", "The proportion of immigrants", "The mutation rate", "The gene frequency of immigrants"], "a": 0, "e": "The remainder (1 - m) are natives."}, {"q": "The gene frequency in the mixed population is given by:", "o": ["q1 = m·qm + (1 - m)·q0", "q1 = qm + q0", "q1 = m(qm - q0)", "q1 = q0 - qm"], "a": 0, "e": "q1 = m qm + (1-m) q0."}, {"q": "The change in gene frequency after one generation of immigration is:", "o": ["Δq = m(qm - q0)", "Δq = qm + q0", "Δq = m·q0", "Δq = (1-m)(qm - q0)"], "a": 0, "e": "Δq = q1 - q0 = m(qm - q0)."}, {"q": "If the allelic frequencies of immigrants and natives are equal, the change in gene frequency is:", "o": ["Zero", "Equal to m", "Equal to q0", "Maximum"], "a": 0, "e": "When qm = q0, Δq = m(0) = 0."}, {"q": "If m = 0.1, qm = 0.6 and q0 = 0.2, then q1 equals:", "o": ["0.24", "0.26", "0.32", "0.40"], "a": 0, "e": "q1 = 0.1(0.6) + 0.9(0.2) = 0.06 + 0.18 = 0.24."}, {"q": "Using m = 0.1, qm = 0.6 and q0 = 0.2, the change Δq equals:", "o": ["0.04", "0.40", "0.06", "0.02"], "a": 0, "e": "Δq = 0.1(0.6 - 0.2) = 0.04."}, {"q": "After t generations of migration, the difference from the immigrant frequency is given by:", "o": ["qt - qm = (1 - m)^t (q0 - qm)", "qt = q0 + t·m", "qt - qm = t(q0 - qm)", "qt = m·qm"], "a": 0, "e": "That is the multi-generation migration formula."}, {"q": "As the number of generations of migration increases, (1 - m)^t:", "o": ["Approaches zero, so the population approaches the immigrant frequency", "Increases without limit", "Stays constant", "Becomes negative"], "a": 0, "e": "(1-m)^t tends to zero, so qt approaches qm."}, {"q": "The migration formula allows one to calculate:", "o": ["The effect of t generations of migration and the rate of gene flow (m)", "The mutation rate only", "The selection coefficient only", "The number of chromosomes"], "a": 0, "e": "It allows both the effect over t generations and the estimation of m."}, {"q": "Immigration brings alleles into a population, which means it:", "o": ["Increases variability within the population", "Decreases variability", "Has no effect on variability", "Removes alleles"], "a": 0, "e": "New alleles increase variability."}, {"q": "Emigration affects gene frequencies because it:", "o": ["Removes alleles from the population", "Adds new alleles", "Increases mutation", "Changes chromosome number"], "a": 0, "e": "Emigration removes alleles, changing frequencies."}, {"q": "If a large population receives immigrants with very different allelic frequencies, the gene flow effect is:", "o": ["Larger, because the difference (qm - q0) is larger", "Smaller, because the difference is larger", "Zero", "Independent of the difference"], "a": 0, "e": "Δq = m(qm - q0) grows with the difference."}, {"q": "Migration is classified as a:", "o": ["Systematic process", "Dispersive process", "Mating system", "Type of mutation"], "a": 0, "e": "Migration is a systematic process."}, {"q": "A gene mutation is:", "o": ["A heritable change in the DNA to create new alleles", "Movement of individuals between populations", "Differential survival of genotypes", "Random union of gametes"], "a": 0, "e": "Mutation is a heritable change in DNA creating new alleles."}, {"q": "Mutations are described as:", "o": ["Rare but may be beneficial, neutral, harmful or lethal", "Always lethal", "Always beneficial", "Very common and always harmful"], "a": 0, "e": "They are rare but can be beneficial, neutral, harmful or lethal."}, {"q": "A harmful mutation:", "o": ["Decreases the fitness of the organism", "Kills the organism immediately", "Always increases fertility", "Has no effect"], "a": 0, "e": "Harmful mutations reduce fitness (fertility and viability)."}, {"q": "A lethal mutation:", "o": ["Kills the organism", "Reduces fitness slightly", "Increases adaptability", "Is neutral"], "a": 0, "e": "Lethal mutations kill the organism."}, {"q": "Beneficial mutations result in individuals:", "o": ["Better adapted to current environmental conditions", "Worse adapted to the environment", "Identical to their parents", "With no phenotypic change"], "a": 0, "e": "Beneficial mutations improve adaptation to current conditions."}, {"q": "Neutral mutations:", "o": ["May offer no advantage now but may become beneficial if conditions change", "Are always harmful", "Always increase fitness", "Cannot exist"], "a": 0, "e": "Neutral mutations may become beneficial if the environment changes."}, {"q": "Which statement about the importance of mutation is correct?", "o": ["Mutations are the sole source of new alleles", "Mutations are the main source of new combinations", "Mutations rarely create new alleles", "Mutations do not affect variation"], "a": 0, "e": "Mutation is the only source of new alleles; recombination creates new combinations."}, {"q": "Mutations by themselves:", "o": ["Rarely cause significant change in allele frequencies but accumulate over millions of years", "Rapidly change allele frequencies", "Are the main cause of short-term change", "Have no evolutionary role"], "a": 0, "e": "Their individual effect is small but they accumulate over long periods."}, {"q": "Mutation provides:", "o": ["The raw genetic material upon which evolution acts", "The mechanism of random mating", "The direction of selection", "The population size limit"], "a": 0, "e": "Mutation supplies the raw genetic material for evolution."}, {"q": "Most mutations are expected to be:", "o": ["Detrimental and eliminated from the population", "Beneficial and fixed", "Neutral and fixed", "Lethal and fixed"], "a": 0, "e": "Most mutations are detrimental and are eliminated."}, {"q": "A non-recurrent mutation is:", "o": ["Of very little importance as a cause of gene frequency change", "The chief agent of gene frequency change", "Always lethal", "Always beneficial"], "a": 0, "e": "Non-recurrent mutations are of little importance because the product rarely survives."}, {"q": "A recurrent mutation is:", "o": ["The chief agent causing change of gene frequency", "Of no importance", "Only found in small populations", "A form of migration"], "a": 0, "e": "Recurrent mutations occur regularly and are the chief agent of gene frequency change."}, {"q": "If gene A1 mutates to A2 with frequency μ per generation, the frequency of newly mutated A2 genes is:", "o": ["μp0", "μq0", "p0/μ", "1 - μ"], "a": 0, "e": "The newly mutated genes equal μ times the frequency of A1 (p0)."}, {"q": "In one-direction mutation, the change of gene frequency is:", "o": ["-μp0", "+μp0", "μq0", "vq0"], "a": 0, "e": "With mutation A1 to A2 only, the change is minus μp0."}, {"q": "When mutation occurs in both directions, the frequency of A1 after one generation is:", "o": ["p0 - μp0 + vq0", "p0 + μp0 - vq0", "p0 - vq0", "p0 + μq0"], "a": 0, "e": "There is a gain of μp0 in A2 and a loss of vq0 from A2."}, {"q": "When mutation occurs in both directions, the change in gene frequency per generation is:", "o": ["Δp = vq0 - μp0", "Δp = μp0 - vq0", "Δp = μp0 + vq0", "Δp = p0 - q0"], "a": 0, "e": "Δp = vq0 - μp0."}, {"q": "Equilibrium between forward and backward mutation exists when:", "o": ["There is no net change in gene frequency (Δp = 0)", "Mutation stops completely", "Selection begins", "Migration starts"], "a": 0, "e": "Equilibrium means Δp = 0."}, {"q": "At mutation equilibrium, the equilibrium frequency of allele A is:", "o": ["P = v/(μ + v)", "P = μ/(μ + v)", "P = μv", "P = 1 - μ"], "a": 0, "e": "P = v/(μ+v) and q = μ/(μ+v)."}, {"q": "If mutation rate of A to a is 10⁻⁵ and no reverse mutation occurs, the equilibrium frequency of A is:", "o": ["0.0", "0.5", "1.0", "10⁻⁵"], "a": 0, "e": "With no reverse mutation, A eventually reaches zero."}, {"q": "With a mutation rate of 10⁻⁵ and no reverse mutation, changing the frequency of A from 1.00 to 0.99 requires:", "o": ["1000 generations", "10 generations", "100 generations", "10,000 generations"], "a": 0, "e": "The lecture states 1000 generations are required."}, {"q": "Changing the frequency of A from 0.50 to 0.49 requires:", "o": ["2000 generations", "1000 generations", "10,000 generations", "500 generations"], "a": 0, "e": "The slide gives 2000 generations for this change."}, {"q": "Changing the frequency of A from 0.1 to 0.09 requires:", "o": ["10,000 generations", "2000 generations", "1000 generations", "100 generations"], "a": 0, "e": "The slide gives 10,000 generations."}, {"q": "New combinations of alleles may arise through recombination, but new alleles occur only as a result of:", "o": ["Mutation", "Migration", "Selection", "Drift"], "a": 0, "e": "Only mutation creates new alleles."}, {"q": "Mutation is classified as a:", "o": ["Systematic process", "Dispersive process", "Mating system", "Phenotypic trait"], "a": 0, "e": "Mutation is a systematic process."}, {"q": "The mating system affects the population by changing:", "o": ["Genotypic frequencies and thereby phenotypic properties", "Gene frequencies directly", "Mutation rates", "Chromosome number"], "a": 0, "e": "It alters genotypic frequencies, not gene frequencies."}, {"q": "Non-random mating means:", "o": ["Mating is not left to equal chance; specific pairs are chosen", "Every individual mates equally often", "Only relatives mate", "Mating occurs at random"], "a": 0, "e": "Non-random mating involves choice rather than equal chance."}, {"q": "Which pairing is correct?", "o": ["Random mating = panmixia", "Random mating = drift", "Random mating = inbreeding", "Random mating = mutation"], "a": 0, "e": "Random mating is called panmixia."}, {"q": "The mating system is studied separately from the other factors because:", "o": ["It changes genotypic frequencies while the others change gene frequencies", "It is the only factor that exists in nature", "It has no effect at all", "It changes mutation rates"], "a": 0, "e": "The lecture separates it because its effect is on genotypic frequencies."}, {"q": "If a breeder chooses the best male and the best female from different herds to mate, this is:", "o": ["Non-random mating", "Random mating", "Migration", "Mutation"], "a": 0, "e": "Choosing specific parents is non-random mating."}];
+
+// ===================== MCQ STATE =====================
+let current = 0;
+let answered = 0;
+let correct = 0;
+let wrong = 0;
+const answerState = {};
+
+function renderQuestion(index) {
+  const q = questions[index];
+  const state = answerState[index];
+  const container = document.getElementById('mcq-container');
+  
+  let optionsHTML = q.o.map((opt, i) => {
+    let cls = 'option-btn';
+    if (state !== undefined) {
+      if (i === q.a) cls += ' correct-ans';
+      else if (i === state && state !== q.a) cls += ' wrong-ans';
+    }
+    return `<button class="${cls}" onclick="checkAnswer(${index}, ${i})" ${state !== undefined ? 'disabled' : ''}><span class="opt-letter">${String.fromCharCode(65+i)}</span>${opt}</button>`;
+  }).join('');
+  
+  let feedbackHTML = '';
+  if (state !== undefined) {
+    const isCorrect = state === q.a;
+    feedbackHTML = `<div class="feedback ${isCorrect ? 'correct' : 'wrong'} show">
+      <div class="feedback-icon">${isCorrect ? '✅ Correct!' : '❌ Wrong!'}</div>
+      <div>${q.e}</div>
+    </div>`;
+  }
+  
+  container.innerHTML = `<div class="question-card">
+    <div class="question-num">QUESTION ${index+1} / ${questions.length}</div>
+    <div class="question-text">${q.q}</div>
+    <div class="options">${optionsHTML}</div>
+    ${feedbackHTML}
+  </div>`;
+  
+  // update progress
+  document.getElementById('progressBar').style.width = (answered / questions.length * 100) + '%';
+  document.getElementById('totalCount').textContent = answered;
+  document.getElementById('correctCount').textContent = correct;
+  document.getElementById('wrongCount').textContent = wrong;
+}
+
+function checkAnswer(qIndex, optIndex) {
+  if (answerState[qIndex] !== undefined) return;
+  answerState[qIndex] = optIndex;
+  answered++;
+  if (optIndex === questions[qIndex].a) correct++;
+  else wrong++;
+  renderQuestion(qIndex);
+}
+
+function nextQ() {
+  if (current < questions.length - 1) { current++; renderQuestion(current); }
+}
+function prevQ() {
+  if (current > 0) { current--; renderQuestion(current); }
+}
+function resetMCQ() {
+  current = 0; answered = 0; correct = 0; wrong = 0;
+  for (let k in answerState) delete answerState[k];
+  renderQuestion(0);
+}
+
+// Init MCQ
+document.getElementById('mcq').addEventListener('click', function(e) {
+  if (this.classList.contains('active') && !document.querySelector('#mcq-container .question-card')) {
+    renderQuestion(0);
+  }
+});
+
+// Also init when tab clicked
+document.querySelector('[onclick="showSection(\'mcq\')"]').addEventListener('click', function() {
+  setTimeout(() => { if (!document.querySelector('#mcq-container .question-card')) renderQuestion(0); }, 50);
+});
+
+renderQuestion(0);
+</script>
+
+
+</body></html>

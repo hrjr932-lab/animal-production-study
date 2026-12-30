@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lec 11 &amp; 12 Production | StudyFlow</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1e2530;
+    --border: #30363d;
+    --accent: #58a6ff;
+    --accent2: #3fb950;
+    --accent3: #f78166;
+    --accent4: #d2a8ff;
+    --accent5: #ffa657;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --warn: #f0883e;
+    --danger: #ff7b72;
+    --correct: #3fb950;
+    --wrong: #ff7b72;
+    --tag-bg: #1f3a5f;
+    --tag-text: #79c0ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', Tahoma, Arial, sans-serif; font-size: 16px; line-height: 1.7; }
+  
+  /* HEADER */
+  .header { background: linear-gradient(135deg, #0d1117 0%, #1a2332 50%, #0d1117 100%); border-bottom: 2px solid var(--accent); padding: 30px 20px; text-align: center; position: relative; overflow: hidden; }
+  .header::before { content:''; position:absolute; inset:0; background: radial-gradient(ellipse at 50% 0%, rgba(88,166,255,0.12) 0%, transparent 70%); pointer-events:none; }
+  .header h1 { font-size: clamp(1.4rem, 4vw, 2.2rem); color: var(--accent); font-weight: 800; letter-spacing: 1px; }
+  .header p { color: var(--muted); margin-top: 6px; font-size: 0.95rem; }
+  .parts-badge { display: inline-flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; justify-content: center; }
+  .parts-badge span { background: var(--tag-bg); color: var(--tag-text); border: 1px solid var(--accent); border-radius: 20px; padding: 4px 14px; font-size: 0.82rem; font-weight: 700; }
+
+  /* NAV */
+  .nav { display: flex; gap: 8px; padding: 16px 20px; overflow-x: auto; border-bottom: 1px solid var(--border); background: var(--surface); flex-wrap: wrap; }
+  .nav-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--muted); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; white-space: nowrap; transition: all .2s; }
+  .nav-btn:hover, .nav-btn.active { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 700; }
+
+  /* MAIN */
+  .main { max-width: 900px; margin: 0 auto; padding: 24px 16px 60px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* TOPIC CARD */
+  .topic-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 20px; overflow: hidden; }
+  .topic-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; cursor: pointer; user-select: none; transition: background .2s; }
+  .topic-header:hover { background: var(--surface2); }
+  .topic-header h2 { font-size: 1.1rem; color: var(--accent); display: flex; align-items: center; gap: 10px; }
+  .topic-header h2 .icon { font-size: 1.3rem; }
+  .toggle-icon { color: var(--muted); font-size: 1.2rem; transition: transform .3s; }
+  .topic-body { padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height .4s ease, padding .3s; }
+  .topic-body.open { max-height: 9999px; padding: 0 20px 24px; }
+
+  /* BLOCKS */
+  .block { margin-bottom: 22px; }
+  .block-label { font-size: 0.78rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .explain-box { background: var(--surface2); border-right: 4px solid var(--accent); border-radius: 8px; padding: 14px 16px; font-size: 0.97rem; line-height: 1.8; }
+  .warn-box { background: rgba(240,136,62,0.1); border: 1px solid var(--warn); border-radius: 8px; padding: 14px 16px; }
+  .warn-box .warn-title { color: var(--warn); font-weight: 800; margin-bottom: 6px; }
+  .memory-box { background: rgba(63,185,80,0.08); border: 1px solid var(--accent2); border-radius: 8px; padding: 14px 16px; }
+  .memory-box .mem-title { color: var(--accent2); font-weight: 800; margin-bottom: 6px; }
+  .exam-box { background: rgba(210,168,255,0.07); border: 1px solid var(--accent4); border-radius: 8px; padding: 14px 16px; }
+  .exam-box .exam-title { color: var(--accent4); font-weight: 800; margin-bottom: 8px; }
+
+  /* ENGLISH TERM */
+  .en { color: var(--accent); font-weight: 700; }
+  .en2 { color: var(--accent5); font-weight: 700; }
+  .en3 { color: var(--accent4); font-weight: 700; }
+  .highlight { color: var(--accent3); font-weight: 700; }
+
+  /* TABLE */
+  .comp-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.9rem; }
+  .comp-table th { background: var(--surface2); color: var(--accent); padding: 10px 12px; border: 1px solid var(--border); text-align: right; }
+  .comp-table td { padding: 9px 12px; border: 1px solid var(--border); vertical-align: top; }
+  .comp-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+
+  /* STEPS */
+  .steps { counter-reset: step; }
+  .step { display: flex; gap: 14px; margin-bottom: 14px; align-items: flex-start; }
+  .step-num { background: var(--accent); color: #000; font-weight: 900; min-width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; flex-shrink: 0; margin-top: 2px; }
+  .step-content { flex: 1; }
+  .step-title { color: var(--accent5); font-weight: 700; margin-bottom: 4px; }
+
+  /* CYCLE VISUAL */
+  .cycle-visual { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px; margin: 16px 0; }
+  .cycle-step { background: var(--surface2); border: 2px solid var(--border); border-radius: 10px; padding: 10px 14px; text-align: center; font-size: 0.82rem; min-width: 90px; }
+  .cycle-step .temp { color: var(--accent3); font-weight: 800; font-size: 1rem; }
+  .cycle-step .name { color: var(--text); margin-top: 2px; }
+  .cycle-step .time { color: var(--muted); font-size: 0.75rem; }
+  .cycle-arrow { color: var(--accent); font-size: 1.3rem; }
+  .cycle-step.special { border-color: var(--accent2); }
+  .cycle-step.special .temp { color: var(--accent2); }
+
+  /* DNA VISUAL */
+  .dna-box { background: var(--surface2); border-radius: 10px; padding: 16px; font-family: monospace; font-size: 0.9rem; overflow-x: auto; margin: 10px 0; }
+  .dna-box .strand1 { color: var(--accent); }
+  .dna-box .strand2 { color: var(--accent3); }
+  .dna-box .cut { color: var(--warn); font-weight: bold; }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+  /* NIGHT REVISION */
+  .night-section { background: linear-gradient(135deg, #0d2137, #0d1117); border: 2px solid var(--accent); border-radius: 16px; padding: 24px; margin-bottom: 30px; }
+  .night-title { color: var(--accent); font-size: 1.3rem; font-weight: 900; text-align: center; margin-bottom: 20px; }
+  .night-item { background: rgba(88,166,255,0.07); border-right: 3px solid var(--accent); border-radius: 6px; padding: 10px 14px; margin-bottom: 10px; font-size: 0.92rem; }
+  .night-item strong { color: var(--accent5); }
+
+  /* MCQ */
+  .mcq-container { }
+  .mcq-progress { background: var(--surface2); border-radius: 20px; height: 8px; margin-bottom: 20px; overflow: hidden; }
+  .mcq-progress-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .3s; border-radius: 20px; }
+  .mcq-stats { display: flex; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+  .stat-box { background: var(--surface2); border-radius: 10px; padding: 10px 16px; text-align: center; flex: 1; min-width: 80px; }
+  .stat-box .stat-num { font-size: 1.4rem; font-weight: 900; }
+  .stat-box .stat-label { font-size: 0.75rem; color: var(--muted); }
+  .stat-box.correct .stat-num { color: var(--correct); }
+  .stat-box.wrong .stat-num { color: var(--wrong); }
+  .stat-box.total .stat-num { color: var(--accent); }
+  
+  .question-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+  .question-num { font-size: 0.78rem; color: var(--muted); font-weight: 700; letter-spacing: 2px; margin-bottom: 8px; }
+  .question-text { font-size: 1rem; color: var(--text); margin-bottom: 16px; line-height: 1.6; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); padding: 12px 16px; border-radius: 10px; cursor: pointer; text-align: right; font-size: 0.9rem; transition: all .2s; display: flex; align-items: center; gap: 10px; }
+  .option-btn:hover:not(:disabled) { border-color: var(--accent); background: rgba(88,166,255,0.08); }
+  .option-btn .opt-letter { background: var(--border); color: var(--muted); width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; flex-shrink: 0; }
+  .option-btn.correct-ans { background: rgba(63,185,80,0.15); border-color: var(--correct); }
+  .option-btn.correct-ans .opt-letter { background: var(--correct); color: #000; }
+  .option-btn.wrong-ans { background: rgba(255,123,114,0.15); border-color: var(--wrong); }
+  .option-btn.wrong-ans .opt-letter { background: var(--wrong); color: #000; }
+  .option-btn:disabled { cursor: default; }
+  .feedback { margin-top: 14px; padding: 14px 16px; border-radius: 10px; font-size: 0.9rem; display: none; }
+  .feedback.show { display: block; }
+  .feedback.correct { background: rgba(63,185,80,0.1); border: 1px solid var(--correct); }
+  .feedback.wrong { background: rgba(255,123,114,0.1); border: 1px solid var(--wrong); }
+  .feedback-icon { font-size: 1.1rem; font-weight: 900; margin-bottom: 6px; }
+  .feedback.correct .feedback-icon { color: var(--correct); }
+  .feedback.wrong .feedback-icon { color: var(--wrong); }
+
+  .mcq-nav { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+  .mcq-nav button { background: var(--surface2); border: 1px solid var(--border); color: var(--text); padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 0.9rem; transition: all .2s; }
+  .mcq-nav button:hover { border-color: var(--accent); color: var(--accent); }
+  .mcq-nav button.primary { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 700; }
+
+  /* CONFUSE LIST */
+  .confuse-item { background: rgba(255,123,114,0.07); border: 1px solid rgba(255,123,114,0.3); border-radius: 8px; padding: 12px 16px; margin-bottom: 10px; }
+  .confuse-item .confuse-title { color: var(--danger); font-weight: 800; margin-bottom: 4px; }
+
+  /* RESPONSIVE */
+  @media(max-width:600px) {
+    .cycle-visual { flex-direction: column; align-items: center; }
+    .cycle-arrow { transform: rotate(90deg); }
+    .comp-table { font-size: 0.8rem; }
+  }
+
+  /* LIST STYLE */
+  .ar-list { padding-right: 20px; margin: 8px 0; }
+  .ar-list li { margin-bottom: 6px; line-height: 1.7; }
+
+  .tag { display: inline-block; background: var(--tag-bg); color: var(--tag-text); border-radius: 4px; padding: 1px 7px; font-size: 0.8rem; font-weight: 700; margin: 0 2px; }
+
+  .breadcrumb { color: var(--muted); font-size: 0.82rem; margin-bottom: 16px; }
+
+  footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 30px 20px; border-top: 1px solid var(--border); margin-top: 40px; }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  /* English runs inside Arabic text: keep them left-to-right and isolated */
+  .en, .en2, .en3 { direction: ltr; unicode-bidi: isolate; display: inline-block; text-align: left; }
+  .comp-table .en { display: inline; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🐄 Animal Production – Lec 11 &amp; 12</h1>
+  <p>StudyFlow | شرح بالعربي مع كل المصطلحات العلمية بالإنجليزي</p>
+  <div class="parts-badge">
+    <span>Lecture 11 – Some Genetic Parameters of Population</span>
+    <span>Lecture 12 – Genetic Improvement (Part 1)</span>
+  </div>
+</div>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="showSection('lec11')">📘 المحاضرة ١١</button>
+  <button class="nav-btn" onclick="showSection('lec12')">📗 المحاضرة ١٢</button>
+  <button class="nav-btn" onclick="showSection('revision')">🔥 ليلة الامتحان</button>
+  <button class="nav-btn" onclick="showSection('mcq')">📝 100 MCQ</button>
+</nav>
+
+<div class="main">
+
+<div id="lec11" class="section active">
+  <div class="breadcrumb">Lec 11 → Some Genetic Parameters of Population</div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">📏</span> Heritability: يعني إيه «قوة التوريث»؟</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body open">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          الـ<span class="en">heritability</span> مصطلح بيوصف <span class="highlight">قوة توريث الصفة</span>: يعني الصفة دي احتمال إنها تنتقل للجيل اللي بعده قد إيه؟
+          <br><br>
+          وبتُعرَّف كمان كـ: <span class="en">the amount of the superiority of the parent above their contemporaries which on average is passed on to offspring</span> — يعني قد إيه من تفوق الأب على أقرانه هو اللي بينتقل فعلاً للنسل في المتوسط.
+          <br><br>
+          ورمزها <span class="en">h²</span>، وبتتراوح من <span class="highlight">0 إلى 1</span> أو من 0% إلى 100%.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">التعريفات الخمسة (بتيجي MCQ)</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">Broad sense (h²b)</div>كل التباين الوراثي كنسبة من التباين الظاهري الكلي.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">Narrow sense (h²n)</div>نسبة التباين الظاهري الكلي اللي بترجع للتباين الوراثي الإضافي (additive).</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">In regression term</div>انحدار القيمة التربوية (breeding value) على القيمة الظاهري.</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">In correlation term</div>الارتباط الخطي بين القيمة التربوية والطراز الظاهري.</div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-content"><div class="step-title">Realized heritability</div>نسبة تفوق الآباء المختارين اللي متوقع إنه يتحقق فعلاً في نسلهم.</div></div>
+        </div>
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>h² من 0 لـ 1</strong> — وخمس تعريفات: Broad / Narrow / Regression / Correlation / Realized.
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">⚖️</span> Broad sense مقابل Narrow sense</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="comp-table" style="overflow-x:auto">
+          <table class="comp-table" style="min-width:540px">
+            <tbody><tr><th>الوجه</th><th>Broad sense (h²b)</th><th>Narrow sense (h²n)</th></tr>
+            <tr><td>بيشمل إيه</td><td>كل التباين الوراثي (Additive + non-additive = Dominance + Epistatic)</td><td>بيقدّر أساسًا الفعل الجيني الإضافي (additive) أو متوسطات التأثيرات</td></tr>
+            <tr><td>الاستخدام في التنبؤ</td><td><b>لا يمكن</b> استخدامه في التنبؤ</td><td><b>مفيد</b> في التنبؤ (طريقة عملية)</td></tr>
+            <tr><td>الصفة</td><td>نظري (<span class="en">theoretical</span>)</td><td>عملي (<span class="en">practical</span>)</td></tr>
+            <tr><td>ليه؟</td><td>لأنه تباين الطُرز الجينية، والآباء مش بينقلوا طرازهم الجيني، بينقلوا <b>جين واحد</b> من كل موضع</td><td>بيعبّر عن نسبة التقدم الوراثي المتوقع في الجيل القادم</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+
+      <div class="explain-box">
+        الـnarrow sense كمان بيقولك قد إيه من تفوق أو تدني الفرد الظاهري بيمثّل قيمته التربوية للصفة. عشان كده هو اللي بنستخدمه في التنبؤ وفي حساب الاستجابة للاختيار.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>Broad = نظري + مش بيتنبأ</strong> | <strong>Narrow = عملي + بيتنبأ</strong> (additive بس).
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🛠️</span> بنستخدم الـheritability في إيه؟</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الاستخدامات الخمسة</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content">تقدير القيمة التربوية (<span class="en">breeding value — B.V</span>) من الطراز الظاهري (P) لكل فرد: القيمة التربوية لصفة واحدة بتتقدّر كالتفوق أو التدني الظاهري.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content">التنبؤ بالاستجابة للاختيار (<span class="en">response to selection</span>).</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-content">تقدير الارتباط الوراثي (<span class="en">genetic correlation</span>).</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-content">بيان التحسين الوراثي المتوقع من اختيار الأفراد ظاهريًا.</div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-content">صياغة خطط تربية فعّالة.</div></div>
+        </div>
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>BV + Response + Genetic correlation + Improvement + Breeding plans</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">📊</span> تصنيف الصفات حسب h² (منخفضة/متوسطة/عالية)</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="comp-table" style="overflow-x:auto">
+          <table class="comp-table" style="min-width:560px">
+            <tbody><tr><th>الفئة</th><th>المعنى</th><th>الاختيار الأنسب</th><th>أمثلة</th></tr>
+            <tr><td><b>Low</b><br>0 – 0.1</td><td>ارتباط ضعيف بين الجينوتيب والفينوتيب، وتأثيرات additive صغيرة، وممكن يكون dominance / over-dominance / epistasis مهم</td><td>الاعتماد على أداء الأقارب (collateral &amp; progeny)</td><td>صفات اللياقة: الخصوبة والصفات التناسلية</td></tr>
+            <tr><td><b>Medium</b><br>0.1 – 0.3</td><td>بين الاتنين</td><td>مزيج</td><td>معظم الصفات الإنتاجية: اللبن، الدهن، إنتاج الصوف</td></tr>
+            <tr><td><b>High</b><br>0.3 أو أكتر</td><td>ارتباط قوي بين الفينوتيب والجينوتيب، والفعل الجيني الإضافي مهم، و«الأحسن × الأحسن» بيدي نسل مرغوب</td><td>الاختيار على أساس الطراز الظاهري للفرد نفسه</td><td>الصفات الهيكلية (طول الجسم، الارتفاع، قياسات العضلات)، صفات الذبيحة، ونسبة الدهن</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ الفخ</div>
+        لو الـheritability واطية، الاختيار على أساس الفرد نفسه مش هيجيب نتيجة سريعة — لازم تبص على الأقارب والنسل. ولو عالية، الاختيار على الفرد نفسه أسرع طريق.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>0–0.1 = خصوبة</strong> | <strong>0.1–0.3 = إنتاج</strong> | <strong>0.3+ = هيكل وذبيحة ودهن</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🔬</span> طرق تقدير الـheritability</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">المجموعتان</div>
+        <div class="explain-box">
+          <b>1) تشابه الأقارب (resemblance among relatives):</b>
+          <br>• <span class="en">Sib analysis</span>: بطريقة التوائم (identical &amp; fraternal)، أو طريقة نصف الأشقاء (half sib)، أو الأشقاء الكاملين (full sib).
+          <br>• <span class="en">Relationship between parents &amp; offspring</span>: انحدار النسل على متوسط الأبوين، أو انحدار النسل على الأم.
+          <br><br>
+          <b>2) Realized heritability:</b> من تجارب الاختيار.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">تفاصيل التصميمات</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">Half sib method</div>مفيد للحيوانات وحيدة الولادة ذات الفترة الجيلية الطويلة زي الأبقار: كل طلوقة تتزوّج عدة أمهات، وكل واحدة تنتج نسل واحد.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">Nested (hierarchical) design = full sib method</div>كل طلوقة تتزوّج عدة أمهات، وكل تزاوج ينتج عدة نسل. ومعامل التربية الداخلية = صفر.</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">Regression of offspring on mid-parents</div>الطلوقة تتزوّج عدة أمهات، وكل أم تنتج نسل واحد.</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">Regression of offspring on dam</div>الطلوقة تتزوّج عدة أمهات، وكل أم تنتج عدة نسل.</div></div>
+        </div>
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>Sib (twin/half/full) + Regression (mid-parent/dam) + Realized</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🧮</span> Realized heritability: R و S</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">التعريف والمعادلة</div>
+        <div class="explain-box">
+          الـrealized heritability بتتقدّر بإننا نعبّر عن الاستجابة للاختيار كنسبة من الفرق الانتخابي:
+          <br><br>
+          <span class="highlight">Realized h² = Response (R) / Selection differential (S)</span>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">المصطلحان</div>
+        <div class="comp-table">
+          <tbody><tr><th>المصطلح</th><th>معناه</th><th>المعادلة</th></tr>
+          <tr><td><b>Response to selection (R)</b></td><td>مقدار تفوق أو تدني الجيل الحالي عن الجيل اللي قبله</td><td><span class="en">R = average of progeny − average of population</span></td></tr>
+          <tr><td><b>Selection differential (S)</b></td><td>الفرق بين الآباء المختارين ومتوسط المجتمع اللي اتختاروا منه</td><td><span class="en">S = average of selected parents − average of population</span></td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="explain-box">
+        وسميت <span class="en">realized</span> لأنها في الأساس وصف للاستجابة للاختيار اللي حصلت فعلاً، مش تقدير نظري.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>h² = R / S</strong> — R استجابة، S فرق انتخابي.
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🔁</span> Repeatability (التكرارية)</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">التعريف</div>
+        <div class="explain-box">
+          التكرارية (<span class="en">repeatability</span>) هي:
+          <br>• معامل الارتباط بين سجلين أو قياسين مختلفين على نفس الحيوان.
+          <br>• أو معامل الارتباط بين سجلات أو قياسات متكررة لنفس الصفة.
+          <br>• أو نسبة التباين الظاهري الكلي للصفة اللي بترجع لفروق دائمة بين الأفراد.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">العلاقة بينها وبين الـheritability</div>
+        <div class="explain-box">
+          لازم تكون: <span class="highlight">R ≥ h²b ≥ h²n</span> لنفس الصفة في نفس المجتمع.
+          <br><br>
+          وزي الـh²، التكرارية <span class="highlight">مش ثابت بيولوجي</span>.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">القدرة الإنتاجية (MPPA) وأمثلة</div>
+        <div class="explain-box">
+          من التكرارية بنقدّر القدرة الإنتاجية الأكثر احتمالًا (<span class="en">most probable producing ability — MPPA</span>)، سواء من سجل واحد للفرد أو من عدد سجلات.
+          <br><br>
+          • وزن الفطام في أبقار اللحم: <span class="highlight">40%</span>.
+          <br>• حجم البطن عند الفطام في الخنازير: <span class="highlight">16%</span>.
+          <br><br>
+          ولو عندك سجل واحد بس: تكرارية عالية = ممكن تستبعد الحيوان من أول سجل، وتكرارية واطية = الأفضل تستنى سجلات أكتر.
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ الفرق بينهم في سطر</div>
+        التكرارية بتقولك إن الفرد <b>هيكرر نفس السجل</b> طول حياته. أما الـheritability فبتقولك قد إيه من تفوقه <b>هينتقل لنسله</b>.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>R ≥ h²b ≥ h²n</strong> | <strong>weaning weight 40% – litter size 16%</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🔗</span> الارتباطات (Correlations) في التربية</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          المربي عارف إن زيادة إنتاج اللبن بتأثر على نسبة الدهن، وزيادة معدل النمو ممكن تزوّد ترسيب الدهن في الذبيحة، وزيادة وزن الجسم ممكن تزوّد الخصوبة والوفيات عند الميلاد.
+          <br><br>
+          والعلاقات دي بتُعبّر عنها إحصائيًا بالارتباط (<span class="en">correlation</span>) على مقياس من <span class="en">-1 → 0 → +1</span>:
+          <br>• ارتباط موجب: لما صفة تزيد، التانية تزيد.
+          <br>• ارتباط سالب: لما صفة تزيد، التانية تقل.
+          <br><br>
+          والتقسيم: منخفض <span class="en">0 – 0.3</span>، متوسط <span class="en">0.4 – 0.5</span>، عالي <span class="en">0.6 وأعلى</span>.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">الأنواع التلاتة</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">Phenotypic correlation (rp)</div>ارتباط بين صفتين كميتين، بيوصف لأي درجة الأفراد فوق أو تحت أو قريب من المتوسط في الصفة التانية.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">Genetic correlation (rg)</div>مقياس لدرجة إن نفس الجينات أو جينات مرتبطة بقوة بتسبب تغيّر مشترك في صفتين مختلفتين.</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">Environmental correlation</div>ارتباط بين صفات ناتج من نفس التأثير البيئي.</div></div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">الارتباط الوراثي: موجب وسالب</div>
+        <div class="comp-table">
+          <tbody><tr><th>النوع</th><th>معناه</th><th>مثال</th></tr>
+          <tr><td>Positive rg</td><td>الصفتان مرتبطتان فسيولوجيًا ووراثيًا أو متأثرتان بنفس الجينات، والاختيار لتحسين واحدة بيحسّن التانية</td><td>وزن الجسم عند سنة والخصوبة في الأغنام</td></tr>
+          <tr><td>Negative rg</td><td>الاختيار لتحسين صفة بيسبب نقص في الصفة التانية المرتبطة بيها وراثيًا</td><td>نسبة دهن اللبن وإنتاج اللبن في أبقار اللبن</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="explain-box">
+        وليه بيحصل ارتباط وراثي؟ لسببين: (1) بعض الجينات اللي بتأثر على صفة بتأثر على التانية — وده اسمه <span class="en">pleiotropy</span>، (2) بعض الجينات بتكون مرتبطة بقوة على نفس الكروموسوم لدرجة إنها نادرًا ما بتفترق في الانقسام الميوزي.
+        <br><br>
+        وأهمية الارتباط الوراثي: بيوريك إيه اللي متوقع يتغير في الجيل القادم.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>rp / rg / re</strong> | والارتباط الوراثي سببه: <strong>Pleiotropy + Linkage</strong>.
+      </div>
+    </div>
+  </div>
+
+</div><!-- end lec11 -->
+
+<div id="lec12" class="section">
+  <div class="breadcrumb">Lec 12 → Genetic Improvement (Part 1)</div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">📈</span> التحسين الوراثي: تعريفه وليه مهم</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">التعريف</div>
+        <div class="explain-box">
+          التحسين الوراثي (<span class="en">genetic improvement = genetic progress = genetic gain</span>) = <span class="highlight">زيادة تكرار الجين المرغوب وتقليل تكرار الجين غير المرغوب</span>.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">أهميته</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">دائم وتراكمي</div>لأنه بيفضل موجود وبيكتمل مع الاختيار المستمر.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">مجدي اقتصاديًا</div>عادةً عالي الكفاءة من ناحية التكلفة.</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">محتاج رؤية واضحة</div>لازم تكون عارف الصفات المهمة اقتصاديًا عشان أي استراتيجية تحسين تنجح.</div></div>
+        </div>
+      </div>
+
+      <div class="explain-box">
+        والهدف مش تحسين فرد واحد، لكن <span class="highlight">تحسين المجتمعات والأجيال الجاية</span> بزيادة نسبة الجينات المرغوبة في المجتمع.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>Genetic improvement = جينات مرغوبة ↑ + غير مرغوبة ↓</strong> — ودائم وتراكمي ومجدي.
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🧰</span> الأدوات والاستراتيجيات</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الأداتان الأساسيتان</div>
+        <table class="comp-table">
+          <tbody><tr><th>Selection</th><th>Mating system</th></tr>
+          <tr><td>مين الأفراد اللي هيبقوا آباء؟<br>كام نسل ينتجوا؟<br>قد إيه يفضلوا في مجتمع التربية؟</td><td>أنهي ذكور مختارة تتزوّج بأنهي إناث مختارة؟</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="block">
+        <div class="block-label">استراتيجيات التقدم الوراثي بالاختيار (3)</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">Selection between breeds or strains</div>استبدال سلالة أو خط بسلالة تانية.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">Selection within breeds or strains</div>اختيار الآباء الأحسن جوه السلالة نفسها.</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">Cross-breeding</div>تزاوج أبوين من سلالتين أو أكتر أو أنواع مختلفة.</div></div>
+        </div>
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>Between – Within – Crossbreeding</strong> | والأدوات: Selection + Mating.
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">1️⃣</span> العامل الأول: Heritability (بالمثال الحسابي)</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          الـheritability هي نسبة التباين الناتج عن فروق وراثية ممكن تنتقل للنسل. <span class="highlight">كل ما الـheritability أعلى، كل ما التقدم الوراثي أكبر</span>، لأن نسبة أكبر من تفوق الآباء بتنتقل للنسل.
+          <br><br>
+          وقيم الـheritability بتختلف بين الصفات — مثال: صفات النمو (وزن 200 و400 و600 يوم). وباستخدامها تقدر تتوقع مقدار التقدم أو التراجع في صفات مختلفة من التزاوجات: لو الآباء متفوقين وراثيًا، النسل هيتحسن؛ ولو أقل، ممكن يحصل تراجع.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">المثال الحسابي في السلايد</div>
+        <div class="explain-box">
+          عندك قطيع متوسط الزيادة اليومية في التسمين = <span class="en">2.40 lb/day</span>. اخترت طلائق بتزيد <span class="en">3.20</span> وعجلات بتزيد <span class="en">2.80</span>.
+          <br><br>
+          • تفوق الأمهات = 2.80 − 2.40 = <span class="en">0.40</span>
+          <br>• تفوق الطلائق = 3.20 − 2.40 = <span class="en">0.80</span>
+          <br>• تفوق الآباء (المتوسط) = (0.40 + 0.80) ÷ 2 = <span class="en">0.60</span>
+          <br>• الـheritability للصفة = <span class="en">0.34</span>
+          <br>• التقدم الوراثي المتوقع = 0.60 × 0.34 = <span class="highlight">0.20 lb/day</span>
+          <br>• متوسط النسل المتوقع = 2.40 + 0.20 = <span class="highlight">2.60 lb/day</span>
+        </div>
+      </div>
+
+      <div class="explain-box">
+        والمثال بيوضح نقطتين:
+        <br>1) لو الآباء المختارين مكانوش متفوقين على متوسط القطيع، مكانش هيحصل أي تحسين وراثي مهما كانت الـheritability.
+        <br>2) مقدار التقدم بيعتمد كمان على قد إيه الصفة عالية الـheritability.
+      </div>
+
+      <div class="block">
+        <div class="block-label">قرارات عملية مبنية على h²</div>
+        <div class="explain-box">
+          • لو الـheritability متوسطة إلى عالية (فوق 0.30 تقريبًا): الاختيار على أساس أداء الفرد نفسه بيدي تحسين سريع نسبيًا.
+          <br>• لو منخفضة: لازم تستخدم أداء الأقارب (الأشقاء أو النسل — أي collateral و direct relatives)، وممكن تحصل تحسين أكتر باستخدام أنظمة تزاوج الهجين، لأن <span class="highlight">كل ما الـheritability أقل، كل ما الاستجابة الهجينة من الـoutbreeding أكبر</span> — وده واضح في صفات الكفاءة التناسلية.
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ نقطة مهمة (N.B)</div>
+        التحسين من الاختيار <b>تراكمي</b> على الأجيال. أما التحسين من استغلال الهجين فبيوصل لأقصاه في <b>جيل واحد</b> ولازم يتعمل من جديد كل جيل.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>التقدم = تفوق الآباء × h²</strong> → 0.60 × 0.34 = 0.20 → 2.60.
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">2️⃣</span> العامل التاني: التباين الوراثي (Genetic Variation)</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          التباين الوراثي = تباين القيم التربوية داخل المجتمع للصفة تحت الاختيار.
+          <br><br>
+          • لو فيه تباين كبير، المدى بين أحسن وأسوأ الحيوانات واسع، وأحسن الحيوانات متفوقة وراثيًا بكتير عن الأسوأ.
+          <br>• ولو التباين قليل، حتى أحسن الأفراد هيبقوا أحسن من المتوسط بقليل، وبالتالي نسلهم كذلك، ومعدل التغيّر الوراثي هيبقى بطيء.
+        </div>
+      </div>
+
+      <div class="explain-box">
+        والحفاظ على التباين الوراثي <span class="highlight">شرط للتحسين الوراثي المستمر</span>. وفقدان التباين داخل السلالة بيرتبط بمعدل التربية الداخلية (<span class="en">Δf</span>)، وفي غياب الاختيار الـΔF بيرتبط مباشرة بعدد الطلائق والأمهات.
+        <br><br>
+        ونقطة أخيرة مهمة: التباين اللي جاي من مصادر غير وراثية <span class="highlight">مش بيتنقل للنسل</span> — زي التغذية والإدارة والمرض وكل العوامل البيئية.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>تباين كبير = اختيار مفيد</strong> | <strong>فقدان التباين مرتبط بـ Δf</strong> | والتباين البيئي مش بيتورث.
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">3️⃣</span> العامل التالت: دقة الاختيار (Accuracy)</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          الدقة (<span class="en">accuracy</span>) مقياس لدرجة الثقة في القيمة التربوية المتوقعة للفرد. وكل ما قدرت تتنبأ بالقيم التربوية بدقة أعلى، كل ما احتمال إن الحيوانات اللي تختارها كآباء تكون فعلاً الأفضل بيزيد.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">الدقة تقل والدقة تزيد</div>
+        <div class="comp-table" style="overflow-x:auto">
+          <table class="comp-table" style="min-width:520px">
+            <tbody><tr><th>الدقة أقل (قريبة من 0)</th><th>الدقة أعلى</th></tr>
+            <tr><td>مفيش معلومات أداء مستخدمة</td><td>فيه معلومات كتير متاحة</td></tr>
+            <tr><td>مفيش ارتباط بين سجلات الأداء والقيمة التربوية الحقيقية</td><td>ارتباط دقيق بين سجلات الأداء والقيمة التربوية الحقيقية</td></tr>
+            <tr><td>الـheritability واطية</td><td>الـheritability عالية</td></tr>
+          </table>
+          </tbody></table>
+        </div>
+      </div>
+
+      <div class="explain-box">
+        والدقة بتعتمد بشكل كبير على <span class="highlight">جودة وكمية سجلات الأداء</span> المتاحة، والتحسين الوراثي مش ممكن يحصل غير لو الأداء والنسب (<span class="en">pedigree</span>) متسجلين. وبناءً على ده بنتنبأ بالجدارة الوراثية للفرد ونختار أعلاها.
+        <br><br>
+        ومثال يوضح تأثير القرابة: الجد الأكبر بيُتوقع إنه يشترك في <span class="en">12.5%</span> من الجينات بس، فالتقييم المبني على معلوماته أقل دقة بكتير من التقييم المبني على أشقاء من نفس البطن (بيشتركوا في <span class="en">50%</span>) أو على الفرد نفسه.
+      </div>
+
+      <div class="block">
+        <div class="block-label">الدقة بتعتمد على إيه؟</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content"><b>Heritability:</b> كل ما زادت، كل ما كل معلومة أداء بقت مؤشر أحسن على القيمة التربوية.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content"><b>مصدر المعلومات:</b> أداء الفرد نفسه، أم النسل، أم الأقارب.</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-content"><b>كمية المعلومات:</b> المتاحة من الأقارب.</div></div>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ نقطة ذكية في السلايد</div>
+        الـheritability والتباين الوراثي <b>معاملات مجتمع</b> — المربي مش قادر يغيّرهم. أما <b>دقة الاختيار</b> فهي العامل اللي المربي <b>يقدر</b> يتحكم فيه (بالتسجيل والمعلومات).
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>Accuracy = ثقة التنبؤ</strong> — 12.5% للجد الأكبر مقابل 50% للأشقاء. واللي في إيد المربي: الدقة.
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🧭</span> خلاصة: العوامل التلاتة مع بعض</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="comp-table">
+          <tbody><tr><th>العامل</th><th>بيأثر إزاي</th><th>المربي يقدر يغيّره؟</th></tr>
+          <tr><td>Heritability</td><td>أعلى = نسبة أكبر من التفوق بتنتقل = تقدم أكبر</td><td>لا (معامل مجتمع)</td></tr>
+          <tr><td>Genetic variation</td><td>أكبر = مدى أوسع بين الأفضل والأسوأ = تقدم أسرع</td><td>لا (لكن لازم نحافظ عليه)</td></tr>
+          <tr><td>Accuracy</td><td>أعلى = اختيار آباء أفضل فعلاً</td><td><b>نعم</b> — بالسجلات والمعلومات</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="exam-box">
+        <div class="exam-title">🎯 في الامتحان</div>
+        سؤال متكرر: <b>What are the factors affecting the rate of genetic improvement?</b> الإجابة: Heritability + Genetic variation + Accuracy of selection.
+      </div>
+    </div>
+  </div>
+
+</div><!-- end lec12 -->
+
+<div id="revision" class="section">
+  <div class="night-section">
+    <div class="night-title">🔥 ليلة الامتحان في 10 دقايق</div>
+
+    <div class="night-item"><strong>Heritability (h²):</strong> قوة توريث الصفة — من 0 لـ 1 أو 0–100% — «مقدار تفوق الأب على أقرانه اللي بينتقل للنسل في المتوسط»</div>
+    <div class="night-item"><strong>5 تعريفات:</strong> Broad (كل التباين الوراثي ÷ الظاهري) – Narrow (additive ÷ الظاهري) – Regression (BV على P) – Correlation (BV و phenotype) – Realized (نسبة تفوق الآباء اللي بيتحقق)</div>
+    <div class="night-item"><strong>Broad:</strong> نظري، مش بيستخدم في التنبؤ | <strong>Narrow:</strong> عملي، بيستخدم في التنبؤ (additive)</div>
+    <div class="night-item"><strong>استخدامات h²:</strong> تقدير BV من P – التنبؤ بالاستجابة – تقدير genetic correlation – بيان التحسين – صياغة خطط تربية</div>
+    <div class="night-item"><strong>Low 0–0.1:</strong> خصوبة وتناسل — الاختيار بأداء الأقارب | <strong>Medium 0.1–0.3:</strong> لبن/دهن/صوف | <strong>High 0.3+:</strong> هيكل وذبيحة ونسبة دهن — اختيار على الفرد نفسه</div>
+    <div class="night-item"><strong>طرق التقدير:</strong> Sib analysis (twin / half sib / full sib) – Regression (offspring on mid-parent / on dam) – Realized</div>
+    <div class="night-item"><strong>Realized h² = R / S</strong> | R = متوسط النسل − متوسط المجتمع | S = متوسط الآباء المختارين − متوسط المجتمع</div>
+    <div class="night-item"><strong>Repeatability:</strong> الارتباط بين سجلين لنفس الحيوان — <strong>R ≥ h²b ≥ h²n</strong> — مش ثابت بيولوجي</div>
+    <div class="night-item"><strong>أمثلة التكرارية:</strong> weaning weight in beef 40% | litter size at weaning in swine 16%</div>
+    <div class="night-item"><strong>MPPA:</strong> القدرة الإنتاجية الأكثر احتمالًا — سجل واحد = استبعاد بدري لو التكرارية عالية، واستنى سجلات لو واطية</div>
+    <div class="night-item"><strong>Correlations:</strong> منخفض 0–0.3 – متوسط 0.4–0.5 – عالي 0.6+ | الأنواع: Phenotypic (rp) – Genetic (rg) – Environmental</div>
+    <div class="night-item"><strong>Genetic correlation:</strong> موجب (وزن سنة والخصوبة في الأغنام) – سالب (دهن اللبن وإنتاج اللبن) — وأسبابه: Pleiotropy + Linkage</div>
+
+    <div class="divider"></div>
+
+    <div class="night-item"><strong>Genetic improvement</strong> = زيادة الجين المرغوب وتقليل غير المرغوب — دائم وتراكمي ومجدي اقتصاديًا</div>
+    <div class="night-item"><strong>الأدوات:</strong> Selection (مين يبقى أب + كام نسل + قد إيه) + Mating system (أنهي ذكر مع أنهي أنثى)</div>
+    <div class="night-item"><strong>الاستراتيجيات (3):</strong> Between breeds – Within breeds – Crossbreeding</div>
+    <div class="night-item"><strong>العوامل المؤثرة (3):</strong> Heritability – Genetic variation – Accuracy of selection</div>
+    <div class="night-item"><strong>مثال التقدم:</strong> متوسط 2.40 + تفوق (0.40 و0.80 → 0.60) × h² 0.34 = 0.20 → النسل 2.60</div>
+    <div class="night-item"><strong>h² عالية (0.30+):</strong> اختيار على أداء الفرد | <strong>h² واطية:</strong> أداء الأقارب + أنظمة الهجين</div>
+    <div class="night-item"><strong>N.B:</strong> تحسين الاختيار تراكمي على الأجيال — وتحسين الهجين أقصاه في جيل واحد ولازم يتكرر كل جيل</div>
+    <div class="night-item"><strong>Genetic variation:</strong> شرط للتحسين المستمر — وفقدانه مرتبط بـ Δf وعدد الطلائق والأمهات</div>
+    <div class="night-item"><strong>Accuracy:</strong> ثقة التنبؤ — تقل لو مفيش معلومات أداء أو h² واطية — وتزيد بمعلومات أكتر — الجد الأكبر 12.5% مقابل الأشقاء 50%</div>
+    <div class="night-item"><strong>اللي في إيد المربي:</strong> دقة الاختيار (بالسجلات) — أما h² والتباين الوراثي فمعاملات مجتمع</div>
+
+    <div class="divider"></div>
+
+    <div class="night-item"><strong>أرقام متتغيّرش:</strong> 0–0.1 / 0.1–0.3 / 0.3+ – 40% و16% – 0–0.3 / 0.4–0.5 / 0.6+ – 2.40 / 0.40 / 0.80 / 0.60 / 0.34 / 0.20 / 2.60 – 12.5% و50%</div>
+  </div>
+</div>
+
+<div id="mcq" class="section">
+  <div class="mcq-stats">
+    <div class="stat-box total"><div class="stat-num" id="totalCount">0</div><div class="stat-label">Answered</div></div>
+    <div class="stat-box correct"><div class="stat-num" id="correctCount">0</div><div class="stat-label">Correct</div></div>
+    <div class="stat-box wrong"><div class="stat-num" id="wrongCount">0</div><div class="stat-label">Wrong</div></div>
+  </div>
+  <div class="mcq-progress"><div class="mcq-progress-bar" id="progressBar" style="width:0%"></div></div>
+  <div id="mcq-container"></div>
+  <div class="mcq-nav">
+    <button onclick="prevQ()">← Previous</button>
+    <button onclick="nextQ()">Next →</button>
+    <button class="primary" onclick="resetMCQ()">🔄 Restart</button>
+  </div>
+</div>
+
+</div><!-- end .main -->
+
+<footer>
+  صُنع بـ ❤️ لطلاب الطب البيطري | StudyFlow
+</footer>
+
+<script>
+// ===================== NAVIGATION =====================
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+// ===================== TOGGLE =====================
+function toggle(header) {
+  const body = header.nextElementSibling;
+  const icon = header.querySelector('.toggle-icon');
+  body.classList.toggle('open');
+  icon.style.transform = body.classList.contains('open') ? 'rotate(180deg)' : '';
+}
+
+// ===================== MCQ DATA =====================
+const questions = [{"q": "Heritability is used to describe:", "o": ["The strength of inheritance of a trait", "The amount of environmental variation", "The number of chromosomes", "The mating system used"], "a": 0, "e": "Heritability describes the strength of inheritance of a trait."}, {"q": "Heritability indicates whether a trait is:", "o": ["Likely to be passed on to the next generation or not", "Affected by mutation only", "Controlled by one gene only", "Measured in kilograms"], "a": 0, "e": "It indicates the likelihood of transmission to the next generation."}, {"q": "Heritability is defined as:", "o": ["The amount of the superiority of the parent above their contemporaries which on average is passed on to offspring", "The total phenotypic variance of a population", "The number of offspring produced", "The correlation between two traits"], "a": 0, "e": "That is the definition given in the lecture."}, {"q": "The notation given to heritability is:", "o": ["h²", "R", "S", "F"], "a": 0, "e": "Heritability is denoted h squared."}, {"q": "Heritability ranges from:", "o": ["0 to 1 (or 0 to 100%)", "-1 to +1", "0 to 10", "1 to 100"], "a": 0, "e": "Heritability ranges from 0 to 1."}, {"q": "Broad sense heritability is:", "o": ["Total genetic variation as a proportion of total phenotypic variation", "Additive variance as a proportion of phenotypic variance", "The regression of breeding value on phenotype", "The response to selection divided by the selection differential"], "a": 0, "e": "Broad sense uses total genetic variation over phenotypic variation."}, {"q": "Narrow sense heritability is:", "o": ["The proportion of total phenotypic variance attributable to additive genetic variance", "Total genetic variation over phenotypic variation", "The correlation between breeding value and phenotype", "The proportion of superiority realized in progeny"], "a": 0, "e": "Narrow sense uses additive genetic variance."}, {"q": "Heritability in regression terms is:", "o": ["The regression of breeding value on phenotypic value", "The correlation between two traits", "The response divided by selection differential", "Total genetic variance over phenotypic variance"], "a": 0, "e": "It is the regression of breeding value on phenotype."}, {"q": "Heritability in correlation terms is:", "o": ["The linear association between breeding value and phenotype", "The regression of breeding value on phenotype", "Additive variance over phenotypic variance", "The ratio R/S"], "a": 0, "e": "It is the linear association between breeding value and phenotype."}, {"q": "Realized heritability is:", "o": ["The proportion of superiority of selected parents expected to be realized in their progeny", "Total genetic variance over phenotypic variance", "The correlation between two traits", "The regression of breeding value on phenotype"], "a": 0, "e": "Realized heritability is the realized proportion of parental superiority."}, {"q": "Broad sense heritability includes:", "o": ["Additive and non-additive variation (dominance and epistatic causes)", "Only additive variation", "Only environmental variation", "Only dominance variation"], "a": 0, "e": "Broad sense covers additive plus non-additive variation."}, {"q": "Broad sense heritability:", "o": ["Cannot be used for prediction and is theoretical", "Can be used for prediction and is practical", "Is the same as narrow sense", "Is always equal to repeatability"], "a": 0, "e": "Broad sense is theoretical and cannot be used for prediction."}, {"q": "Narrow sense heritability is useful in prediction because it is:", "o": ["A practical method estimating mostly additive gene action", "A theoretical method", "Based on dominance effects only", "Independent of gene action"], "a": 0, "e": "Narrow sense is practical and estimates additive action."}, {"q": "Broad sense heritability is of limited use because parents transmit:", "o": ["A single gene at each locus, not their whole genotype", "Their whole genotype", "Only dominant genes", "Only recessive genes"], "a": 0, "e": "Parents transmit one gene per locus, not their genotype."}, {"q": "Which use of heritability is listed in the lecture?", "o": ["To estimate breeding value from phenotype for each individual", "To measure chromosome number", "To determine the mating season", "To count offspring"], "a": 0, "e": "Heritability is used to estimate breeding value from phenotype."}, {"q": "Heritability is used to predict:", "o": ["Response to selection", "The number of chromosomes", "The mutation rate", "The mating season"], "a": 0, "e": "Heritability predicts response to selection."}, {"q": "Heritability is used in estimating:", "o": ["Genetic correlation", "Environmental temperature effects", "Herd size", "Feed intake"], "a": 0, "e": "Heritability is used in estimating genetic correlation."}, {"q": "Traits with low heritability (0 to 0.1) show:", "o": ["Low correlation between genotype and phenotype", "High correlation between genotype and phenotype", "No environmental effect", "Only additive gene action"], "a": 0, "e": "Low heritability means weak genotype-phenotype correlation."}, {"q": "For low heritability traits, variations due to additive gene action are probably:", "o": ["Small", "Large", "Zero", "Equal to environmental variance"], "a": 0, "e": "Additive variation is probably small in low heritability traits."}, {"q": "For low heritability traits, which gene action may be important?", "o": ["Non-additive gene action such as dominance, over-dominance and epistasis", "Only additive gene action", "Only mutation", "Only migration"], "a": 0, "e": "Non-additive action may be important in low heritability traits."}, {"q": "To make progress in selecting low heritability traits, attention must be paid to:", "o": ["The performance of collateral relatives and progeny", "Only the individual's own record", "Only the environment", "Only the dam's age"], "a": 0, "e": "Relatives' and progeny performance must be used."}, {"q": "Low heritability traits are exemplified by:", "o": ["Fitness traits such as fertility and reproductive characters", "Carcass traits", "Body length", "Fat percent"], "a": 0, "e": "Fitness traits are the low heritability example."}, {"q": "Medium heritability ranges from:", "o": ["0.1 to 0.3", "0 to 0.1", "0.3 or above", "0.5 to 1.0"], "a": 0, "e": "Medium heritability is 0.1 to 0.3."}, {"q": "Medium heritability traits are exemplified by:", "o": ["Most productive traits such as milk, fat and wool yield", "Fitness traits", "Carcass traits", "Structural traits"], "a": 0, "e": "Productive traits are the medium heritability example."}, {"q": "High heritability is:", "o": ["0.3 or above", "0 to 0.1", "0.1 to 0.3", "0.5 exactly"], "a": 0, "e": "High heritability is 0.3 or above."}, {"q": "A high heritability estimate tells us that:", "o": ["The correlation between phenotype and genotype of individuals should be high on average", "Additive gene action is unimportant", "Selection on individual phenotype is useless", "Environmental variance dominates"], "a": 0, "e": "High heritability means a strong phenotype-genotype correlation."}, {"q": "High heritability indicates that additive gene action is:", "o": ["Important for that trait, so mating the best to the best should produce desirable offspring", "Unimportant", "Absent", "Harmful"], "a": 0, "e": "Additive action is important in high heritability traits."}, {"q": "For highly heritable traits, selection should be based on:", "o": ["The individual's own phenotype", "The performance of distant relatives only", "The environment only", "Random choice"], "a": 0, "e": "Individual phenotype selection works for high heritability traits."}, {"q": "High heritability traits are exemplified by:", "o": ["Structural traits, carcass traits and fat percent", "Fertility traits", "Litter size", "Reproductive characters"], "a": 0, "e": "Structural, carcass and fat percent traits are high heritability examples."}, {"q": "Resemblance among relatives can be estimated by:", "o": ["Sib analysis and parent-offspring relationships", "Only realized heritability", "Only mutation rates", "Only selection differentials"], "a": 0, "e": "Sib analysis and parent-offspring regression are the relative methods."}, {"q": "Sib analysis includes:", "o": ["Twin method, half sib method and full sib method", "Only the twin method", "Only regression methods", "Only realized heritability"], "a": 0, "e": "Sib analysis has twin, half sib and full sib methods."}, {"q": "The half sib design is useful for:", "o": ["Uniparous animals with long generation intervals such as cattle", "Poultry only", "Swine only", "Fish only"], "a": 0, "e": "Half sib design suits uniparous animals with long generation intervals."}, {"q": "In the half sib design:", "o": ["Each sire is mated to several dams and each produces one progeny", "Each sire is mated to one dam", "Each dam produces several progeny", "No sires are used"], "a": 0, "e": "Each sire is mated to several dams producing one progeny each."}, {"q": "In the nested (hierarchical) or full sib design:", "o": ["Each sire is mated with several dams and each mating produces several progeny", "Each sire mates one dam", "Only one progeny per dam", "The inbreeding coefficient is one"], "a": 0, "e": "Full sib design gives several progeny per mating."}, {"q": "In the nested or full sib design, the inbreeding coefficient is:", "o": ["Zero", "0.25", "0.5", "1.0"], "a": 0, "e": "The inbreeding coefficient is zero in this design."}, {"q": "Regression of offspring on mid-parents is used when:", "o": ["A sire is mated to several dams and each dam produces one progeny", "Each dam produces several progeny", "No records exist", "Only one progeny exists"], "a": 0, "e": "Mid-parent regression suits one progeny per dam."}, {"q": "Regression of offspring on dam is used when:", "o": ["A sire is mated to several dams and each dam produces several progeny", "Each dam produces one progeny", "There is only one sire", "There are no dams"], "a": 0, "e": "Offspring-on-dam regression suits several progeny per dam."}, {"q": "Realized heritability is estimated by expressing:", "o": ["Response from selection as a proportion of the selection differential", "Selection differential as a proportion of response", "Phenotypic variance as a proportion of genetic variance", "Breeding value as a proportion of phenotype"], "a": 0, "e": "Realized heritability = R/S."}, {"q": "Response to selection (R) is defined as:", "o": ["The amount of superiority or inferiority of the present generation over the previous generation", "The difference between selected parents and the population average", "The total phenotypic variance", "The correlation between two traits"], "a": 0, "e": "R compares the present generation with the previous one."}, {"q": "Response to selection equals:", "o": ["Average of progeny minus average of population", "Average of selected parents minus average of population", "Average of progeny minus average of parents", "Average of population minus average of parents"], "a": 0, "e": "R = progeny average minus population average."}, {"q": "Selection differential (S) is defined as:", "o": ["The difference between selected parents and the average of the population from which they were selected", "The difference between generations", "The total genetic variance", "The correlation between traits"], "a": 0, "e": "S is the difference between selected parents and the population average."}, {"q": "Selection differential equals:", "o": ["Average of selected parents minus average of population", "Average of progeny minus average of population", "Average of progeny minus average of parents", "Average of parents minus average of progeny"], "a": 0, "e": "S = selected parents average minus population average."}, {"q": "The heritability estimated from selection experiments is called realized because:", "o": ["It is primarily a description of the response to selection", "It is theoretical only", "It uses only relatives", "It cannot be measured"], "a": 0, "e": "It describes the realized response to selection."}, {"q": "Repeatability is defined as:", "o": ["The correlation coefficient between two different records or measurements on the same animal", "The correlation between two different traits", "The response to selection", "The regression of breeding value on phenotype"], "a": 0, "e": "Repeatability is the correlation between repeated records of the same animal."}, {"q": "Repeatability can also be defined as:", "o": ["The proportion of total phenotypic variance for a trait attributable to permanent differences among individuals", "The proportion of additive variance", "The response to selection divided by the selection differential", "The correlation between two traits"], "a": 0, "e": "Repeatability reflects permanent differences among individuals."}, {"q": "The correct relationship is:", "o": ["Repeatability ≥ broad sense heritability ≥ narrow sense heritability", "Narrow ≥ broad ≥ repeatability", "Broad ≥ repeatability ≥ narrow", "All three are equal"], "a": 0, "e": "The order is R ≥ h²b ≥ h²n."}, {"q": "Like heritability, repeatability is:", "o": ["Not a biological constant", "A biological constant", "Always equal to 1", "Independent of the population"], "a": 0, "e": "Repeatability is not a biological constant."}, {"q": "Repeatability helps estimate:", "o": ["The most probable producing ability (MPPA)", "The mutation rate", "The number of chromosomes", "The mating system"], "a": 0, "e": "Repeatability is used to estimate MPPA."}, {"q": "The repeatability of weaning weight in beef cattle is about:", "o": ["40%", "16%", "60%", "10%"], "a": 0, "e": "Weaning weight in beef cattle has about 40% repeatability."}, {"q": "The repeatability of litter size at weaning in swine is about:", "o": ["16%", "40%", "60%", "25%"], "a": 0, "e": "Litter size at weaning in swine has about 16% repeatability."}, {"q": "If there is only one record and repeatability is high, the breeder should:", "o": ["Cull the animal based on the first record", "Wait for more records", "Ignore the record", "Increase the herd size"], "a": 0, "e": "High repeatability allows early culling on one record."}, {"q": "If there is only one record and repeatability is low, the breeder should:", "o": ["Wait for more records before deciding", "Cull immediately", "Ignore all records", "Change the mating system"], "a": 0, "e": "Low repeatability means waiting for more records."}, {"q": "Repeatability indicates that an individual will tend to:", "o": ["Repeat records for a particular trait throughout its life", "Transmit its superiority to offspring", "Change genotype over time", "Lose its phenotype"], "a": 0, "e": "Repeatability predicts repeated records over life."}, {"q": "Heritability estimates indicate the proportion of an individual's phenotypic superiority that is likely to:", "o": ["Be transmitted to its offspring", "Repeat in later records", "Be lost to the environment", "Change with age"], "a": 0, "e": "Heritability concerns transmission to offspring."}, {"q": "Correlation is expressed on a scale from:", "o": ["-1 to +1", "0 to 1", "0 to 100", "1 to 10"], "a": 0, "e": "Correlation ranges from -1 to +1."}, {"q": "A positive correlation means:", "o": ["As one trait goes up, the other also goes up", "As one trait goes up, the other goes down", "The traits are unrelated", "Both traits are fixed"], "a": 0, "e": "Positive correlation means both move together."}, {"q": "A negative correlation means:", "o": ["As one trait goes up, the other goes down", "Both traits go up together", "The traits are unrelated", "Both traits are fixed"], "a": 0, "e": "Negative correlation means one rises as the other falls."}, {"q": "Correlations are classified as low when they are:", "o": ["0 to 0.3", "0.4 to 0.5", "0.6 and above", "0.9 to 1.0"], "a": 0, "e": "Low correlation is 0 to 0.3."}, {"q": "Correlations are classified as medium when they are:", "o": ["0.4 to 0.5", "0 to 0.3", "0.6 and above", "0.8 to 0.9"], "a": 0, "e": "Medium correlation is 0.4 to 0.5."}, {"q": "Correlations are classified as high when they are:", "o": ["0.6 and above", "0 to 0.3", "0.4 to 0.5", "0.2 to 0.3"], "a": 0, "e": "High correlation is 0.6 and above."}, {"q": "Genetic improvement means:", "o": ["Increasing the frequency of desirable genes and decreasing the frequency of undesirable genes", "Increasing the number of animals only", "Increasing the mutation rate", "Decreasing genetic variation"], "a": 0, "e": "Genetic improvement is a change in gene frequencies toward desirable genes."}, {"q": "Genetic improvement is particularly valuable because it is:", "o": ["Permanent and cumulative when selection is continuous", "Temporary", "Only useful for one generation", "Dependent on heterosis"], "a": 0, "e": "Selection-based improvement is permanent and cumulative."}, {"q": "Genetic improvement is usually:", "o": ["Highly cost-effective", "Very expensive with no return", "Impossible to measure", "Dependent on the environment only"], "a": 0, "e": "Genetic improvement is usually highly cost-effective."}, {"q": "For a genetic improvement strategy to be effective it is important to have:", "o": ["A clear view of economically important animal traits", "The largest possible herd", "The newest equipment", "The most breeds available"], "a": 0, "e": "Clear knowledge of economically important traits is needed."}, {"q": "The purpose of animal breeding is to improve:", "o": ["Animal populations and future generations by increasing the proportion of desirable genes", "Individual animals only", "The environment only", "Feed efficiency only"], "a": 0, "e": "Breeding improves populations and future generations."}, {"q": "The two basic tools of genetic improvement are:", "o": ["Selection and mating system", "Nutrition and housing", "Vaccination and treatment", "Marketing and transport"], "a": 0, "e": "The tools are selection and mating system."}, {"q": "Selection decides:", "o": ["Which individuals become parents, how many offspring they produce and how long they remain in the breeding population", "Which males are bred to which females", "Only the number of offspring", "Only the culling age"], "a": 0, "e": "Selection covers parents, offspring numbers and duration."}, {"q": "The mating system decides:", "o": ["Which selected males are bred to which selected females", "Which animals become parents", "How long animals stay in the herd", "How many offspring are produced"], "a": 0, "e": "The mating system decides which males are bred to which females."}, {"q": "Selection between breeds or strains means:", "o": ["Substituting one breed or strain for another", "Choosing the better parents within a breed", "Mating parents of different breeds", "Mating related animals"], "a": 0, "e": "Between-breed selection replaces one breed with another."}, {"q": "Selection within breeds or strains means:", "o": ["Choosing the better parents within the breed", "Substituting one breed for another", "Crossing two species", "Mating relatives"], "a": 0, "e": "Within-breed selection chooses better parents inside the breed."}, {"q": "Cross-breeding as a strategy of genetic progress means:", "o": ["Mating parents of two or more different breeds, strains or species", "Choosing parents within a breed", "Replacing one breed with another", "Mating relatives"], "a": 0, "e": "Crossbreeding mates parents of different breeds, strains or species."}, {"q": "Higher heritability leads to:", "o": ["Greater genetic progress", "Slower genetic progress", "No genetic progress", "Lower accuracy"], "a": 0, "e": "Higher heritability gives greater genetic progress."}, {"q": "Heritability is the efficiency of transmission of parental superiority from:", "o": ["One generation to the next", "Sire to dam", "Herd to herd", "Farm to farm"], "a": 0, "e": "Heritability measures transmission of superiority across generations."}, {"q": "Heritability values:", "o": ["Vary between traits", "Are identical for all traits", "Are always 0.5", "Are always above 0.5"], "a": 0, "e": "Heritability varies among traits."}, {"q": "If parents are genetically superior:", "o": ["Improvement will occur in the progeny", "No improvement will occur", "The progeny will decline", "Heritability becomes zero"], "a": 0, "e": "Superior parents produce improved progeny."}, {"q": "If parents are genetically inferior:", "o": ["A decline in offspring performance may occur", "Offspring will improve", "Nothing changes", "Heritability increases"], "a": 0, "e": "Inferior parents may produce a decline in progeny performance."}, {"q": "In the worked example, the herd average daily gain was:", "o": ["2.40 pounds per day", "3.20 pounds per day", "2.80 pounds per day", "0.60 pounds per day"], "a": 0, "e": "The herd average was 2.40 lb/day."}, {"q": "In the worked example, the superiority of the dams was:", "o": ["0.40 pounds per day", "0.80 pounds per day", "0.60 pounds per day", "0.20 pounds per day"], "a": 0, "e": "2.80 - 2.40 = 0.40."}, {"q": "In the worked example, the superiority of the sires was:", "o": ["0.80 pounds per day", "0.40 pounds per day", "0.60 pounds per day", "0.20 pounds per day"], "a": 0, "e": "3.20 - 2.40 = 0.80."}, {"q": "In the worked example, the average superiority of the parents was:", "o": ["0.60 pounds per day", "0.40 pounds per day", "0.80 pounds per day", "1.20 pounds per day"], "a": 0, "e": "(0.40 + 0.80) / 2 = 0.60."}, {"q": "In the worked example, the heritability of feedlot average daily gain was:", "o": ["0.34", "0.60", "0.20", "2.40"], "a": 0, "e": "The average estimate for this trait is 0.34."}, {"q": "In the worked example, the expected genetic gain was:", "o": ["0.20 pounds per day", "0.60 pounds per day", "0.34 pounds per day", "2.60 pounds per day"], "a": 0, "e": "0.60 x 0.34 = 0.20."}, {"q": "In the worked example, the expected offspring average daily gain was:", "o": ["2.60 pounds per day", "2.40 pounds per day", "3.20 pounds per day", "0.20 pounds per day"], "a": 0, "e": "2.40 + 0.20 = 2.60."}, {"q": "The worked example shows that if selected parents had not been superior:", "o": ["There would have been no genetic improvement regardless of heritability", "Improvement would still occur", "Heritability would increase", "The environment would improve the trait"], "a": 0, "e": "Without parental superiority there is no genetic improvement."}, {"q": "The general conclusion about heritability and response is:", "o": ["The higher the heritability, the greater the proportion of superiority passed on and the greater the response to selection", "Heritability does not affect response", "Low heritability gives the fastest response", "Response depends only on the environment"], "a": 0, "e": "Higher heritability gives greater response to selection."}, {"q": "When heritability is medium to high (above about 0.30), selection based on the individual's own performance:", "o": ["Allows a relatively rapid rate of improvement", "Is useless", "Requires progeny testing", "Should be avoided"], "a": 0, "e": "Individual selection works well at medium-high heritability."}, {"q": "For low heritability traits, to identify the animal genetically you should use:", "o": ["The level of performance of related individuals such as siblings or progeny", "Only the individual's own record", "Only the environment", "Only the dam's age"], "a": 0, "e": "Relatives' performance is used for low heritability traits."}, {"q": "For low heritability traits, more improvement can be made by:", "o": ["Using mating systems of heterosis (hybrid vigour)", "Increasing inbreeding", "Ignoring selection", "Reducing herd size"], "a": 0, "e": "Heterosis-based mating systems help low heritability traits."}, {"q": "The lower the heritability of a trait:", "o": ["The greater the heterotic response from outbreeding mating systems", "The smaller the heterotic response", "The higher the repeatability", "The lower the genetic variation"], "a": 0, "e": "Low heritability traits show greater heterotic response."}, {"q": "Low heritability traits that show the greatest benefit from outbreeding are those associated with:", "o": ["Reproductive efficiency", "Carcass quality", "Body length", "Fat percent"], "a": 0, "e": "Reproductive traits benefit most from outbreeding."}, {"q": "Improvement from selection is:", "o": ["Cumulative over the generations", "Maximized in one generation", "Lost each generation", "Only temporary"], "a": 0, "e": "Selection response accumulates across generations."}, {"q": "Improvement from exploitation of heterosis is:", "o": ["Maximized in one generation and must be recreated each generation", "Cumulative over generations", "Permanent", "Independent of mating"], "a": 0, "e": "Heterosis must be recreated each generation."}, {"q": "Genetic variation refers to:", "o": ["The variability in breeding values within a population for a trait under selection", "The number of animals in a herd", "The environmental variance", "The mutation rate"], "a": 0, "e": "Genetic variation is variability in breeding values."}, {"q": "With a lot of genetic variation:", "o": ["The range between the best and worst animals is large", "All animals are similar", "Selection is useless", "Heritability becomes zero"], "a": 0, "e": "Lots of variation means a wide range among animals."}, {"q": "If there is little genetic variation:", "o": ["Even the best individuals are only a little better than average and change will be slow", "Selection is very effective", "Heritability increases", "The best animals are far superior"], "a": 0, "e": "Little variation slows genetic change."}, {"q": "Maintenance of genetic variation is:", "o": ["A condition for continuous genetic improvement", "Unnecessary for improvement", "Harmful to selection", "Related to the environment only"], "a": 0, "e": "Genetic variation must be maintained for continuous improvement."}, {"q": "The loss of genetic variation within a breed is related to:", "o": ["The rate of inbreeding (Δf)", "The rate of mutation only", "The herd's feed intake", "The number of breeds available"], "a": 0, "e": "Loss of variation is related to the inbreeding rate."}, {"q": "In the absence of selection, ΔF is related directly to:", "o": ["The number of sires and dams", "The number of chromosomes", "The mutation rate", "The environmental variance"], "a": 0, "e": "ΔF depends on the number of sires and dams."}, {"q": "Variation due to non-genetic sources:", "o": ["Will not be passed on to progeny", "Is inherited", "Increases genetic gain", "Is permanent in the population"], "a": 0, "e": "Non-genetic variation is not transmitted."}, {"q": "Accuracy is a measure of:", "o": ["The degree of confidence for the predicted breeding value of an individual", "The number of offspring produced", "The rate of inbreeding", "The amount of heterosis"], "a": 0, "e": "Accuracy measures confidence in predicted breeding value."}];
+
+// ===================== MCQ STATE =====================
+let current = 0;
+let answered = 0;
+let correct = 0;
+let wrong = 0;
+const answerState = {};
+
+function renderQuestion(index) {
+  const q = questions[index];
+  const state = answerState[index];
+  const container = document.getElementById('mcq-container');
+  
+  let optionsHTML = q.o.map((opt, i) => {
+    let cls = 'option-btn';
+    if (state !== undefined) {
+      if (i === q.a) cls += ' correct-ans';
+      else if (i === state && state !== q.a) cls += ' wrong-ans';
+    }
+    return `<button class="${cls}" onclick="checkAnswer(${index}, ${i})" ${state !== undefined ? 'disabled' : ''}><span class="opt-letter">${String.fromCharCode(65+i)}</span>${opt}</button>`;
+  }).join('');
+  
+  let feedbackHTML = '';
+  if (state !== undefined) {
+    const isCorrect = state === q.a;
+    feedbackHTML = `<div class="feedback ${isCorrect ? 'correct' : 'wrong'} show">
+      <div class="feedback-icon">${isCorrect ? '✅ Correct!' : '❌ Wrong!'}</div>
+      <div>${q.e}</div>
+    </div>`;
+  }
+  
+  container.innerHTML = `<div class="question-card">
+    <div class="question-num">QUESTION ${index+1} / ${questions.length}</div>
+    <div class="question-text">${q.q}</div>
+    <div class="options">${optionsHTML}</div>
+    ${feedbackHTML}
+  </div>`;
+  
+  // update progress
+  document.getElementById('progressBar').style.width = (answered / questions.length * 100) + '%';
+  document.getElementById('totalCount').textContent = answered;
+  document.getElementById('correctCount').textContent = correct;
+  document.getElementById('wrongCount').textContent = wrong;
+}
+
+function checkAnswer(qIndex, optIndex) {
+  if (answerState[qIndex] !== undefined) return;
+  answerState[qIndex] = optIndex;
+  answered++;
+  if (optIndex === questions[qIndex].a) correct++;
+  else wrong++;
+  renderQuestion(qIndex);
+}
+
+function nextQ() {
+  if (current < questions.length - 1) { current++; renderQuestion(current); }
+}
+function prevQ() {
+  if (current > 0) { current--; renderQuestion(current); }
+}
+function resetMCQ() {
+  current = 0; answered = 0; correct = 0; wrong = 0;
+  for (let k in answerState) delete answerState[k];
+  renderQuestion(0);
+}
+
+// Init MCQ
+document.getElementById('mcq').addEventListener('click', function(e) {
+  if (this.classList.contains('active') && !document.querySelector('#mcq-container .question-card')) {
+    renderQuestion(0);
+  }
+});
+
+// Also init when tab clicked
+document.querySelector('[onclick="showSection(\'mcq\')"]').addEventListener('click', function() {
+  setTimeout(() => { if (!document.querySelector('#mcq-container .question-card')) renderQuestion(0); }, 50);
+});
+
+renderQuestion(0);
+</script>
+
+
+</body></html>

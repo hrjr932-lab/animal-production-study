@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animal Production – File 4 | StudyFlow</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1e2530;
+    --border: #30363d;
+    --accent: #58a6ff;
+    --accent2: #3fb950;
+    --accent3: #f78166;
+    --accent4: #d2a8ff;
+    --accent5: #ffa657;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --warn: #f0883e;
+    --danger: #ff7b72;
+    --correct: #3fb950;
+    --wrong: #ff7b72;
+    --tag-bg: #1f3a5f;
+    --tag-text: #79c0ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', Tahoma, Arial, sans-serif; font-size: 16px; line-height: 1.7; }
+  
+  /* HEADER */
+  .header { background: linear-gradient(135deg, #0d1117 0%, #1a2332 50%, #0d1117 100%); border-bottom: 2px solid var(--accent); padding: 30px 20px; text-align: center; position: relative; overflow: hidden; }
+  .header::before { content:''; position:absolute; inset:0; background: radial-gradient(ellipse at 50% 0%, rgba(88,166,255,0.12) 0%, transparent 70%); pointer-events:none; }
+  .header h1 { font-size: clamp(1.4rem, 4vw, 2.2rem); color: var(--accent); font-weight: 800; letter-spacing: 1px; }
+  .header p { color: var(--muted); margin-top: 6px; font-size: 0.95rem; }
+  .parts-badge { display: inline-flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; justify-content: center; }
+  .parts-badge span { background: var(--tag-bg); color: var(--tag-text); border: 1px solid var(--accent); border-radius: 20px; padding: 4px 14px; font-size: 0.82rem; font-weight: 700; }
+
+  /* NAV */
+  .nav { display: flex; gap: 8px; padding: 16px 20px; overflow-x: auto; border-bottom: 1px solid var(--border); background: var(--surface); flex-wrap: wrap; }
+  .nav-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--muted); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; white-space: nowrap; transition: all .2s; }
+  .nav-btn:hover, .nav-btn.active { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 700; }
+
+  /* MAIN */
+  .main { max-width: 900px; margin: 0 auto; padding: 24px 16px 60px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* TOPIC CARD */
+  .topic-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 20px; overflow: hidden; }
+  .topic-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; cursor: pointer; user-select: none; transition: background .2s; }
+  .topic-header:hover { background: var(--surface2); }
+  .topic-header h2 { font-size: 1.1rem; color: var(--accent); display: flex; align-items: center; gap: 10px; }
+  .topic-header h2 .icon { font-size: 1.3rem; }
+  .toggle-icon { color: var(--muted); font-size: 1.2rem; transition: transform .3s; }
+  .topic-body { padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height .4s ease, padding .3s; }
+  .topic-body.open { max-height: 9999px; padding: 0 20px 24px; }
+
+  /* BLOCKS */
+  .block { margin-bottom: 22px; }
+  .block-label { font-size: 0.78rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .explain-box { background: var(--surface2); border-right: 4px solid var(--accent); border-radius: 8px; padding: 14px 16px; font-size: 0.97rem; line-height: 1.8; }
+  .warn-box { background: rgba(240,136,62,0.1); border: 1px solid var(--warn); border-radius: 8px; padding: 14px 16px; }
+  .warn-box .warn-title { color: var(--warn); font-weight: 800; margin-bottom: 6px; }
+  .memory-box { background: rgba(63,185,80,0.08); border: 1px solid var(--accent2); border-radius: 8px; padding: 14px 16px; }
+  .memory-box .mem-title { color: var(--accent2); font-weight: 800; margin-bottom: 6px; }
+  .exam-box { background: rgba(210,168,255,0.07); border: 1px solid var(--accent4); border-radius: 8px; padding: 14px 16px; }
+  .exam-box .exam-title { color: var(--accent4); font-weight: 800; margin-bottom: 8px; }
+
+  /* ENGLISH TERM */
+  .en { color: var(--accent); font-weight: 700; }
+  .en2 { color: var(--accent5); font-weight: 700; }
+  .en3 { color: var(--accent4); font-weight: 700; }
+  .highlight { color: var(--accent3); font-weight: 700; }
+
+  /* TABLE */
+  .comp-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.9rem; }
+  .comp-table th { background: var(--surface2); color: var(--accent); padding: 10px 12px; border: 1px solid var(--border); text-align: right; }
+  .comp-table td { padding: 9px 12px; border: 1px solid var(--border); vertical-align: top; }
+  .comp-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+
+  /* STEPS */
+  .steps { counter-reset: step; }
+  .step { display: flex; gap: 14px; margin-bottom: 14px; align-items: flex-start; }
+  .step-num { background: var(--accent); color: #000; font-weight: 900; min-width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; flex-shrink: 0; margin-top: 2px; }
+  .step-content { flex: 1; }
+  .step-title { color: var(--accent5); font-weight: 700; margin-bottom: 4px; }
+
+  /* CYCLE VISUAL */
+  .cycle-visual { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px; margin: 16px 0; }
+  .cycle-step { background: var(--surface2); border: 2px solid var(--border); border-radius: 10px; padding: 10px 14px; text-align: center; font-size: 0.82rem; min-width: 90px; }
+  .cycle-step .temp { color: var(--accent3); font-weight: 800; font-size: 1rem; }
+  .cycle-step .name { color: var(--text); margin-top: 2px; }
+  .cycle-step .time { color: var(--muted); font-size: 0.75rem; }
+  .cycle-arrow { color: var(--accent); font-size: 1.3rem; }
+  .cycle-step.special { border-color: var(--accent2); }
+  .cycle-step.special .temp { color: var(--accent2); }
+
+  /* DNA VISUAL */
+  .dna-box { background: var(--surface2); border-radius: 10px; padding: 16px; font-family: monospace; font-size: 0.9rem; overflow-x: auto; margin: 10px 0; }
+  .dna-box .strand1 { color: var(--accent); }
+  .dna-box .strand2 { color: var(--accent3); }
+  .dna-box .cut { color: var(--warn); font-weight: bold; }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+  /* NIGHT REVISION */
+  .night-section { background: linear-gradient(135deg, #0d2137, #0d1117); border: 2px solid var(--accent); border-radius: 16px; padding: 24px; margin-bottom: 30px; }
+  .night-title { color: var(--accent); font-size: 1.3rem; font-weight: 900; text-align: center; margin-bottom: 20px; }
+  .night-item { background: rgba(88,166,255,0.07); border-right: 3px solid var(--accent); border-radius: 6px; padding: 10px 14px; margin-bottom: 10px; font-size: 0.92rem; }
+  .night-item strong { color: var(--accent5); }
+
+  /* MCQ */
+  .mcq-container { }
+  .mcq-progress { background: var(--surface2); border-radius: 20px; height: 8px; margin-bottom: 20px; overflow: hidden; }
+  .mcq-progress-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .3s; border-radius: 20px; }
+  .mcq-stats { display: flex; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+  .stat-box { background: var(--surface2); border-radius: 10px; padding: 10px 16px; text-align: center; flex: 1; min-width: 80px; }
+  .stat-box .stat-num { font-size: 1.4rem; font-weight: 900; }
+  .stat-box .stat-label { font-size: 0.75rem; color: var(--muted); }
+  .stat-box.correct .stat-num { color: var(--correct); }
+  .stat-box.wrong .stat-num { color: var(--wrong); }
+  .stat-box.total .stat-num { color: var(--accent); }
+  
+  .question-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+  .question-num { font-size: 0.78rem; color: var(--muted); font-weight: 700; letter-spacing: 2px; margin-bottom: 8px; }
+  .question-text { font-size: 1rem; color: var(--text); margin-bottom: 16px; line-height: 1.6; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); padding: 12px 16px; border-radius: 10px; cursor: pointer; text-align: right; font-size: 0.9rem; transition: all .2s; display: flex; align-items: center; gap: 10px; }
+  .option-btn:hover:not(:disabled) { border-color: var(--accent); background: rgba(88,166,255,0.08); }
+  .option-btn .opt-letter { background: var(--border); color: var(--muted); width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; flex-shrink: 0; }
+  .option-btn.correct-ans { background: rgba(63,185,80,0.15); border-color: var(--correct); }
+  .option-btn.correct-ans .opt-letter { background: var(--correct); color: #000; }
+  .option-btn.wrong-ans { background: rgba(255,123,114,0.15); border-color: var(--wrong); }
+  .option-btn.wrong-ans .opt-letter { background: var(--wrong); color: #000; }
+  .option-btn:disabled { cursor: default; }
+  .feedback { margin-top: 14px; padding: 14px 16px; border-radius: 10px; font-size: 0.9rem; display: none; }
+  .feedback.show { display: block; }
+  .feedback.correct { background: rgba(63,185,80,0.1); border: 1px solid var(--correct); }
+  .feedback.wrong { background: rgba(255,123,114,0.1); border: 1px solid var(--wrong); }
+  .feedback-icon { font-size: 1.1rem; font-weight: 900; margin-bottom: 6px; }
+  .feedback.correct .feedback-icon { color: var(--correct); }
+  .feedback.wrong .feedback-icon { color: var(--wrong); }
+
+  .mcq-nav { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+  .mcq-nav button { background: var(--surface2); border: 1px solid var(--border); color: var(--text); padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 0.9rem; transition: all .2s; }
+  .mcq-nav button:hover { border-color: var(--accent); color: var(--accent); }
+  .mcq-nav button.primary { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 700; }
+
+  /* CONFUSE LIST */
+  .confuse-item { background: rgba(255,123,114,0.07); border: 1px solid rgba(255,123,114,0.3); border-radius: 8px; padding: 12px 16px; margin-bottom: 10px; }
+  .confuse-item .confuse-title { color: var(--danger); font-weight: 800; margin-bottom: 4px; }
+
+  /* RESPONSIVE */
+  @media(max-width:600px) {
+    .cycle-visual { flex-direction: column; align-items: center; }
+    .cycle-arrow { transform: rotate(90deg); }
+    .comp-table { font-size: 0.8rem; }
+  }
+
+  /* LIST STYLE */
+  .ar-list { padding-right: 20px; margin: 8px 0; }
+  .ar-list li { margin-bottom: 6px; line-height: 1.7; }
+
+  .tag { display: inline-block; background: var(--tag-bg); color: var(--tag-text); border-radius: 4px; padding: 1px 7px; font-size: 0.8rem; font-weight: 700; margin: 0 2px; }
+
+  .breadcrumb { color: var(--muted); font-size: 0.82rem; margin-bottom: 16px; }
+
+  footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 30px 20px; border-top: 1px solid var(--border); margin-top: 40px; }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  /* English runs inside Arabic text: keep them left-to-right and isolated */
+  .en, .en2, .en3 { direction: ltr; unicode-bidi: isolate; display: inline-block; text-align: left; }
+  .comp-table .en { display: inline; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🐄 Animal Production – File 4</h1>
+  <p>StudyFlow | شرح بالعربي مع كل المصطلحات العلمية بالإنجليزي</p>
+  <div class="parts-badge">
+    <span>Lecture 7 – Chapter 4: Variations in Economic Traits</span>
+    <span>Lecture 8 – Mating System</span>
+  </div>
+</div>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="showSection('lec7')">📘 المحاضرة السابعة</button>
+  <button class="nav-btn" onclick="showSection('lec8')">📗 المحاضرة الثامنة</button>
+  <button class="nav-btn" onclick="showSection('revision')">🔥 ليلة الامتحان</button>
+  <button class="nav-btn" onclick="showSection('mcq')">📝 100 MCQ</button>
+</nav>
+
+<div class="main">
+
+<div id="lec7" class="section active">
+  <div class="breadcrumb">File 4 → Lecture 7 → Chapter 4: Variations in Economic Traits</div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">📊</span> التباين الظاهري: المادة الخام اللي المربي بيشتغل بيها</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body open">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          التباين الظاهري (<span class="en">phenotypic variation</span>) = الفروق اللي بتتشاهد أو بتتقاس بين الأفراد في صفة معينة.
+          <br><br>
+          وده <span class="highlight">المادة الخام</span> اللي المربي بيشتغل بيها. ولو مفيش اختلاف بين الأفراد، مكنش فيه أي داعي للاختيار أو الاستبعاد (<span class="en">select or cull</span>)، لأن كلهم هيكونوا شبه بعض أو الفرق بينهم قليل جدًا.
+          <br><br>
+          يعني: <span class="highlight">مفيش تباين = مفيش تحسين</span>.
+        </div>
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>التباين = المادة الخام</strong>، ومن غيره مفيش selection ولا culling.
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🧬</span> التعبير الظاهري للجينات: إضافي وغير إضافي</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          فهم التعبير الظاهري للجينات (<span class="en">phenotypic expression of genes</span>) هو الأساس اللي بيتُبنى عليه تحسين الثروة الحيوانية بالتربية. والجينات بتعبّر عن نفسها ظاهريًا بطريقتين: <span class="highlight">Additive</span> و<span class="highlight">Non-additive</span>.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">التعريفان</div>
+        <div class="comp-table" style="overflow-x:auto">
+          <table class="comp-table" style="min-width:540px">
+            <tbody><tr><th>Additive gene action</th><th>Non-additive gene action</th></tr>
+            <tr>
+              <td>تأثير الجين الظاهري <b>بيتجمّع</b> مع تأثير أليله أو الجينات التانية في الطراز الجيني اللي بتأثر في الصفة.</td>
+              <td>التعبير الظاهري لجين <b>مش بالضرورة بيتجمع</b> مع التاني. ممكن أفراد الزوج الأليلي يتفاعلوا (تفاعل داخل أليلي = <span class="en">dominance</span>)، أو زوجين منفصلين من الجينات يتفاعلوا (تفاعل بين أليلي = <span class="en">epistasis</span>) فيطلع طراز ظاهري معين.</td>
+            </tr>
+          </tbody></table>
+        </div>
+      </div>
+
+      <div class="explain-box">
+        ومثال بسيط يوضح الفرق: في الـ<span class="en">additive</span>، لو كل جين بيضيف 0.1 كجم، اتنين بيضيفوا 0.2 — الجمع شغال. في الـ<span class="en">non-additive</span>، الاتنين مع بعض ممكن يدّوا نتيجة أكبر أو أقل من مجموعهم، لأن فيه تفاعل.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>Additive = جمع</strong> | <strong>Non-additive = تفاعل</strong> (Dominance داخل الزوج، Epistasis بين زوجين).
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">⚖️</span> الفرق العملي بين الاتنين (جدول مهم)</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="comp-table" style="overflow-x:auto">
+          <table class="comp-table" style="min-width:560px">
+            <tbody><tr><th>الخاصية</th><th>Additive</th><th>Non-additive</th><th>Both</th></tr>
+            <tr><td>الاستقرار والانتقال</td><td>ثابتة وبتنتقل بانتظام للجيل اللي بعده</td><td>مش ثابتة ومش بتنتقل بانتظام</td><td>—</td></tr>
+            <tr><td>Heritability</td><td>متوسطة إلى عالية (0.3 أو أكتر)</td><td>منخفضة (0 – 0.1)</td><td>منخفضة لمتوسطة (0.1 – 0.3)</td></tr>
+            <tr><td>Hybrid vigour</td><td>مفيش</td><td>كبير</td><td>بعضه</td></tr>
+            <tr><td>Inbreeding depression</td><td>مفيش</td><td>كبير</td><td>بعضه</td></tr>
+            <tr><td>Sex differences</td><td>كبيرة</td><td>صغيرة</td><td>صغيرة جدًا</td></tr>
+            <tr><td>مثال</td><td>Carcass quality &amp; quantity</td><td>Fertility &amp; liveability</td><td>Weaning weight in beef cattle</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+
+      <div class="explain-box">
+        • الصفات البوليجينية اللي بيحددها <span class="en">additive</span> بشكل أساسي بتكون <span class="highlight">heritability متوسطة أو عالية</span>، وبتتأثر قليل جدًا بالتزاوج الخارجي أو الداخلي.
+        <br>• والصفات اللي بيحددها <span class="en">non-additive</span> بتكون <span class="highlight">heritability منخفضة</span>، وبتتحسن بالتزاوج الخارجي (<span class="en">crossbreeding</span>) وبتنزل مع التزاوج الداخلي (<span class="en">inbreeding</span>).
+        <br>• و<span class="en">additive</span> مش بينتج <span class="en">hybrid vigour</span>، لأن متوسط الآباء ومتوسط الـF1 بيبقوا واحد.
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ قاعدة ذهبية (N.B في السلايد)</div>
+        لو صفة <b>heritability منخفضة لمتوسطة</b> وبتتحسن بالتزاوج الخارجي، يبقى غالبًا متأثرة بـ<b>الاتنين</b> additive و non-additive. المثال: <span class="en">weaning weight in beef cattle</span>. وعشان كده لازم تعرف نوع التعبير الجيني للصفة قبل ما تختار طريقة التربية.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>Additive → heritability عالية، مفيش vigour، مفيش depression</strong> | <strong>Non-additive → heritability واطية، vigour كبير، depression كبير</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🧮</span> P = G + E + GE ومكونات التباين</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">المعادلة</div>
+        <div class="explain-box">
+          التباين الظاهري الكلي جاي من: الوراثة + البيئة + التفاعل بينهم.
+          <br><br>
+          <span class="highlight">P = G + E + GE</span>
+          <br><br>
+          وبالتباين: <span class="highlight">σ²P = σ²G + σ²E + σ²GE</span>
+          <br><br>
+          Phenotypic variation = Genetic variation + Environment variation + Interaction &amp; association of G &amp; E.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">تقسيم المكونات</div>
+        <div class="explain-box">
+          • <b>Genetic variation (σ²G):</b> <span class="en">Additive genetic effects (σ²A)</span> + <span class="en">Non-additive (σ²NA)</span> = <span class="en">Dominance (σ²D)</span> + <span class="en">Epistatic (σ²I)</span>.
+          <br>• <b>Environmental variation (σ²E):</b> <span class="en">Permanent (σ²EP)</span> + <span class="en">Temporary (σ²ET)</span>.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">النسب</div>
+        <div class="explain-box">
+          • التباين الوراثي = <span class="highlight">25%</span> من التباين الظاهري.
+          <br>• التباين البيئي + التغاير بين الوراثة والبيئة = حوالي <span class="highlight">75%</span>.
+          <br>• والتغاير (<span class="en">covariance</span>) بين الوراثة والبيئة عادةً صغير جدًا وقليل الأهمية في تربية الأبقار، فمعظم الـ75% دي فعليًا راجعة للبيئة.
+        </div>
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>P = G + E + GE</strong> | <strong>25% وراثي / 75% بيئي</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🧬</span> التباين الوراثي ومصادره الخمسة</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          • الطراز الجيني ثابت عند التخصيب، وبيفضل زي ما هو طول الحياة إلا لو حصلت طفرة.
+          <br>• تكوينه الوراثي جاي من جينات الأب والأم.
+          <br>• والاختلاف في الطُرز الجينية نتيجة الفروق بين الجينات المزدوجة على نفس الموضع من حيوان لحيوان.
+          <br>• ولو زوّجت اتنين متخالفين (Aa) هيطلعوا AA وAa وaa — وده دليل عملي على التباين الوراثي.
+          <br><br>
+          وعدد المواضع الجينية مش معروف بالظبط، لكن التقدير المتحفظ <span class="highlight">آلاف</span>، وفي الأبقار اتعرّف على أكثر من <span class="en">300 أليل</span> في موضع واحد.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">مصادر التباين الوراثي عند الانتقال (5)</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content">إعادة تركيب الجينات (<span class="en">Recombination of genes</span>)</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content">تفاعلات الجينات (<span class="en">Gene interactions</span>)</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-content">الطفرة (<span class="en">Mutation</span>)</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-content">انحرافات الكروموسومات (<span class="en">Chromosome aberrations</span>)</div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-content">تغيّر عدد الكروموسومات (<span class="en">Chromosome number changes</span>)</div></div>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ نقطة مهمة</div>
+        <span class="highlight">الجينات هي اللي بتنتقل للنسل مش الطُرز الجينية</span>، لأن جين واحد بس من كل زوج بيروح للجاميت. وهدف المربي هو تقليل الطُرز الجينية غير المرغوبة.
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🌾</span> التباين البيئي وليه مهم</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          البيئة بتشمل كل العوامل اللي الفرد بيقابلها من التخصيب لحد الموت: المرض، الإمداد الغذائي، الحرارة، الحوادث، وغيرها.
+        </div>
+        <table class="comp-table">
+          <tbody><tr><th>النوع</th><th>معناه</th><th>أمثلة</th></tr>
+          <tr><td><b>Permanent</b></td><td>تأثيرات دائمة</td><td>فروق بين القطعان: تغذية، إسكان، تجهيزات وطرق الحلب، رعاية العجلات والجافات، الأمراض خصوصًا chronic mastitis والمشاكل التناسلية</td></tr>
+          <tr><td><b>Temporary</b></td><td>فترات قصيرة وبتتغير بسرعة</td><td>ظروف مؤقتة متغيرة</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="block">
+        <div class="block-label">أمثلة إن البيئة مش بتتورث</div>
+        <div class="explain-box">
+          • إزالة قرون الماشية لعدة أجيال ما منعتش ظهور القرون في نسل الآباء اللي عندهم قرون.
+          <br>• قطع ذيول الأغنام، تقصير شعر الخيل، وقطع الأذن (<span class="en">notching of ears</span>).
+          <br><br>
+          يعني البيئة (دائمة أو مؤقتة) <span class="highlight">مش بتنتقل للأجيال الجاية ومش بتغيّر التكوين الوراثي مباشرة</span>.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">أهمية التباين البيئي (4)</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content">مش بيتنقل من الآباء للنسل.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content">بيطغى على التباين الوراثي (<span class="en">overshadow</span>).</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-content">البيئة المناسبة ضرورية للوصول للإمكانيات الوراثية.</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-content">تحسينات سريعة في كفاءة الإنتاج ببيئة موحّدة وأفضل للحيوانات.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🔄</span> تفاعل الجين × البيئة (G × E)</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          التفاعل معناه إن حيوانات بطراز جيني معين بتعمل أحسن في بيئة عن بيئة تانية. يعني <span class="highlight">بيئة بتسمح بإظهار الصفات الوراثية، وبيئة تانية لأ</span>.
+          <br><br>
+          واللبس بيحصل من الخلط بين تأثير البيئة على <span class="en">phenotype</span> وتأثيرها على <span class="en">genotype</span>:
+          <br>• البيئة بتأثر <span class="highlight">مباشرة على الطراز الظاهري</span> (تغذية، إدارة) لكن مفيش تأثير مباشر على الجينات.
+          <br>• الجينات بتتأثر <span class="highlight">بشكل غير مباشر</span> لما البيئة تغيّر تكرار الجينات (ناس تتختار كآباء وناس تتهمل).
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">أمثلة السؤال اللي بيشغل المربيين</div>
+        <div class="explain-box">
+          • «صلابة» الأغنام لظروف الجبال والتلال بتتأثر لو قطعان الكباش موجودة في أراضي منخفضة كويسة؟
+          <br>• اختيار طلائق اللحم باختبار الأداء على العلف المركّز المكثّف، هل يطلع نسل بيكبر كويس على المرعى؟
+          <br>• اختيار الدواجن لإنتاج البيض في أقفاص، هل يطلع طيور بتبيض كويس على الفرشة أو الحرية؟
+          <br>• اختبار طلائق اللبن بنسل بيتغذى على المرعى ويُحلب في قطعان كبيرة، هل ينجح في قطعان صغيرة؟
+          <br>• اختيار النمو في المناطق المعتدلة، هل يطلع نسل بنجح في المناطق الحارة؟
+        </div>
+        <table class="comp-table">
+          <tbody><tr><th>السلالة</th><th>Temperate</th><th>Tropical</th></tr>
+          <tr><td>Hereford (B. taurus)</td><td>Good</td><td>Bad</td></tr>
+          <tr><td>Brahman (B. indicus)</td><td>Good</td><td>Good</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="explain-box">
+        الهيرفورد فشلت في الحارة (إجهاد حراري) والبراهمان نجح في الاتنين. والخلاصة: <span class="highlight">الأفضل إنك تختار وتُربّي الحيوانات في البيئة اللي هتشتغل فيها</span>.
+        <br><br>
+        وقاعدتان: أفضل وراثة مش هتعمل قطيع ممتاز من غير بيئة مناسبة، وأفضل بيئة مش هتعمل قطيع ممتاز من غير وراثة مناسبة.
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🤱</span> البيئة الأمية (Maternal Environment)</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          البيئة الأمية هي اللي الأم بتوفّرها للنسل من التخصيب لحد الميلاد وبعدها لحد الفطام، وبتأثر على <span class="highlight">الطراز الظاهري مش الجيني</span>.
+          <br><br>
+          المثال الكلاسيكي: <span class="en">Large Shire Mare × Small Shetland Stallion</span>. النسل الـF1 طلع <span class="highlight">أثقل 3 مرات عند الميلاد</span> و<span class="highlight">1.5 مرة عند أربع سنين</span> مقارنةً بالعكس (<span class="en">Shire Stallion × Shetland Mare</span>).
+          <br><br>
+          يعني تحسّن الأداء ممكن يبان كأنه جينات أحسن، لكنه في الحقيقة بيئة أمية أحسن. والمشكلة بتكبر في البطون الكبيرة (<span class="en">litters</span>) لأن التنافس جوه الرحم بيحد من التعبير الجيني لصفات النمو بعد كده.
+        </div>
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>3× عند الميلاد و1.5× عند 4 سنين</strong> — والسبب بيئة أمية مش جينات.
+      </div>
+    </div>
+  </div>
+
+</div><!-- end lec7 -->
+
+<div id="lec8" class="section">
+  <div class="breadcrumb">File 4 → Lecture 8 → Mating System</div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🤔</span> قراران لازم المربي ياخدهم</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          شغل المربي كله بيلخّص في نوعين من القرارات:
+          <br><br>
+          <b>1) قرارات الاختيار (Selection decisions):</b> مين الأفراد اللي هيبقوا آباء؟ وكام نسل ممكن ينتجوا؟ وقد إيه هيفضلوا في مجتمع التربية؟
+          <br><br>
+          <b>2) قرارات التزاوج (Mating decisions):</b> أنهي ذكور تتزوّج بأنهي إناث؟
+        </div>
+      </div>
+
+      <div class="explain-box">
+        والفرق بينهم مهم: الاختيار بيحدد <span class="highlight">مين</span> يفضل في القطيع، والتزاوج بيحدد <span class="highlight">مين مع مين</span>. والاتنين مع بعض بيكوّنوا برنامج التربية.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>Selection = مين؟</strong> | <strong>Mating = مع مين؟</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">👨‍👩‍👧</span> القرابة (Relationship): مباشرة وجانبية</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          القرابة الوراثية (<span class="en">relationship</span>) = نسبة الجينات اللي فردين بيتشاركوا فيها لأنهم من نفس العائلة.
+          <br><br>
+          وأفضل وصف ليها إنك تعرف إذا كانت الجينات في الحيوان <span class="en">heterozygous</span> ولا <span class="en">homozygous</span>.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">نوعا القرابة</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">Direct relationship (مباشرة)</div>نسبة الجينات المشتركة لأن واحد سلف للتاني أو واحد سليل للتاني. يعني الفرد قريب مباشر من أبويه وأجداده وأجداد أجداده. مثال من السلايد: A و D، و A و G.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">Collateral relationship (جانبية)</div>أسهل في الفهم — زي الأخوات الأشقاء. مثال: C و D عندهم نفس الأبوين، فجيناتهم المشتركة جاية من الأب والأم.</div></div>
+        </div>
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>Direct = فوق/تحت</strong> (أب، جد) | <strong>Collateral = جانب</strong> (أخ، أخت).
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🎯</span> ليه نعرف القرابة؟ (أهميتها للمربي)</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          معرفة القرابة بتساعد في حاجتين أساسيتين:
+          <br><br>
+          <b>أ) اختيار الحيوانات بناءً على سجلات الأقارب:</b> سجلات الأسلاف بتتنبأ بالقيمة الوراثية للنسل.
+          <br><b>ب) ترتيب التزاوجات:</b> لتجنّب مستويات عالية من التربية الداخلية (<span class="en">inbreeding</span>)، لأن معامل التربية الداخلية بيتحسب <span class="highlight">نص العلاقة الإضافية بين الأبوين</span>.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">أمثلة عملية من السلايد</div>
+        <div class="explain-box">
+          • لو حيوان معروض للبيع وشجرة عيلته (<span class="en">pedigree</span>) شبه حيوان اتباع قبل كده بسعر عالي، المربي بيستخدم ده عشان يعرف أقصى سعر يزايد بيه.
+          <br>• لو عنده فرصة يشتري حيوانين: واحد شكله ممتاز وسعره عالي، والتاني فيه نقطة ناقصة بس مش لدرجة الاستبعاد — ولو بينهم معامل قرابة عالي، فالاتنين هيؤدوا نفس الأداء تقريبًا في قطيعه. وقتها يشتري الأرخص.
+          <br>• في صفات زي جودة الذبيحة اللي مش بتتقاس غير بعد الموت، ذبح قريب بيّدي مؤشر على جودة ذبيحة الحيوان نفسه، وقيمة المؤشر دي بتتناسب مع درجة القرابة.
+        </div>
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>القرابة بتساعد: اختيار + ترتيب تزاوج</strong> — والأساس فيها النص (1/2).
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🧮</span> حساب القرابة (Path Coefficient) وقواعدها</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          حساب القرابة بيتم بطريقة تتبّع المسار (<span class="en">tracing method / path coefficient</span>)، وأساسها الكسر <span class="highlight">1/2</span>، لأن نص جينات الأب ونص جينات الأم بتروح للنسل.
+          <br><br>
+          • القرابة بتُعبّر عنها بـ <span class="en">R</span>.
+          <br>• معامل التربية الداخلية بـ <span class="en">F</span>.
+          <br>• والحيوانات تُعتبر أقرب من متوسط المجتمع لما يكون عندها أسلاف مشتركة خلال <span class="highlight">أول 5 أجيال</span> من شجرتها.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">المعادلات والصيغ</div>
+        <div class="explain-box">
+          • معامل التربية الداخلية للحيوان = <span class="en">½ × additive relationship between parents</span>.
+          <br>• والعلاقة بين حيوانين (X و Y) بتتحسب بصيغتين حسب الحالة: <span class="en">close breeding</span> (تزاوج أقارب) و<span class="en">out-breeding</span> (تزاوج غير أقارب).
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ الأرقام اللي بتتسأل</div>
+        أول <b>5 أجيال</b> للسلف المشترك، والأساس <b>1/2</b>، ومعامل التربية الداخلية = <b>نص</b> العلاقة الإضافية بين الأبوين.
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🔁</span> التزاوج الداخلي (Inbreeding) وأنواعه</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">التعريف</div>
+        <div class="explain-box">
+          التزاوج الداخلي (<span class="en">close breeding / inbreeding</span>) = تزاوج حيوانات أقرب لبعضها من متوسط العلاقة في المجتمع.
+          <br><br>
+          وعادةً بيشمل أفراد عندهم قرابة <span class="highlight">على الأقل زي أولاد العمومة من الدرجة التانية</span>، يعني بمعامل علاقة أقل حاجة <span class="en">3.125%</span>.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">أنواعه</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">Intensive inbreeding (مكثّف)</div>تزاوج حيوانات قريبة جدًا وأسلافها كانت متزاوجة داخليًا لعدة أجيال.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">Line breeding (تربية الخط)</div>شكل متوسط من التربية الداخلية، بتتحفظ فيه نسبة التربية الداخلية منخفضة نسبيًا مع الحفاظ على علاقة وراثية عالية بسلف معين.</div></div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">الأثر الوراثي للتربية الداخلية (4 آثار)</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">زيادة أزواج الجينات المتماثلة (homozygosity)</div>النسل بيبقى بياخد نفس الجين من الأبوين. وكل ما الأبوين أقرب، كل ما احتمال إنهم شايلين نفس الجينات أكبر، وكل ما درجة التماثل في النسل أعلى.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">انخفاض الصفات المرتبطة باللياقة (fitness)</div>زي قدرة البقاء للنشء وأداء الأفراد. ولما الجينات تبقى أكتر تماثلًا، جينات متنحية ضارة كانت مخفية بتظهر. وكل ما التربية الداخلية أشد، كل ما الأثر أسوأ.</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">تجميع الجينات المتنحية الضارة</div>وده بيسمح باستبعاد (<span class="en">culling</span>) الأفراد المصابة والحاملة. لكن التربية الداخلية <b>مش بتنشئ جينات متنحية جديدة</b> ومش بتغيّر تكرار ظهور المتماثلة المتنحية لو كانت موجودة في المجتمع الأصلي.</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">زيادة نقاء التربية (breeding purity)</div>يعني الفرد يبقى أقدر إنه ينقل نفس الجينات لكل نسله.</div></div>
+        </div>
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>Inbreeding = homozygosity ↑ + fitness ↓ + culling للضار + purity ↑</strong> — و<b>مش</b> بينشئ جينات جديدة.
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🌍</span> التزاوج الخارجي (Out-breeding) ونقاء التربية</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">أنواع التزاوج الخارجي (8)</div>
+        <div class="explain-box">
+          1) <span class="en">Cross species</span> — 2) <span class="en">Crossbreeding</span> — 3) <span class="en">Out crossing</span> — 4) <span class="en">Mating unlike</span> — 5) <span class="en">Back crossing</span> — 6) <span class="en">Top crossing</span> — 7) <span class="en">Grading up</span> — 8) <span class="en">Mating like</span>.
+          <br><br>
+          ودي بتتقابل مع التزاوج الداخلي اللي أنواعه <span class="en">in-breeding</span> و<span class="en">line breeding</span>.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">نقاء التربية (Breeding purity)</div>
+        <div class="explain-box">
+          معناها إن الفرد أقرب إنه ينقل نفس الجينات لكل نسله. والمثال الشهير بأربع أزواج:
+          <br><br>
+          • فرد 1: <span class="en">AABBCCDD</span> (نقي سائد) — بينقل بس <span class="en">ABCD</span>.
+          <br>• فرد 2: <span class="en">aabbccdd</span> (نقي متنحي) — بينقل بس <span class="en">abcd</span>.
+          <br>• فرد 3: <span class="en">AaBbCcDd</span> — بينقل أي واحد من <span class="highlight">16 توليفة</span> مختلفة، يعني <span class="highlight">مش بيشتغل true</span>.
+          <br><br>
+          ورغم إن الفردين 1 و2 بينقلوا توليفة واحدة بس، الفرد 1 بيفضل للأسباب: إنه متماثل سائد لأربع أزواج، والجينات السائدة عادةً مرغوبة، وكل نسله هيبقى بنفس الطراز الظاهري السائد.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Prepotency</div>
+        <div class="explain-box">
+          الفرد اللي بيطبع صفاته بقوة على نسله عشان يشبهوه أو يشبهوا بعض أكتر من المعتاد اسمه <span class="en">prepotent</span>، والظاهرة اسمها <span class="highlight">prepotency</span>.
+          <br><br>
+          و<span class="en">true prepotency</span> غالبًا بيتشاف بس في الصفات البسيطة الوراثة أو الصفات البوليجينية عالية الـ<span class="en">heritability</span>.
+        </div>
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>AaBbCcDd = 16 توليفة = مش true</strong> | <strong>Prepotency = يطبع صفاته</strong> (صفات بسيطة أو heritability عالية).
+      </div>
+    </div>
+  </div>
+
+</div><!-- end lec8 -->
+
+<div id="revision" class="section">
+  <div class="night-section">
+    <div class="night-title">🔥 ليلة الامتحان في 10 دقايق</div>
+
+    <div class="night-item"><strong>Phenotypic variation:</strong> الفروق الملاحَظة أو المقيسة بين الأفراد = المادة الخام للمربي. مفيش تباين = مفيش selection ولا culling</div>
+    <div class="night-item"><strong>Additive:</strong> تأثير الجين بيتجمّع مع أليله/الجينات التانية — ثابت وبيتنقل بانتظام — heritability متوسطة/عالية (0.3+) — مفيش hybrid vigour — مفيش inbreeding depression — مثال: carcass quality &amp; quantity</div>
+    <div class="night-item"><strong>Non-additive:</strong> مش بيتجمع — dominance (داخل الزوج) + epistasis (بين زوجين) — مش ثابت — heritability واطية (0–0.1) — hybrid vigour كبير — inbreeding depression كبير — مثال: fertility &amp; liveability</div>
+    <div class="night-item"><strong>Both:</strong> heritability 0.1–0.3 — بعض الـvigour وبعض الـdepression — مثال: weaning weight in beef cattle</div>
+    <div class="night-item"><strong>Sex differences:</strong> كبيرة في additive، صغيرة في non-additive، صغيرة جدًا في both</div>
+    <div class="night-item"><strong>المعادلة:</strong> P = G + E + GE — و σ²P = σ²G + σ²E + σ²GE</div>
+    <div class="night-item"><strong>النسب:</strong> genetic variance = 25% | environmental + covariance = 75% (والتغاير صغير فمعظمها بيئة)</div>
+    <div class="night-item"><strong>σ²G =</strong> σ²A + σ²NA (dominance σ²D + epistatic σ²I) | <strong>σ²E =</strong> σ²EP + σ²ET</div>
+    <div class="night-item"><strong>مصادر التباين الوراثي (5):</strong> Recombination – Gene interactions – Mutation – Chromosome aberrations – Chromosome number changes</div>
+    <div class="night-item"><strong>البيئة مش بتتورث:</strong> إزالة القرون لعدة أجيال — قطع الذيول — تقصير الشعر — notching of ears</div>
+    <div class="night-item"><strong>أهمية التباين البيئي (4):</strong> مش بيتنقل – بيطغى على الوراثي – ضروري للوصول للـgenetic potential – تحسينات سريعة</div>
+    <div class="night-item"><strong>G × E:</strong> Hereford (Good/Bad) | Brahman (Good/Good) → اختار وربّي في بيئة الأداء</div>
+    <div class="night-item"><strong>Maternal environment:</strong> Shire Mare × Shetland = 3× عند الميلاد و1.5× عند 4 سنين — phenotype مش genotype</div>
+
+    <div class="divider"></div>
+
+    <div class="night-item"><strong>قراران:</strong> Selection (مين يبقى أب؟ كام نسل؟ قد إيه يفضل؟) + Mating (أنهي ذكر مع أنهي أنثى)</div>
+    <div class="night-item"><strong>Relationship:</strong> نسبة الجينات المشتركة بسبب العائلة — Direct (سلف/سليل) و Collateral (أخوات)</div>
+    <div class="night-item"><strong>أهمية القرابة:</strong> الاختيار بسجلات الأقارب + ترتيب التزاوجات لتجنّب inbreeding</div>
+    <div class="night-item"><strong>Path coefficient:</strong> الأساس 1/2 — R للقرابة — F للتربية الداخلية — أسلاف مشتركة خلال أول <b>5 أجيال</b></div>
+    <div class="night-item"><strong>F = ½ additive relationship between parents</strong></div>
+    <div class="night-item"><strong>Inbreeding:</strong> أقرب من متوسط المجتمع — أقل حاجة زي أولاد العمومة من الدرجة التانية — معامل 3.125%</div>
+    <div class="night-item"><strong>أنواعه:</strong> Intensive inbreeding + Line breeding (علاقة عالية بسلف مع inbreeding منخفض)</div>
+    <div class="night-item"><strong>آثاره (4):</strong> homozygosity ↑ — fitness ↓ (جينات متنحية ضارة تظهر) — تجميع المتنحي الضار للـculling — breeding purity ↑ — و<b>مش</b> بينشئ جينات جديدة</div>
+    <div class="night-item"><strong>Out-breeding (8):</strong> Cross species – Crossbreeding – Out crossing – Mating unlike – Back crossing – Top crossing – Grading up – Mating like</div>
+    <div class="night-item"><strong>Breeding purity:</strong> AABBCCDD → ABCD فقط | aabbccdd → abcd فقط | AaBbCcDd → 16 توليفة (مش true)</div>
+    <div class="night-item"><strong>Prepotency:</strong> الفرد بيطبع صفاته على نسله — بيتشاف في الصفات البسيطة أو عالية الـheritability</div>
+
+    <div class="divider"></div>
+
+    <div class="night-item"><strong>أرقام متتغيّرش:</strong> 0.3 و 0–0.1 و 0.1–0.3 – 25%/75% – 300 أليل – 5 أجيال – 3.125% – 16 توليفة – 3× و1.5×</div>
+  </div>
+</div>
+
+<div id="mcq" class="section">
+  <div class="mcq-stats">
+    <div class="stat-box total"><div class="stat-num" id="totalCount">0</div><div class="stat-label">Answered</div></div>
+    <div class="stat-box correct"><div class="stat-num" id="correctCount">0</div><div class="stat-label">Correct</div></div>
+    <div class="stat-box wrong"><div class="stat-num" id="wrongCount">0</div><div class="stat-label">Wrong</div></div>
+  </div>
+  <div class="mcq-progress"><div class="mcq-progress-bar" id="progressBar" style="width:0%"></div></div>
+  <div id="mcq-container"></div>
+  <div class="mcq-nav">
+    <button onclick="prevQ()">← Previous</button>
+    <button onclick="nextQ()">Next →</button>
+    <button class="primary" onclick="resetMCQ()">🔄 Restart</button>
+  </div>
+</div>
+
+</div><!-- end .main -->
+
+<footer>
+  صُنع بـ ❤️ لطلاب الطب البيطري | StudyFlow
+</footer>
+
+<script>
+// ===================== NAVIGATION =====================
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+// ===================== TOGGLE =====================
+function toggle(header) {
+  const body = header.nextElementSibling;
+  const icon = header.querySelector('.toggle-icon');
+  body.classList.toggle('open');
+  icon.style.transform = body.classList.contains('open') ? 'rotate(180deg)' : '';
+}
+
+// ===================== MCQ DATA =====================
+const questions = [{"q": "Phenotypic variation refers to:", "o": ["Observable or measurable differences in individuals for a particular trait", "Differences in gene frequencies only", "Differences between species only", "Environmental differences between farms"], "a": 0, "e": "Phenotypic variation is observable or measurable differences among individuals."}, {"q": "Phenotypic variation is described as:", "o": ["The raw material with which the animal breeder must work", "A nuisance to be removed", "The same as genetic variation", "A type of mutation"], "a": 0, "e": "It is the raw material for the breeder's work."}, {"q": "If there were no variation among individuals, there would be:", "o": ["No need to select or cull animals for breeding", "More need for selection", "The same rate of improvement", "More genetic gain"], "a": 0, "e": "Without variation there is nothing to select for."}, {"q": "Understanding the phenotypic expression of genes is:", "o": ["The fundamental basis upon which improvement of livestock through breeding is founded", "Unrelated to breeding", "Only important for molecular genetics", "Only relevant in poultry"], "a": 0, "e": "It is the fundamental basis of livestock improvement."}, {"q": "Genes express themselves phenotypically in two ways:", "o": ["Additive and non-additive gene action", "Dominant and recessive only", "Qualitative and quantitative only", "Additive and environmental"], "a": 0, "e": "The two ways are additive and non-additive gene action."}, {"q": "Additive gene action means:", "o": ["The phenotypic effect of one gene adds to the effect of its own allele or other genes affecting the trait", "One gene masks another", "Two genes interact to give a new phenotype", "The environment overrides the genotype"], "a": 0, "e": "In additive action, effects add together."}, {"q": "Non-additive gene action includes:", "o": ["Intra-allelic interaction (dominance) and inter-allelic interaction (epistasis)", "Only dominance", "Only epistasis", "Only additive effects"], "a": 0, "e": "Non-additive covers dominance and epistasis."}, {"q": "Intra-allelic interaction refers to:", "o": ["Dominance between members of an allelic pair", "Epistasis between two separate gene pairs", "Additive effects of alleles", "Environmental interaction"], "a": 0, "e": "Intra-allelic interaction is dominance within an allelic pair."}, {"q": "Inter-allelic interaction refers to:", "o": ["Epistasis between two entirely separate pairs of genes", "Dominance within one pair", "Additive gene effects", "Gene frequency change"], "a": 0, "e": "Inter-allelic interaction is epistasis between separate gene pairs."}, {"q": "Additive gene effects are:", "o": ["Stable and regularly passed from one generation to the next", "Not stable and irregularly transmitted", "Always affected by dominance", "Never transmitted"], "a": 0, "e": "Additive effects are stable and regularly transmitted."}, {"q": "Non-additive gene effects are:", "o": ["Not stable and not regularly passed from one generation to the next", "Stable and regularly transmitted", "Always additive", "Independent of gene interactions"], "a": 0, "e": "Non-additive effects are unstable and irregularly transmitted."}, {"q": "Polygenic traits determined mostly by additive gene action are:", "o": ["Medium to high in heritability", "Low in heritability", "Not heritable at all", "Completely environmental"], "a": 0, "e": "Additive action gives medium to high heritability."}, {"q": "Traits affected mostly by non-additive gene action are usually:", "o": ["Lowly heritable", "Highly heritable", "Not heritable", "Identical in all animals"], "a": 0, "e": "Non-additive traits are lowly heritable."}, {"q": "Polygenic traits determined mostly by additive genes are affected by crossbreeding or inbreeding:", "o": ["Very little", "Very strongly", "Only by crossbreeding", "Only by inbreeding"], "a": 0, "e": "Additive traits are little affected by crossbreeding or inbreeding."}, {"q": "Traits affected mostly by non-additive gene action are improved by:", "o": ["Crossbreeding, and show a decline with inbreeding", "Inbreeding only", "Neither crossbreeding nor inbreeding", "Mutation only"], "a": 0, "e": "Non-additive traits benefit from crossbreeding and decline with inbreeding."}, {"q": "Additive gene action does not produce hybrid vigour because:", "o": ["The parent average and the F1 average are the same", "The F1 is always superior", "Additive genes are unstable", "Hybrid vigour is environmental"], "a": 0, "e": "With additive action the F1 mean equals the parent mean."}, {"q": "Non-additive genes are generally responsible for producing:", "o": ["Hybrid vigour", "Additive genetic variance", "Chromosome aberrations", "Environmental variance"], "a": 0, "e": "Non-additive gene action produces hybrid vigour."}, {"q": "Carcass quality and quantity are examples of traits affected mainly by:", "o": ["Additive gene action", "Non-additive gene action", "Both equally", "Neither"], "a": 0, "e": "Carcass traits are the additive example in the table."}, {"q": "Fertility and liveability are examples of traits affected mainly by:", "o": ["Non-additive gene action", "Additive gene action", "Both equally", "Neither"], "a": 0, "e": "Fertility and liveability are the non-additive example."}, {"q": "Weaning weight in beef cattle is an example of a trait affected by:", "o": ["Both additive and non-additive gene action", "Additive only", "Non-additive only", "Neither"], "a": 0, "e": "Weaning weight is the 'both' example in the table."}, {"q": "If a trait is low to medium in heritability and shows improvement when crossbreeding is practised, this indicates:", "o": ["It is probably affected by both non-additive and additive genes", "It is purely additive", "It is purely environmental", "It has no genetic basis"], "a": 0, "e": "That pattern indicates both types of gene action."}, {"q": "For additive gene action, heritability is:", "o": ["0.3 or above", "0 to 0.1", "0.1 to 0.3", "Exactly 1.0"], "a": 0, "e": "Additive traits have heritability of 0.3 or above."}, {"q": "For non-additive gene action, heritability is:", "o": ["0 to 0.1", "0.3 or above", "0.1 to 0.3", "Exactly 0.5"], "a": 0, "e": "Non-additive traits have heritability between 0 and 0.1."}, {"q": "For traits affected by both types of gene action, heritability is:", "o": ["0.1 to 0.3", "0 to 0.1", "0.3 or above", "1.0"], "a": 0, "e": "The 'both' category has heritability of 0.1 to 0.3."}, {"q": "Sex differences are large in traits with:", "o": ["Additive gene action", "Non-additive gene action", "Both types", "No gene action"], "a": 0, "e": "Sex differences are large for additive traits."}, {"q": "Sex differences are small in traits with:", "o": ["Non-additive gene action", "Additive gene action", "Both types", "Only environmental effects"], "a": 0, "e": "Sex differences are small for non-additive traits."}, {"q": "Knowing which type of gene action affects a trait is important because:", "o": ["Selection and mating procedures are different for additive and non-additive types", "It changes the chromosome number", "It affects the environment only", "It determines the species"], "a": 0, "e": "Selection and mating methods differ between the two types."}, {"q": "Almost all quantitative traits determined by many pairs of genes may be determined to a certain extent by:", "o": ["Both additive and non-additive gene action", "Only additive gene action", "Only non-additive gene action", "Neither"], "a": 0, "e": "Both types can operate, with one having more effect."}, {"q": "The total phenotypic variation for traits in farm animals is due to:", "o": ["Heredity, environment and the interaction of both", "Heredity only", "Environment only", "Mutation only"], "a": 0, "e": "The three sources are heredity, environment and their interaction."}, {"q": "The basic equation for phenotypic variation is:", "o": ["P = G + E + GE", "P = G + E", "P = G x E", "P = G - E"], "a": 0, "e": "The equation includes the interaction term GE."}, {"q": "Genetic variation is divided into:", "o": ["Additive and non-additive genetic effects", "Permanent and temporary effects", "Dominance and environmental effects", "Interaction and covariance"], "a": 0, "e": "σ²G = σ²A + σ²NA."}, {"q": "Non-additive genetic effects include:", "o": ["Dominance and epistatic effects", "Additive and permanent effects", "Temporary and permanent effects", "Covariance effects"], "a": 0, "e": "Non-additive = dominance + epistasis."}, {"q": "Environmental variation is divided into:", "o": ["Permanent and temporary environmental effects", "Additive and dominance effects", "Epistatic and interaction effects", "Genetic and phenotypic effects"], "a": 0, "e": "σ²E = σ²EP + σ²ET."}, {"q": "Genetic variance represents approximately what proportion of phenotypic variance?", "o": ["25%", "75%", "50%", "10%"], "a": 0, "e": "Genetic variance is about 25% of phenotypic variance."}, {"q": "Environmental variance plus the covariance between heredity and environment represents about:", "o": ["75%", "25%", "50%", "95%"], "a": 0, "e": "They account for about 75% of phenotypic variance."}, {"q": "The covariance between heredity and environment in cattle breeding work is usually:", "o": ["Very small and of relatively little importance", "Very large", "Equal to genetic variance", "Impossible to estimate"], "a": 0, "e": "The covariance is small, so most of the 75% is environmental."}, {"q": "The genotype of an individual is fixed:", "o": ["At conception, barring a mutation", "At birth", "At weaning", "At maturity"], "a": 0, "e": "The genotype is fixed at conception."}, {"q": "Mating two heterozygotes (Aa) produces:", "o": ["Three genotypes: AA, Aa and aa", "Only Aa", "Only AA", "Only aa"], "a": 0, "e": "Aa x Aa gives AA, Aa and aa - a demonstration of genetic variation."}, {"q": "More than how many alleles have been identified at one locus of cattle?", "o": ["300", "30", "3", "3000"], "a": 0, "e": "More than 300 alleles at a single cattle locus."}, {"q": "Which of the following is transmitted to progeny?", "o": ["Genes, not genotypes", "Genotypes, not genes", "Both equally", "Neither"], "a": 0, "e": "Only one gene from each pair goes to the gamete."}, {"q": "Which is a source of genetic variation during transmission of genes?", "o": ["Recombination of genes", "Permanent environmental effects", "Temporary environmental effects", "Maternal environment"], "a": 0, "e": "Recombination is one of the five listed sources."}, {"q": "Which of the following is NOT a source of genetic variation during transmission?", "o": ["Feeding regime", "Gene interactions", "Mutation", "Chromosome aberrations"], "a": 0, "e": "Feeding is environmental, not a source of genetic variation."}, {"q": "Environment includes all factors the individual encounters:", "o": ["From conception until death", "Only after birth", "Only during gestation", "Only at weaning"], "a": 0, "e": "Environment spans conception to death."}, {"q": "Permanent environmental effects are typified by:", "o": ["Inter-herd differences such as feeding, housing and milking facilities", "Daily temperature changes", "Short-term handling", "Random noise"], "a": 0, "e": "Permanent effects include inter-herd differences."}, {"q": "Chronic mastitis and reproductive problems are examples of:", "o": ["Permanent environmental effects", "Temporary environmental effects", "Additive genetic effects", "Non-additive genetic effects"], "a": 0, "e": "They are listed as permanent environmental effects."}, {"q": "Temporary environmental effects:", "o": ["Last for relatively short periods and change frequently", "Last for the whole life", "Are inherited", "Are fixed at conception"], "a": 0, "e": "Temporary effects are short-lived and changeable."}, {"q": "Removing the horns of cattle for many generations has:", "o": ["Not prevented the development of horns on progeny of horned parents", "Permanently removed horns genetically", "Changed the genotype of the herd", "Increased mutation rate"], "a": 0, "e": "Environmental modification is not inherited."}, {"q": "Docking tails of sheep and notching ears show that:", "o": ["Environmental effects do not transmit to future generations", "Such changes are inherited", "The genotype changes with management", "Mutation is common"], "a": 0, "e": "These are non-inherited environmental modifications."}, {"q": "Phenotypic variations due to environment are important because they:", "o": ["Are not transmitted from parents to offspring", "Are always inherited", "Increase genetic gain directly", "Change allele frequencies"], "a": 0, "e": "Environmental variation is not transmitted."}, {"q": "Environmental variation is important because it:", "o": ["Overshadows variations due to heredity", "Is smaller than genetic variation", "Cannot be measured", "Is inherited"], "a": 0, "e": "It overshadows hereditary variation."}, {"q": "A proper environment is necessary because:", "o": ["It allows an individual to reach its genetic potential", "It changes the genotype", "It increases mutation", "It replaces selection"], "a": 0, "e": "The environment lets genetic potential be expressed."}, {"q": "Rapid improvements in efficiency of livestock production can be made by:", "o": ["Supplying uniform and superior environmental conditions", "Changing genotypes directly", "Increasing mutation rate", "Ignoring the environment"], "a": 0, "e": "Uniform superior environment gives rapid improvement."}, {"q": "Genotype x environment interaction means:", "o": ["Animals of a certain genotype may perform better in one environment than another", "The genotype changes with the environment", "The environment changes the genes", "Genotypes are identical across environments"], "a": 0, "e": "The same genotype can respond differently in different environments."}, {"q": "The environment can have a direct effect on:", "o": ["The phenotype but not the genotype", "The genotype only", "Both equally", "Neither"], "a": 0, "e": "Environment directly affects phenotype only."}, {"q": "The genotype can be indirectly affected by the environment through:", "o": ["Alteration of gene frequency so that certain types are selected as parents", "Direct mutation of DNA", "Direct change of phenotype", "Maternal behaviour"], "a": 0, "e": "Indirect effect works through gene frequency change."}, {"q": "In the hypothetical example, Hereford cattle in a tropical climate performed:", "o": ["Badly because of heat stress", "Well", "The same as in temperate climate", "Better than Brahman"], "a": 0, "e": "Hereford failed in the tropics due to heat stress."}, {"q": "Brahman cattle in the hypothetical example performed:", "o": ["Good in both temperate and tropical climates", "Good only in temperate", "Bad in both", "Good only in tropical"], "a": 0, "e": "Brahman grew well in both environments."}, {"q": "The practical conclusion from genotype-environment work is that:", "o": ["It is best to select and breed animals in the environments in which they have to perform", "Always select in the best environment", "Environment does not matter", "Always select in temperate climates"], "a": 0, "e": "Selection should occur in the target environment."}, {"q": "Maternal environment is the environment a mother provides:", "o": ["From conception to birth and then up to weaning", "Only after weaning", "Only during gestation", "Only at birth"], "a": 0, "e": "It covers conception to birth and up to weaning."}, {"q": "The maternal environment affects:", "o": ["The offspring phenotype and not its genotype", "The offspring genotype only", "Both equally", "Neither"], "a": 0, "e": "It affects phenotype, not genotype."}, {"q": "In the classic example, F1 offspring of a Large Shire mare and a Small Shetland stallion were:", "o": ["Three times heavier at birth and 1.5 times heavier at four years", "The same as the reciprocal cross", "Lighter at birth", "Identical at all ages"], "a": 0, "e": "These are the figures given in the slide."}, {"q": "The problem of maternal environment is especially important when:", "o": ["Litters of offspring are involved", "Only single births occur", "Animals are kept outdoors", "Animals are fed concentrates"], "a": 0, "e": "Litter size and uterine competition can limit later growth expression."}, {"q": "Litter size and competition in the uterus before birth can:", "o": ["Limit subsequent genetic expression of growth traits", "Change the genotype of the offspring", "Increase mutation rate", "Remove genetic variation"], "a": 0, "e": "Uterine competition can limit later expression of growth."}, {"q": "The two kinds of decisions that animal breeders must make are:", "o": ["Selection decisions and mating decisions", "Feeding and housing decisions", "Marketing and transport decisions", "Vaccination and deworming decisions"], "a": 0, "e": "The two kinds are selection and mating decisions."}, {"q": "Selection decisions include deciding:", "o": ["Which individuals become parents, how many offspring they produce and how long they stay in the breeding population", "Which males to breed to which females", "Only the number of offspring", "Only the culling age"], "a": 0, "e": "Selection covers parents, offspring number and duration in the population."}, {"q": "Mating decisions concern:", "o": ["Which males to breed to females", "Which animals become parents", "How long animals stay in the herd", "How many offspring are produced"], "a": 0, "e": "Mating decisions are about which males to breed to which females."}, {"q": "Genetic relationship is defined as:", "o": ["The proportion of genes that two individuals have in common because they are members of the same family", "The proportion of genes shared with the environment", "The number of common ancestors in a pedigree", "The number of offspring produced"], "a": 0, "e": "Relationship is the proportion of genes shared due to family membership."}, {"q": "Relationship is best described by knowing whether genes in an animal are:", "o": ["Heterozygous or homozygous", "Dominant or recessive only", "Additive or non-additive only", "Mutated or normal"], "a": 0, "e": "The slide states relationship is best described by knowing homozygosity status."}, {"q": "A direct relationship exists when:", "o": ["One individual is an ancestor or a descendant of the other", "Two individuals are full siblings", "Two individuals share no ancestors", "Two individuals are unrelated"], "a": 0, "e": "Direct relationships are ancestor-descendant relationships."}, {"q": "An individual is a direct relative of:", "o": ["Its parents, grandparents and great grandparents", "Its full brothers and sisters only", "Unrelated animals in the herd", "Only its offspring"], "a": 0, "e": "Ancestors and descendants are direct relatives."}, {"q": "Full brothers and sisters are considered:", "o": ["Collateral relatives", "Direct relatives", "Unrelated", "Line-bred"], "a": 0, "e": "Full sibs are collateral relatives."}, {"q": "C and D are collateral relatives because:", "o": ["They have the same two parents", "One is the ancestor of the other", "They share no ancestors", "They are from different breeds"], "a": 0, "e": "Full sibs share the same parents."}, {"q": "Knowing relationships is helpful in:", "o": ["Selecting animals on the basis of relatives' records and arranging matings", "Only in marketing animals", "Only in feeding programmes", "Only in disease control"], "a": 0, "e": "Relationships help in selection and in arranging matings."}, {"q": "Relatives' records of ancestors are useful because they:", "o": ["Predict the genetic value of progeny", "Reflect only environmental value", "Do not reflect genes", "Are not useful"], "a": 0, "e": "Ancestor records predict progeny genetic value."}, {"q": "To avoid high levels of inbreeding, the inbreeding coefficient of an animal is calculated as:", "o": ["One half the additive relationship between its parents", "The total additive relationship between its parents", "One quarter the additive relationship between its parents", "The sum of the parents' inbreeding coefficients"], "a": 0, "e": "F = half the additive relationship between the parents."}, {"q": "For carcass quality traits, slaughter of a relative gives an indication of:", "o": ["The carcass quality of the individual in question", "The feed conversion of the herd", "The fertility of the individual", "The milk yield"], "a": 0, "e": "Relative slaughter data indicate carcass quality, proportional to relationship."}, {"q": "Relationship is based on the fraction:", "o": ["1/2", "1/4", "1/8", "3/4"], "a": 0, "e": "Relationship is based on the fraction of one half."}, {"q": "Relationship is expressed as:", "o": ["R", "F", "P", "G"], "a": 0, "e": "Relationship is expressed as R."}, {"q": "The inbreeding coefficient is expressed as:", "o": ["F", "R", "P", "σ"], "a": 0, "e": "The inbreeding coefficient is expressed as F."}, {"q": "Animals are considered more closely related than the population average when they have common ancestors within:", "o": ["The first 5 generations of their pedigree", "The first 2 generations", "The first 10 generations", "The first 20 generations"], "a": 0, "e": "The limit is the first five generations."}, {"q": "Close breeding (mating relatives) includes:", "o": ["In-breeding and line breeding", "Crossbreeding and out crossing", "Grading up and top crossing", "Back crossing and cross species"], "a": 0, "e": "Close breeding includes in-breeding and line breeding."}, {"q": "Out-breeding (mating non-relatives) includes all of the following EXCEPT:", "o": ["Line breeding", "Cross species", "Back crossing", "Top crossing"], "a": 0, "e": "Line breeding is a form of close breeding."}, {"q": "Inbreeding is defined as:", "o": ["Mating of animals more closely related to each other than the average relationship in a population", "Mating of unrelated animals", "Mating of animals from different species", "Mating of animals of different breeds"], "a": 0, "e": "Inbreeding is mating animals closer than the population average."}, {"q": "Inbreeding usually involves individuals at least as closely related as:", "o": ["Second cousins, with a minimum relationship coefficient of 3.125%", "First cousins, with 12.5%", "Parent and offspring, with 50%", "Full sibs, with 25%"], "a": 0, "e": "The minimum relationship coefficient is 3.125% (second cousins)."}, {"q": "Intensive inbreeding is:", "o": ["Mating of closely related animals whose ancestors have been inbred for several generations", "A mild form of inbreeding", "Mating of unrelated animals", "Crossing two breeds"], "a": 0, "e": "Intensive inbreeding involves close relatives with inbred ancestors."}, {"q": "Line breeding is:", "o": ["A mid form of inbreeding where inbreeding is kept relatively low while maintaining a high genetic relationship to an ancestor", "The most intense form of inbreeding", "A form of crossbreeding", "Mating of unrelated animals"], "a": 0, "e": "Line breeding keeps inbreeding low but relationship to an ancestor high."}, {"q": "The main genetic effect of inbreeding is to:", "o": ["Increase the number of pairs of homozygous genes in the individual", "Increase heterozygosity", "Increase mutation frequency", "Have no genetic effect"], "a": 0, "e": "Inbreeding increases homozygosity."}, {"q": "The more closely related the parents:", "o": ["The more likely they carry the same genes and the greater the homozygosity of their inbred offspring", "The less homozygosity in offspring", "The more mutation occurs", "The fewer recessive genes appear"], "a": 0, "e": "Closer parents mean greater homozygosity in offspring."}, {"q": "Inbreeding causes a decline in traits related to:", "o": ["Physical fitness such as survival ability and performance", "Coat colour only", "Blood type only", "Chromosome number"], "a": 0, "e": "Fitness traits decline with inbreeding."}, {"q": "When genes become more homozygous, detrimental recessive genes that were hidden:", "o": ["Show up in the homozygous state", "Disappear completely", "Become dominant", "Become neutral"], "a": 0, "e": "Hidden recessive genes become expressed when homozygous."}, {"q": "The more intense the inbreeding:", "o": ["The more adverse the effect on physical fitness", "The better the fitness", "No effect on fitness", "The higher the fertility"], "a": 0, "e": "Intense inbreeding has more adverse effects on fitness."}, {"q": "Inbreeding tends to pair deleterious recessive genes, which allows:", "o": ["Culling of affected and carrier animals", "Fixing of all desirable genes", "Removal of all mutations", "Increase in heterozygosity"], "a": 0, "e": "Pairing of deleterious recessives allows culling."}, {"q": "Inbreeding does NOT:", "o": ["Create new recessive genes", "Increase homozygosity", "Expose recessive genes", "Increase breeding purity"], "a": 0, "e": "Inbreeding does not create new recessive genes."}, {"q": "Breeding purity means:", "o": ["The individual is more likely to transmit the same genes to each of its offspring", "The individual has many heterozygous loci", "The individual produces many gene combinations", "The individual is crossbred"], "a": 0, "e": "Purity means consistent transmission of the same genes."}, {"q": "An individual with genotype AABBCCDD can transmit:", "o": ["Only ABCD", "Only abcd", "Sixteen combinations", "Any combination of A, a, B, b, C, c, D, d"], "a": 0, "e": "A pure dominant transmits only ABCD."}, {"q": "An individual with genotype aabbccdd can transmit:", "o": ["Only abcd", "Only ABCD", "Sixteen combinations", "Any combination of alleles"], "a": 0, "e": "A pure recessive transmits only abcd."}, {"q": "An individual of genotype AaBbCcDd can transmit:", "o": ["Any one of sixteen different combinations of genes", "Only ABCD", "Only abcd", "Only two combinations"], "a": 0, "e": "AaBbCcDd produces sixteen combinations, so it does not breed true."}, {"q": "Between a pure dominant (AABBCCDD) and a pure recessive (aabbccdd), the one preferred is:", "o": ["The pure dominant, because dominant genes are usually desirable and all offspring show the same dominant phenotype", "The pure recessive, because recessive genes are desirable", "Neither, they are equal", "Both are equally undesirable"], "a": 0, "e": "The pure dominant is preferred for those reasons."}, {"q": "Prepotency means:", "o": ["An individual stamps its characteristics on its offspring so they resemble that parent or each other more than usual", "An individual produces many different phenotypes", "An individual is highly heterozygous", "An individual has low heritability"], "a": 0, "e": "Prepotency is strong stamping of characteristics on offspring."}, {"q": "True prepotency is likely to be observed only for:", "o": ["Simply inherited traits or highly heritable polygenic traits", "Lowly heritable polygenic traits", "Traits controlled only by environment", "Traits with no genetic basis"], "a": 0, "e": "Prepotency appears in simply inherited or highly heritable traits."}];
+
+// ===================== MCQ STATE =====================
+let current = 0;
+let answered = 0;
+let correct = 0;
+let wrong = 0;
+const answerState = {};
+
+function renderQuestion(index) {
+  const q = questions[index];
+  const state = answerState[index];
+  const container = document.getElementById('mcq-container');
+  
+  let optionsHTML = q.o.map((opt, i) => {
+    let cls = 'option-btn';
+    if (state !== undefined) {
+      if (i === q.a) cls += ' correct-ans';
+      else if (i === state && state !== q.a) cls += ' wrong-ans';
+    }
+    return `<button class="${cls}" onclick="checkAnswer(${index}, ${i})" ${state !== undefined ? 'disabled' : ''}><span class="opt-letter">${String.fromCharCode(65+i)}</span>${opt}</button>`;
+  }).join('');
+  
+  let feedbackHTML = '';
+  if (state !== undefined) {
+    const isCorrect = state === q.a;
+    feedbackHTML = `<div class="feedback ${isCorrect ? 'correct' : 'wrong'} show">
+      <div class="feedback-icon">${isCorrect ? '✅ Correct!' : '❌ Wrong!'}</div>
+      <div>${q.e}</div>
+    </div>`;
+  }
+  
+  container.innerHTML = `<div class="question-card">
+    <div class="question-num">QUESTION ${index+1} / ${questions.length}</div>
+    <div class="question-text">${q.q}</div>
+    <div class="options">${optionsHTML}</div>
+    ${feedbackHTML}
+  </div>`;
+  
+  // update progress
+  document.getElementById('progressBar').style.width = (answered / questions.length * 100) + '%';
+  document.getElementById('totalCount').textContent = answered;
+  document.getElementById('correctCount').textContent = correct;
+  document.getElementById('wrongCount').textContent = wrong;
+}
+
+function checkAnswer(qIndex, optIndex) {
+  if (answerState[qIndex] !== undefined) return;
+  answerState[qIndex] = optIndex;
+  answered++;
+  if (optIndex === questions[qIndex].a) correct++;
+  else wrong++;
+  renderQuestion(qIndex);
+}
+
+function nextQ() {
+  if (current < questions.length - 1) { current++; renderQuestion(current); }
+}
+function prevQ() {
+  if (current > 0) { current--; renderQuestion(current); }
+}
+function resetMCQ() {
+  current = 0; answered = 0; correct = 0; wrong = 0;
+  for (let k in answerState) delete answerState[k];
+  renderQuestion(0);
+}
+
+// Init MCQ
+document.getElementById('mcq').addEventListener('click', function(e) {
+  if (this.classList.contains('active') && !document.querySelector('#mcq-container .question-card')) {
+    renderQuestion(0);
+  }
+});
+
+// Also init when tab clicked
+document.querySelector('[onclick="showSection(\'mcq\')"]').addEventListener('click', function() {
+  setTimeout(() => { if (!document.querySelector('#mcq-container .question-card')) renderQuestion(0); }, 50);
+});
+
+renderQuestion(0);
+</script>
+
+
+</body></html>

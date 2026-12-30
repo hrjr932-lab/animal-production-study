@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lec 13 &amp; 14 Production | StudyFlow</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1e2530;
+    --border: #30363d;
+    --accent: #58a6ff;
+    --accent2: #3fb950;
+    --accent3: #f78166;
+    --accent4: #d2a8ff;
+    --accent5: #ffa657;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --warn: #f0883e;
+    --danger: #ff7b72;
+    --correct: #3fb950;
+    --wrong: #ff7b72;
+    --tag-bg: #1f3a5f;
+    --tag-text: #79c0ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', Tahoma, Arial, sans-serif; font-size: 16px; line-height: 1.7; }
+  
+  /* HEADER */
+  .header { background: linear-gradient(135deg, #0d1117 0%, #1a2332 50%, #0d1117 100%); border-bottom: 2px solid var(--accent); padding: 30px 20px; text-align: center; position: relative; overflow: hidden; }
+  .header::before { content:''; position:absolute; inset:0; background: radial-gradient(ellipse at 50% 0%, rgba(88,166,255,0.12) 0%, transparent 70%); pointer-events:none; }
+  .header h1 { font-size: clamp(1.4rem, 4vw, 2.2rem); color: var(--accent); font-weight: 800; letter-spacing: 1px; }
+  .header p { color: var(--muted); margin-top: 6px; font-size: 0.95rem; }
+  .parts-badge { display: inline-flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; justify-content: center; }
+  .parts-badge span { background: var(--tag-bg); color: var(--tag-text); border: 1px solid var(--accent); border-radius: 20px; padding: 4px 14px; font-size: 0.82rem; font-weight: 700; }
+
+  /* NAV */
+  .nav { display: flex; gap: 8px; padding: 16px 20px; overflow-x: auto; border-bottom: 1px solid var(--border); background: var(--surface); flex-wrap: wrap; }
+  .nav-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--muted); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; white-space: nowrap; transition: all .2s; }
+  .nav-btn:hover, .nav-btn.active { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 700; }
+
+  /* MAIN */
+  .main { max-width: 900px; margin: 0 auto; padding: 24px 16px 60px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* TOPIC CARD */
+  .topic-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 20px; overflow: hidden; }
+  .topic-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; cursor: pointer; user-select: none; transition: background .2s; }
+  .topic-header:hover { background: var(--surface2); }
+  .topic-header h2 { font-size: 1.1rem; color: var(--accent); display: flex; align-items: center; gap: 10px; }
+  .topic-header h2 .icon { font-size: 1.3rem; }
+  .toggle-icon { color: var(--muted); font-size: 1.2rem; transition: transform .3s; }
+  .topic-body { padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height .4s ease, padding .3s; }
+  .topic-body.open { max-height: 9999px; padding: 0 20px 24px; }
+
+  /* BLOCKS */
+  .block { margin-bottom: 22px; }
+  .block-label { font-size: 0.78rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .explain-box { background: var(--surface2); border-right: 4px solid var(--accent); border-radius: 8px; padding: 14px 16px; font-size: 0.97rem; line-height: 1.8; }
+  .warn-box { background: rgba(240,136,62,0.1); border: 1px solid var(--warn); border-radius: 8px; padding: 14px 16px; }
+  .warn-box .warn-title { color: var(--warn); font-weight: 800; margin-bottom: 6px; }
+  .memory-box { background: rgba(63,185,80,0.08); border: 1px solid var(--accent2); border-radius: 8px; padding: 14px 16px; }
+  .memory-box .mem-title { color: var(--accent2); font-weight: 800; margin-bottom: 6px; }
+  .exam-box { background: rgba(210,168,255,0.07); border: 1px solid var(--accent4); border-radius: 8px; padding: 14px 16px; }
+  .exam-box .exam-title { color: var(--accent4); font-weight: 800; margin-bottom: 8px; }
+
+  /* ENGLISH TERM */
+  .en { color: var(--accent); font-weight: 700; }
+  .en2 { color: var(--accent5); font-weight: 700; }
+  .en3 { color: var(--accent4); font-weight: 700; }
+  .highlight { color: var(--accent3); font-weight: 700; }
+
+  /* TABLE */
+  .comp-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.9rem; }
+  .comp-table th { background: var(--surface2); color: var(--accent); padding: 10px 12px; border: 1px solid var(--border); text-align: right; }
+  .comp-table td { padding: 9px 12px; border: 1px solid var(--border); vertical-align: top; }
+  .comp-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+
+  /* STEPS */
+  .steps { counter-reset: step; }
+  .step { display: flex; gap: 14px; margin-bottom: 14px; align-items: flex-start; }
+  .step-num { background: var(--accent); color: #000; font-weight: 900; min-width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; flex-shrink: 0; margin-top: 2px; }
+  .step-content { flex: 1; }
+  .step-title { color: var(--accent5); font-weight: 700; margin-bottom: 4px; }
+
+  /* CYCLE VISUAL */
+  .cycle-visual { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px; margin: 16px 0; }
+  .cycle-step { background: var(--surface2); border: 2px solid var(--border); border-radius: 10px; padding: 10px 14px; text-align: center; font-size: 0.82rem; min-width: 90px; }
+  .cycle-step .temp { color: var(--accent3); font-weight: 800; font-size: 1rem; }
+  .cycle-step .name { color: var(--text); margin-top: 2px; }
+  .cycle-step .time { color: var(--muted); font-size: 0.75rem; }
+  .cycle-arrow { color: var(--accent); font-size: 1.3rem; }
+  .cycle-step.special { border-color: var(--accent2); }
+  .cycle-step.special .temp { color: var(--accent2); }
+
+  /* DNA VISUAL */
+  .dna-box { background: var(--surface2); border-radius: 10px; padding: 16px; font-family: monospace; font-size: 0.9rem; overflow-x: auto; margin: 10px 0; }
+  .dna-box .strand1 { color: var(--accent); }
+  .dna-box .strand2 { color: var(--accent3); }
+  .dna-box .cut { color: var(--warn); font-weight: bold; }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+  /* NIGHT REVISION */
+  .night-section { background: linear-gradient(135deg, #0d2137, #0d1117); border: 2px solid var(--accent); border-radius: 16px; padding: 24px; margin-bottom: 30px; }
+  .night-title { color: var(--accent); font-size: 1.3rem; font-weight: 900; text-align: center; margin-bottom: 20px; }
+  .night-item { background: rgba(88,166,255,0.07); border-right: 3px solid var(--accent); border-radius: 6px; padding: 10px 14px; margin-bottom: 10px; font-size: 0.92rem; }
+  .night-item strong { color: var(--accent5); }
+
+  /* MCQ */
+  .mcq-container { }
+  .mcq-progress { background: var(--surface2); border-radius: 20px; height: 8px; margin-bottom: 20px; overflow: hidden; }
+  .mcq-progress-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .3s; border-radius: 20px; }
+  .mcq-stats { display: flex; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+  .stat-box { background: var(--surface2); border-radius: 10px; padding: 10px 16px; text-align: center; flex: 1; min-width: 80px; }
+  .stat-box .stat-num { font-size: 1.4rem; font-weight: 900; }
+  .stat-box .stat-label { font-size: 0.75rem; color: var(--muted); }
+  .stat-box.correct .stat-num { color: var(--correct); }
+  .stat-box.wrong .stat-num { color: var(--wrong); }
+  .stat-box.total .stat-num { color: var(--accent); }
+  
+  .question-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+  .question-num { font-size: 0.78rem; color: var(--muted); font-weight: 700; letter-spacing: 2px; margin-bottom: 8px; }
+  .question-text { font-size: 1rem; color: var(--text); margin-bottom: 16px; line-height: 1.6; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); padding: 12px 16px; border-radius: 10px; cursor: pointer; text-align: right; font-size: 0.9rem; transition: all .2s; display: flex; align-items: center; gap: 10px; }
+  .option-btn:hover:not(:disabled) { border-color: var(--accent); background: rgba(88,166,255,0.08); }
+  .option-btn .opt-letter { background: var(--border); color: var(--muted); width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; flex-shrink: 0; }
+  .option-btn.correct-ans { background: rgba(63,185,80,0.15); border-color: var(--correct); }
+  .option-btn.correct-ans .opt-letter { background: var(--correct); color: #000; }
+  .option-btn.wrong-ans { background: rgba(255,123,114,0.15); border-color: var(--wrong); }
+  .option-btn.wrong-ans .opt-letter { background: var(--wrong); color: #000; }
+  .option-btn:disabled { cursor: default; }
+  .feedback { margin-top: 14px; padding: 14px 16px; border-radius: 10px; font-size: 0.9rem; display: none; }
+  .feedback.show { display: block; }
+  .feedback.correct { background: rgba(63,185,80,0.1); border: 1px solid var(--correct); }
+  .feedback.wrong { background: rgba(255,123,114,0.1); border: 1px solid var(--wrong); }
+  .feedback-icon { font-size: 1.1rem; font-weight: 900; margin-bottom: 6px; }
+  .feedback.correct .feedback-icon { color: var(--correct); }
+  .feedback.wrong .feedback-icon { color: var(--wrong); }
+
+  .mcq-nav { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+  .mcq-nav button { background: var(--surface2); border: 1px solid var(--border); color: var(--text); padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 0.9rem; transition: all .2s; }
+  .mcq-nav button:hover { border-color: var(--accent); color: var(--accent); }
+  .mcq-nav button.primary { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 700; }
+
+  /* CONFUSE LIST */
+  .confuse-item { background: rgba(255,123,114,0.07); border: 1px solid rgba(255,123,114,0.3); border-radius: 8px; padding: 12px 16px; margin-bottom: 10px; }
+  .confuse-item .confuse-title { color: var(--danger); font-weight: 800; margin-bottom: 4px; }
+
+  /* RESPONSIVE */
+  @media(max-width:600px) {
+    .cycle-visual { flex-direction: column; align-items: center; }
+    .cycle-arrow { transform: rotate(90deg); }
+    .comp-table { font-size: 0.8rem; }
+  }
+
+  /* LIST STYLE */
+  .ar-list { padding-right: 20px; margin: 8px 0; }
+  .ar-list li { margin-bottom: 6px; line-height: 1.7; }
+
+  .tag { display: inline-block; background: var(--tag-bg); color: var(--tag-text); border-radius: 4px; padding: 1px 7px; font-size: 0.8rem; font-weight: 700; margin: 0 2px; }
+
+  .breadcrumb { color: var(--muted); font-size: 0.82rem; margin-bottom: 16px; }
+
+  footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 30px 20px; border-top: 1px solid var(--border); margin-top: 40px; }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  /* English runs inside Arabic text: keep them left-to-right and isolated */
+  .en, .en2, .en3 { direction: ltr; unicode-bidi: isolate; display: inline-block; text-align: left; }
+  .comp-table .en { display: inline; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🐦 Animal Production – Lec 13 &amp; 14</h1>
+  <p>StudyFlow | شرح بالعربي مع كل المصطلحات العلمية بالإنجليزي</p>
+  <div class="parts-badge">
+    <span>Lecture 13 – Raising Ostrich</span>
+    <span>Lecture 14 – Raising of Japanese Quail</span>
+  </div>
+</div>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="showSection('lec13')">📘 المحاضرة ١٣</button>
+  <button class="nav-btn" onclick="showSection('lec14')">📗 المحاضرة ١٤</button>
+  <button class="nav-btn" onclick="showSection('revision')">🔥 ليلة الامتحان</button>
+  <button class="nav-btn" onclick="showSection('mcq')">📝 100 MCQ</button>
+</nav>
+
+<div class="main">
+
+<div id="lec13" class="section active">
+  <div class="breadcrumb">Lec 13 → Raising Ostrich</div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🪶</span> مقدمة: سوق النعام دلوقتي</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body open">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          الطلب الحالي على <span class="en">ostrich breeding stock</span> (قطعان التربية) <span class="highlight">أكبر بكتير من المعروض</span>، وده خلّى أسعار الطيور في كل الأعمار عالية بشكل مبالغ فيه.
+          <br><br>
+          ومتوقع إن الأسعار دي تنزل بشكل كبير لما الطلب المضارب على المربّين يتشبع، والأسعار تبقى معتمدة على <span class="highlight">طلب السوق على المنتجات</span>: الجلد (<span class="en">skin or hide</span>)، الريش (<span class="en">plumage</span>)، واللحم.
+        </div>
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>الطلب &gt; المعروض → أسعار عالية</strong> — والمنتجات: جلد + ريش + لحم.
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🚀</span> إزاي تبدأ مشروع نعام؟ (4 طرق)</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">شراء بيض وتفريخه</div>أقل رأس مال مطلوب في البداية، بشرط إن البيض يتوفر بسعر معقول. لكن <span class="highlight">الإنتاج بعد سنتين</span>.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">شراء كتاكيت مفصّلة الجنس (8 أسابيع أو أكتر)</div>بيقلل مشاكل التفريخ والتحضين المبكر، لكنه أغلى من البيض. وبرضه الإنتاج بعد <span class="highlight">سنتين على الأقل</span>.</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">شراء juveniles (عمر سنة)</div>بيدّيك فرصة تختار طيور كويسة خلال سنة من النضج الجنسي.</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">شراء مربّين مثبتين / بالغين / elite</div>الطريق الأغلى، لكنه بيخليك تبدأ الإنتاج <span class="highlight">فورًا</span>.</div></div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">نصائح الشراء (NOTE)</div>
+        <div class="explain-box">
+          • خطّط من الأول عند شراء قطعان التربية لتجنّب مشاكل <span class="en">inbreeding</span>.
+          <br>• خد بالك ما تشتريش حيوانات <span class="en">cull stock</span> ولا غير مربّية.
+          <br>• لو بتشتري بالغين، خد بس <span class="highlight">مربّين مضمونين من مصادر موثوقة</span>.
+          <br>• كن واقعي في السعر: في نورث كارولينا زوج كتاكيت تربية بيتكلف تقريبًا <span class="en">$6,000</span>، وزوج بالغ (عمر سنة) حوالي <span class="en">$12,000</span>.
+          <br>• قبل ما تبدأ، ادرس معلومات تسويق منتجات النعام.
+          <br>• طرق تربية النعام متغيرة ومفيش مزرعتين زي بعض، فصعب تتوقع تكاليف الإنتاج. التكاليف والأرباح الدقيقة بتتوقع من تكاليف العلف وقيمة المنتجات في سوقك.
+        </div>
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>بيض → كتاكيت → juveniles → بالغين</strong>: كل ما تطلع لفوق، السعر يزيد والوقت للإنتاج يقل.
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🍽️</span> التغذية: الأساسيات والبداية</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">العناصر المطلوبة</div>
+        <div class="explain-box">
+          لازم العلف يوفّر مستويات كافية من: <span class="highlight">البروتين والأحماض الأمينية الأساسية</span>، والفيتامينات، والمعادن، والطاقة.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">مراحل التغذية</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">من 24 إلى 48 ساعة</div>الكتاكيت تبدأ على علف بداري (<span class="en">starter ration</span>) كويس من نوع turkey أو game bird، وفيه <span class="highlight">18% بروتين على الأقل</span>.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">أول 3 أسابيع</div>إضاءة مستمرة + العلف متاح دايمًا. وبعد 3 أسابيع <span class="highlight">مش محتاج إضاءة ليلية</span>.</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">مع بداية التغذية مرتين يوميًا</div>لازم يتوفر <span class="en">alfalfa pellets</span> صغيرة كويسة بشكل مستمر. وإضافة الـalfalfa للعلف عالي البروتين بتضمن إن الكتاكيت تاخد العناصر الأساسية، وفي نفس الوقت <span class="highlight">تمنع زيادة الوزن المفرطة</span> اللي ممكن تسبب مشاكل ضعف الأرجل.</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">عند 8 أسابيع</div>الكتاكيت تتنقل على <span class="en">turkey grower ration</span> كويس.</div></div>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ مشكلة شائعة</div>
+        رفض الأكل والشرب مشكلة شائعة في كتاكيت النعام الصغيرة. الحل السهل: حطّ معاها كتاكيت أكبر (1–3 أسابيع) بتاكل خلاص. ولو مفيش، ممكن تحط كتاكيت دواجن منزلي مع الكتاكيت حديثة الفقس عشان تعلّمها تاكل وتشرب.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>18% بروتين بداية</strong> | <strong>3 أسابيع إضاءة مستمرة</strong> | <strong>8 أسابيع grower</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">⚖️</span> بعد 8 أسابيع: العلف والوزن</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">مرحلة النمو والنضج</div>
+        <div class="explain-box">
+          الـjuveniles تتغذى على <span class="en">grower ration</span> لحد ما توصل للنضج الجنسي عند <span class="highlight">سنتين</span>.
+          <br><br>
+          وبعد سنتين تُقدّم <span class="en">finisher-breeder ration</span> اللي فيها مستوى عالي من <span class="highlight">الكالسيوم</span>. وعلف المربّين (breeder rations) فيه كالسيوم عالي و<span class="highlight">ما ينفعش يتقدّم للـjuveniles</span>.
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ الوزن الزائد</div>
+        النعام ما ينفعش يبقى زايد الوزن. والدهن الزائد بيأثر على: <b>إنتاج البيض</b> في المربّين، و<b>جودة اللحم</b> في الطيور اللي هتتذبح.
+      </div>
+
+      <div class="explain-box">
+        والطيور المربّية لازم تاخد إضافات يومية من علف مربّين عالي البروتين عشان تضمن <span class="highlight">إنتاج بيض</span> و<span class="highlight">خصوبة</span> و<span class="highlight">قابلية تفريخ</span> مثالية.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>Grower لحد 2 سنة → Finisher-breeder (كالسيوم عالي)</strong> — ومينفعش breeder ration للـjuveniles.
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🥚</span> الإنتاج والتكاثر: البيض والإضاءة والأقلام</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الأرقام الأساسية</div>
+        <div class="explain-box">
+          • إناث النعام المغذّاة كويس بتبدأ تبيض عند حوالي <span class="highlight">سنتين</span>، وعمرها الإنتاجي بيوصل لأكتر من <span class="highlight">30 سنة</span>.
+          <br>• إنتاج البيض متغيّر لكن ممكن يتجاوز <span class="highlight">70 بيضة في السنة</span>.
+          <br>• الإنتاج بيبدأ في <span class="highlight">بداية الربيع</span> ويكمل لحد <span class="highlight">الخريف</span>.
+          <br>• الإناث السليمة ممكن تبيض معظم السنة، خصوصًا لو فيه برنامج إضاءة مناسب.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">الإضاءة والتكاثر</div>
+        <div class="explain-box">
+          الأداء التناسلي للطيور بيتنظم بـ<span class="highlight">طول النهار</span>. وبرامج الإضاءة بتستخدم مزيج من الضوء الطبيعي والصناعي لتحفيز واستمرار إنتاج البيض والخصوبة.
+          <br><br>
+          • الـjuveniles من الإناث والذكور تتُربّى <span class="highlight">منفصلة من عمر سنة</span> لحد النضج الجنسي.
+          <br>• والبالغين يُفصلوا بعد موسم التربية، عشان يستريحوا ويبدأوا إنتاج البيض بسهولة أكتر لما يتجمعوا تاني.
+          <br>• البيض عادةً بيكون غير مخصّب في أول الموسم، والسبب غالبًا عقم في الذكر.
+          <br>• ذكور التربية تاخد <span class="highlight">16 ساعة إضاءة يوميًا</span> بداية من 3–4 أسابيع قبل ما تُحجز مع الإناث، وبعد كده 16 ساعة طول موسم التربية.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">الأقلام والجمع</div>
+        <div class="explain-box">
+          • قلم التربية لكل ذكر و2–4 إناث مساحته <span class="highlight">1 إلى 3 أفدنة</span> (الفدان = 4200 متر مربع). والأقلام الأكبر أصعب في الإدارة والبيض أصعب في إيجاده وجمعه.
+          <br>• لازم يكون فيه خط بعرض <span class="highlight">6 إلى 8 قدم</span> بين الأقلام لمنع القتال بين الذكور.
+          <br>• شجر أو شجيرات قليلة في الأقلام بتوفر خصوصية وبتساعد على تحفيز التزاوج.
+          <br>• البيض بيتحط عادةً في حفرة ضحلة، ولازم يُجمع <span class="highlight">مرتين يوميًا</span>.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">حقائق جسمانية</div>
+        <div class="explain-box">
+          الذكر البالغ ممكن يوصل طوله <span class="en">8 قدم (2.44 م)</span> ووزنه أكتر من <span class="en">350 رطل (158.76 كجم)</span>. والنعام عدّاء سريع جدًا بخطوات طولها <span class="en">16 إلى 23 قدم</span>. وتفريق الجنس ممكن يتم عند <span class="highlight">9 شهور</span> أثناء التبول.
+        </div>
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>2 سنة بداية البيض – 30 سنة عمر إنتاجي – 70 بيضة/سنة – 16 ساعة إضاءة – 1–3 أفدنة</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🧊</span> تخزين البيض والحضانة</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">التخزين</div>
+        <div class="explain-box">
+          • البيض يُخزّن <span class="highlight">بالطرف الكبير لفوق</span> في درجة حرارة الغرفة <span class="en">65–70°F (18.33–21.11°C)</span>.
+          <br>• وأثناء التخزين البيضة تُقلّب <span class="highlight">مرتين يوميًا</span>.
+          <br>• أفضل قابلية تفريخ لما البيض يُوضع في الحاضنة خلال <span class="highlight">2 إلى 4 أيام</span> من الوضع، والتخزين الأطول بيقلل نسبة التفريخ.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">الحضانة</div>
+        <div class="explain-box">
+          • فترة الحضانة من <span class="highlight">39 إلى 44 يوم</span>، والمتوسط حوالي <span class="highlight">42 يوم</span>.
+          <br>• الظروف المثالية: <span class="en">97.0–98.4°F (36.1–36.89°C)</span> حرارة جافة، ورطوبة نسبية <span class="highlight">20–30%</span>.
+          <br>• وبعد الفقس، الكتاكيت تفضل في الـhatcher بس لمدة كافية للجفاف من غير جفاف (dehydration).
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ أرقام بتتسأل</div>
+        <b>42 يوم</b> متوسط الحضانة | <b>97.0–98.4°F</b> | <b>20–30%</b> رطوبة | <b>2–4 أيام</b> لحد الوضع في الحاضنة.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>39–44 يوم (متوسط 42)</strong> | <strong>97–98.4°F</strong> | <strong>رطوبة 20–30%</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🏠</span> التحضين ورعاية الكتاكيت</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">تصميم مكان التحضين</div>
+        <div class="explain-box">
+          • لازم يحمي الكتاكيت من <span class="highlight">المفترسات</span> (كلاب، ثعالب) ومن الطقس السيئ.
+          <br>• المكان يفضل <span class="highlight">جاف وصحي</span> دايمًا، ومصمّم للتهوية الفعّالة وسهولة التنظيف.
+          <br>• الأرضية الخرسانية بتخلي التنظيف سهل.
+          <br>• و<span class="highlight">ممنوع تمامًا</span> إن الكتاكيت تبقى مبلولة (soaking wet).
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">مراحل العمر</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">6–8 أسابيع</div>ممكن تخرج في المرعى في الجو الكويس، بس لازم مأوى بالليل. وتُدار في مجموعات <span class="highlight">25 إلى 50 طير</span>. والأقلام لازم تكون مصفّاة ونضيفة وخالية من المواد الخشنة والنباتات الجافة والحصى الصغير والأسلاك والدبابيس وأي مخلفات ممكن تسبب انسداد معوي أو موت لو اتاكلت.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">4 شهور</div>الكتاكيت بتبقى قوية نوعًا ما، وممكن تخرج في المرعى بخطر أقل للانسداد المعوي. ولازم يتوفر مأوى وظل يحمي الطيور والعلف في الطقس السيئ وبالليل.</div></div>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ تحذير</div>
+        <b>ممنوع تمامًا</b> وصول النعام لعلف متعفن أو مبلول أو فاسد.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>6–8 أسابيع: مجموعات 25–50 + مأوى ليلي</strong> | <strong>4 شهور: قوية</strong> | وممنوع البلل والعلف الفاسد.
+      </div>
+    </div>
+  </div>
+
+</div><!-- end lec13 -->
+
+<div id="lec14" class="section">
+  <div class="breadcrumb">Lec 14 → Raising of Japanese Quail</div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🐤</span> السمان الياباني: هو إيه؟ والأرقام الأساسية</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">التعريف</div>
+        <div class="explain-box">
+          السمان الياباني (<span class="en">Coturnix japonica</span>) نوع من سمان العالم القديم موجود في شرق آسيا. وكان في الأول بيتعامل معاه كنوع فرعي من السمان العادي، وبعدين اتميّز كنوع مستقل في <span class="highlight">1983</span>.
+        </div>
+        <table class="comp-table">
+          <tbody><tr><th>التصنيف</th><th>الاسم</th></tr>
+          <tr><td>Kingdom</td><td>Animalia</td></tr>
+          <tr><td>Phylum</td><td>Chordata</td></tr>
+          <tr><td>Class</td><td>Aves</td></tr>
+          <tr><td>Order</td><td>Galliformes</td></tr>
+          <tr><td>Family</td><td>Phasianidae</td></tr>
+          <tr><td>Genus</td><td>Coturnix</td></tr>
+          <tr><td>Species</td><td>C. japonica</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="block">
+        <div class="block-label">الأرقام المهمة</div>
+        <div class="explain-box">
+          • طيور قوية (<span class="en">hardy</span>) بتنمو في أقفاص صغيرة وتربيتها رخيصة.
+          <br>• بتتأثر بأمراض الدواجن الشائعة لكنها <span class="highlight">مقاومة للأمراض نسبيًا</span>.
+          <br>• بتنضج في حوالي <span class="highlight">6 أسابيع</span>، وبتوصل لإنتاج البيض الكامل عند <span class="highlight">50 يوم</span>.
+          <br>• برعاية كويسة، الأنثى بتبيض <span class="highlight">300 بيضة</span> في أول سنة وضع. والعمر المتوقع <span class="highlight">2 إلى 2.5 سنة</span> بس.
+          <br>• لو مفيش انتقاء وراثي للوزن: الذكر البالغ <span class="en">100–140 جم</span>، والأنثى أثقل شوية <span class="en">120–160 جم</span>.
+        </div>
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>6 أسابيع نضج – 50 يوم بيض – 300 بيضة – عمر 2–2.5 سنة</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🔍</span> الوصف: إزاي تفرّق بين الذكر والأنثى؟</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          ريش السمان الياباني <span class="en">sexually dimorphic</span>، يعني بيتفرّق بيه بين الجنسين. الاتنين البالغين لونهم بني في الأساس، لكن العلامات على الرقبة والصدر ودرجة البني بتختلف.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">الفرق</div>
+        <div class="comp-table">
+          <tbody><tr><th>الأنثى</th><th>الذكر</th></tr>
+          <tr><td>ريش الصدر فيه <b>نقط غامقة</b> على خلفية فاتحة</td><td>ريش الصدر لون <b>بني محمر غامق موحّد</b> من غير أي نقط</td></tr>
+          <tr><td>ريش الخد لونه كريمي أكتر</td><td>نفس البني المحمر بيظهر في الخد</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="block">
+        <div class="block-label">البيض والكتاكيت</div>
+        <div class="explain-box">
+          • بيض السمان لونه بني مرقّط، وغالبًا مغطى بمادة <span class="highlight">زرقاء فاتحة طباشيرية</span>.
+          <br>• كل أنثى بتبيض بشكل ولون قشرة مميزين، وفيه سلالات بتبيض <span class="highlight">بيض أبيض بس</span>.
+          <br>• البيضة وزنها حوالي <span class="en">10 جم</span>، يعني حوالي <span class="highlight">8% من وزن جسم الأنثى</span>.
+          <br>• الكتاكيت وزنها <span class="en">6–7 جم</span> عند الفقس، لونها بني بخطوط صفراء.
+          <br>• القشرة هشّة، فلازم تتناول بحرص.
+        </div>
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>الأنثى: نقط غامقة</strong> | <strong>الذكر: بني محمر موحّد</strong> | <strong>البيضة 10 جم = 8% من وزن الأنثى</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">✅</span> مزايا تربية السمان (9 مزايا)</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content">تحتاج <span class="highlight">أقل مساحة أرضية</span>.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content">استثمار منخفض.</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-content">طيور <span class="highlight">قوية نسبيًا</span>.</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-content">ممكن تتسوّق في سن مبكر: <span class="highlight">5 أسابيع</span>.</div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-content">نضج جنسي مبكر: بتبدأ تبيض في <span class="highlight">6–7 أسابيع</span>.</div></div>
+          <div class="step"><div class="step-num">6</div><div class="step-content">معدل وضع عالي: <span class="highlight">280 بيضة في السنة</span>.</div></div>
+          <div class="step"><div class="step-num">7</div><div class="step-content">لحم السمان أطيب من الفراخ ودهونه أقل، وبيعزز نمو الجسم والمخ عند الأطفال.</div></div>
+          <div class="step"><div class="step-num">8</div><div class="step-content">غذائيًا فيه <span class="highlight">كوليسترول أقل</span>.</div></div>
+          <div class="step"><div class="step-num">9</div><div class="step-content">لحمه وبيضه غذاء مفيد للحوامل والمرضعات.</div></div>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ خلي بالك من الرقمين</div>
+        في المقدمة: <b>300 بيضة</b> في أول سنة وضع برعاية كويسة. وفي المزايا: <b>280 بيضة سنويًا</b> كمعدل. الاتنين مذكورين في السلايد، وكل واحد في سياقه.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>مساحة أقل – استثمار أقل – 5 أسابيع تسويق – 280 بيضة</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">👫</span> التربية والتزاوج</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          الأبحاث بتقول إن ضم ذكر واحد مع <span class="highlight">2 أو 3 إناث</span> بيدي خصوبة عالية عمومًا.
+          <br><br>
+          • في أقفاص المجموعات (<span class="en">colony pens</span>)، ذكر واحد لـ3 إناث كافي وبيقلل القتال بين الذكور.
+          <br>• والتزاوج الثنائي في أقفاص فردية بيدي خصوبة كويسة كمان.
+          <br>• الخصوبة بتقل بشكل واضح في الطيور الكبيرة.
+          <br>• <span class="highlight">تجنّب تزاوج الأقارب</span>، لأن الـinbreeding بيزود حدوث التشوهات وممكن يقلل الأداء التناسلي بشكل كبير.
+          <br>• بعد <span class="highlight">8 شهور</span> بيحصل انخفاض سريع في الأداء التناسلي والكفاءة، حتى لو البيض لسه بيتنتج.
+        </div>
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>1 ذكر : 3 إناث</strong> | <strong>بعد 8 شهور انخفاض سريع</strong> | وممنوع inbreeding.
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🧺</span> رعاية البيض قبل الحضانة</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الجمع والتخزين</div>
+        <div class="explain-box">
+          • النجاح بيبدأ من <span class="highlight">فترة ما قبل الحضانة</span>. البيض يُجمع كذا مرة في اليوم ويُخزّن عند <span class="highlight">15°C</span>. والثلاجة المنزلية <span class="highlight">مش مناسبة</span> لأنها باردة زيادة.
+          <br>• البيض المشقوق بيفقس بشكل سيئ جدًا إن فقس أصلاً.
+          <br>• أفضل النتائج لما البيض يُحفظ <span class="highlight">مش أكتر من أسبوع</span> قبل الوضع في الحاضنة.
+          <br>• البيض حساس جدًا لتلف القشرة، ولون القشرة الملوّن بيخلي الـ<span class="en">candling</span> صعب.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">النظافة والتطهير (Fumigation)</div>
+        <div class="explain-box">
+          • الحاضنة أو منطقة التفريخ الوسخة مصدر أساسي للتلوث والمرض. لازم تتغسل وتتطهّر بعد كل استخدام بمطهر تجاري أو مركب أمونيوم رباعي.
+          <br>• توضع بس البيض النضيف، لأن البيض الوسخ مصدر مرض.
+          <br>• البيض المتسخ يُنظّف بورق صنفرة ناعم أو مواد كاشطة، و<span class="highlight">البيض اللي هيتحضن ما يتغسلش</span>.
+          <br>• البيض يُبخّر (<span class="en">fumigated</span>) بعد الجمع، أو في خلال <span class="highlight">12 ساعة</span> من وضعه في الحاضنة، و<span class="highlight">ما يتمش تبخير الأجنة</span> بين 2 و5 أيام.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">جرعات التبخير</div>
+        <table class="comp-table">
+          <tbody><tr><th>المادة</th><th>الكمية لكل متر مكعب</th></tr>
+          <tr><td>Potassium permanganate</td><td><span class="en">25 g</span></td></tr>
+          <tr><td>Formalin (40%)</td><td><span class="en">35 mL</span></td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="explain-box">
+        البيرمنجانات تُحط في طبق فخاري أو مينا (حجمه 10 أضعاف المكونات)، والفورمالين يُضاف <span class="highlight">في الآخر</span>. تجنّب استنشاق الأبخرة أو استخدم كمامة مناسبة. وأثناء التبخير لازم الرطوبة تكون عالية والحرارة بين <span class="en">20–30°C</span>.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>15°C – أسبوع كحد أقصى – 25 جم + 35 مل – 12 ساعة – 20–30°C</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🌡️</span> الحضانة والتفريخ</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الأرقام</div>
+        <div class="explain-box">
+          • فترة الحضانة <span class="highlight">17–18 يوم</span> حسب السلالة وإجراءات الحضانة.
+          <br>• الحاضنات (<span class="en">forced-draft</span>): حرارة <span class="en">37.5 ± 0.3°C</span> ورطوبة نسبية <span class="highlight">60%</span> (wet bulb 30 ± 0.5°C) لحد اليوم الـ14. والبيض يُقلّب كل <span class="highlight">2–4 ساعات</span> عشان الأجنة ما تلزقش في القشرة.
+          <br>• في اليوم الـ14: يتم الـ<span class="en">candling</span> واستبعاد البيض المشقوق وغير المخصّب والأجنة الميتة، والبيض ينتقل لصواني التفريخ و<span class="highlight">يتوقف التقليب</span>.
+          <br>• الـhatcher المنفصل بيشتغل على <span class="en">37.2°C</span> ورطوبة <span class="highlight">70%</span> (wet bulb 32.2°C).
+          <br>• لو الحاضنة مدمجة (setter + hatcher): <span class="en">37.5°C</span> لكن الرطوبة تترفع لـ<span class="highlight">70%</span>.
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ قاعدة مهمة</div>
+        الـhatcher <b>ما يتفتحش</b> أثناء عملية التفريخ. ولو الإجراءات اتنفذت صح، الكتاكيت تُخرج في اليوم <b>17 أو 18</b>.
+      </div>
+
+      <div class="explain-box">
+        والحضانة الطبيعية ممكنة تحت دجاجة حاضنة (<span class="en">broody hen</span>)، والأفضل الـ<span class="en">Bantams</span>. لازم تجمّع مجموعة بيض وتضعها مع بعض عشان تفقس مع بعض، وتشيل أي بيض فراخ من العش. وإناث السمان الياباني نادرًا ما تصبح حاضنة.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>17–18 يوم</strong> | <strong>37.5°C و60% لحد يوم 14</strong> | <strong>37.2°C و70% في الhatcher</strong> | تقليب كل 2–4 ساعات.
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🏠</span> التحضين والمسكن والتغذية والإضاءة</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">التحضين</div>
+        <div class="explain-box">
+          • أفضل دليل على ضبط الحرارة هو <span class="highlight">سلوك الكتاكيت</span>: لو بتتكدس قرب مصدر الحرارة وبتبردان، يبقى الحرارة واطية. ولو بتستقر برّه المنطقة الأشد حرارة شوية، يبقى الحرارة مناسبة.
+          <br>• الفشل في توفير حرارة كافية في الأيام الأولى بيسبب دايمًا زيادة الوفيات. ولازم حماية الكتاكيت من تيارات الهوا الباردة خصوصًا بالليل.
+          <br>• خطر الغرق في أحواض الميه: لازم الحوض يكون مليان حصى أو بلور عشان الكتاكيت ما تدخلش الميه. وبعد أسبوع ممكن تشيل الحصى بأمان.
+          <br>• الفرشة (نشارة خشب، نشارة، رمل) بعمق <span class="en">5–10 سم</span>، ومغطاة بورق أول أسبوع. الورق لازم يكون ناعم وخشن شوية، لأن الكتاكيت بتزحلق على الورق الأملس الصلب.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">النهش والكانيبالية</div>
+        <div class="explain-box">
+          ممكن يحصل نهش ريش (<span class="en">feather picking</span>) أو كانيبالية لما الطيور تتسجن على سلك. وقطع المنقار (<span class="en">beak trimming</span>) ممكن يحتاج من عمر <span class="highlight">أسبوعين</span> بأداة تجارية. وبعد القطع، مستوى العلف والميه في الأحواض ممكن يحتاج يزيد. ومن الإجراءات الوقائية: تقليل عدد الطيور في القلم، وتقليل شدة الإضاءة، وزيادة الألياف الغذائية والحصى.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">المسكن والمساحات</div>
+        <div class="explain-box">
+          • البالغين بياكلوا <span class="en">14–18 جم</span> علف يوميًا.
+          <br>• لازم مساحة أرضية <span class="en">145 سم²</span> للطير (و<span class="en">125 سم²</span> على أرضية سلكية).
+          <br>• قفص <span class="en">13 × 20 سم</span> كافي لطيرين، بسقف صلب لتقليل إصابات الرأس لو الطيور اتفزعت.
+          <br>• مساحة المعلف <span class="en">1.25–2.5 سم</span> للطير، ومساحة حوض الميه <span class="en">0.6 سم</span> على الأقل، ونبل أو كوب لكل <span class="highlight">5 طيور</span>.
+          <br>• البياضات التجارية عادةً في مجموعات <span class="en">10–12 طير</span> لكل قفص، وللتربية يُدخل الذكر بنسبة <span class="highlight">1 : 3</span>.
+          <br>• سلك ملحوم <span class="en">7 مم</span> مربعات موصى بيه لتثبيت الأقدام ومنع الإصابات ومنع هروب الكتاكيت.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">الإضاءة والتغذية</div>
+        <div class="explain-box">
+          • السمان محتاج <span class="highlight">14–18 ساعة إضاءة</span> يوميًا لأقصى إنتاج بيض وخصوبة، فمحتاج إضاءة تكميلية في الخريف والشتاء والربيع.
+          <br>• الذكور غير المستخدمة في التربية أو طيور اللحم: حوالي <span class="highlight">8 ساعات إضاءة منخفضة الشدة</span> بس، وده مش كافي لبدء النضج الجنسي، فمش بيصرفوا طاقة على القتال والتزاوج وبيتسمّنوا أسرع.
+          <br>• أول <span class="highlight">6 أسابيع</span>: بروتين حوالي <span class="highlight">25%</span>، وطاقة استقلابية <span class="en">12.6 MJ/kg</span>، وكالسيوم <span class="highlight">1.0%</span>.
+          <br>• علف البياض: بروتين <span class="highlight">24%</span>، طاقة <span class="en">11.7 MJ/kg</span>، وكالسيوم <span class="highlight">2.5–3.0%</span>، وممكن يوصل <span class="highlight">3.5%</span> في الجو الحار.
+          <br>• إضافة حصى القشرة أو الحجر الجيري المطحون بعد <span class="highlight">5 أسابيع</span>.
+          <br>• العلف المخزّن أكتر من <span class="highlight">8 أسابيع</span> بيتعرض لتدهور الفيتامينات والزنخ، خصوصًا في الصيف.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">الرعاية والأمراض والتحديات</div>
+        <div class="explain-box">
+          • الممارسات الصحية هي أفضل ضمان ضد المرض، والسمان بيصاب بأمراض الفراخ نفسها، لكن لو الإسكان والتغذية والرعاية والنظافة عالية، الوفيات مش هتبقى مشكلة.
+          <br>• الطيور المريضة تُعزل، والميتة تُشال فورًا. ونقص الفيتامينات والمعادن في الأمهات بيطلع كتاكيت ضعيفة نحيفة بأرجل ضعيفة.
+          <br>• السمان عمومًا <span class="highlight">أكثر مقاومة للأمراض المعدية من الفراخ، فمفيش تحصين مطلوب</span>.
+          <br>• من التحديات: صوت الذكور المزعج للإنسان، وإن الذكور بتنقر الطيور التانية وبتعميها لما تُربّى مع بعض، وأحيانًا بيحصل نفوق.
+          <br>• لو الأنثى البياضة انتقلت لمكان جديد، متوقع توقف إنتاج <span class="highlight">2–3 أسابيع</span>.
+        </div>
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>14–18 ساعة إضاءة | 8 ساعات للتسمين | 25% بروتين 6 أسابيع | كالسيوم البياض 2.5–3% | 145 سم² للطير</strong>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end lec14 -->
+
+<div id="revision" class="section">
+  <div class="night-section">
+    <div class="night-title">🔥 ليلة الامتحان في 10 دقايق</div>
+
+    <div class="night-item"><strong>النعام:</strong> الطلب على breeding stock أكبر من المعروض → أسعار عالية — والمنتجات: جلد + ريش + لحم</div>
+    <div class="night-item"><strong>4 طرق للبدء:</strong> بيض (أرخص، الإنتاج بعد سنتين) – كتاكيت مفصّلة (8 أسابيع) – juveniles (سنة) – مربّين مثبتين/بالغين (أغلى، إنتاج فوري)</div>
+    <div class="night-item"><strong>أسعار نورث كارولينا:</strong> زوج كتاكيت ≈ $6,000 | زوج بالغ سنة ≈ $12,000</div>
+    <div class="night-item"><strong>التغذية:</strong> بروتين + أحماض أمينية + فيتامينات + معادن + طاقة — starter بطيور turkey/game bird فيه <b>18% بروتين</b> على الأقل من عمر 24–48 ساعة</div>
+    <div class="night-item"><strong>أول 3 أسابيع:</strong> إضاءة مستمرة وعلف متاح دايمًا — وبعد 3 أسابيع مفيش إضاءة ليلية</div>
+    <div class="night-item"><strong>alfalfa pellets:</strong> متاحة مستمرة مع التغذية مرتين يوميًا — وتمنع زيادة الوزن وضعف الأرجل</div>
+    <div class="night-item"><strong>المراحل:</strong> 8 أسابيع → turkey grower | النضج الجنسي عند سنتين → finisher-breeder (كالسيوم عالي) — وbreeder ration ممنوع للjuveniles</div>
+    <div class="night-item"><strong>الوزن الزائد</strong> يأثر على إنتاج البيض وجودة اللحم</div>
+    <div class="night-item"><strong>الإنتاج:</strong> البيض يبدأ عند 2 سنة — عمر إنتاجي أكتر من 30 سنة — أكتر من 70 بيضة/سنة — من بداية الربيع للخريف</div>
+    <div class="night-item"><strong>الإضاءة:</strong> الأداء التناسلي بيتنظم بطول النهار — ذكور التربية 16 ساعة/يوم بداية من 3–4 أسابيع قبل الحجز وطول الموسم</div>
+    <div class="night-item"><strong>الأقلام:</strong> 1–3 أفدنة للذكر و2–4 إناث (الفدان 4200 م²) — خط 6–8 قدم بين الأقلام — جمع البيض مرتين يوميًا</div>
+    <div class="night-item"><strong>حقائق:</strong> الذكر 8 قدم (2.44 م) وأكتر من 350 رطل (158.76 كجم) — خطوة الجري 16–23 قدم — تفريق الجنس عند 9 شهور أثناء التبول</div>
+    <div class="night-item"><strong>تخزين البيض:</strong> الطرف الكبير لفوق عند 65–70°F (18.33–21.11°C) — تقليب مرتين يوميًا — الوضع في الحاضنة خلال 2–4 أيام</div>
+    <div class="night-item"><strong>الحضانة:</strong> 39–44 يوم (متوسط 42) — 97.0–98.4°F (36.1–36.89°C) — رطوبة 20–30%</div>
+    <div class="night-item"><strong>التحضين:</strong> حماية من المفترسات والطقس — جاف وصحي — أرضية خرسانية — ممنوع البلل — 6–8 أسابيع مجموعات 25–50 — 4 شهور أقوى</div>
+
+    <div class="divider"></div>
+
+    <div class="night-item"><strong>السمان الياباني:</strong> Coturnix japonica — شرق آسيا — نوع مستقل سنة 1983 — Order: Galliformes — Family: Phasianidae</div>
+    <div class="night-item"><strong>الأرقام:</strong> نضج 6 أسابيع — بيض كامل عند 50 يوم — 300 بيضة أول سنة — عمر 2–2.5 سنة — الذكر 100–140 جم والأنثى 120–160 جم</div>
+    <div class="night-item"><strong>التمييز:</strong> الأنثى صدرها منقّط والذكر بني محمر موحّد — البيضة 10 جم = 8% من وزن الأنثى — الكتكوت 6–7 جم بخطوط صفراء</div>
+    <div class="night-item"><strong>المزايا:</strong> مساحة أقل – استثمار أقل – تسويق 5 أسابيع – بيض 6–7 أسابيع – 280 بيضة/سنة – لحم أطيب ودهون وكوليسترول أقل</div>
+    <div class="night-item"><strong>التزاوج:</strong> 1 ذكر : 2–3 إناث — ممنوع inbreeding — بعد 8 شهور انخفاض سريع في الأداء التناسلي</div>
+    <div class="night-item"><strong>قبل الحضانة:</strong> تخزين 15°C (الثلاجة المنزلية مش مناسبة) — أسبوع كحد أقصى — البيض المشقوق ما بيفقسش</div>
+    <div class="night-item"><strong>التبخير:</strong> 25 جم permanganate + 35 مل formalin لكل م³ — خلال 12 ساعة — ممنوع تبخير الأجنة 2–5 أيام — رطوبة عالية وحرارة 20–30°C</div>
+    <div class="night-item"><strong>الحضانة:</strong> 17–18 يوم — 37.5±0.3°C ورطوبة 60% لحد يوم 14 — تقليب كل 2–4 ساعات — يوم 14: candling ونقل ووقف التقليب — hatcher 37.2°C و70%</div>
+    <div class="night-item"><strong>التحضين:</strong> سلوك الكتاكيت هو الدليل — حصى في الميه لمنع الغرق (يتشال بعد أسبوع) — فرشة 5–10 سم وورق أول أسبوع</div>
+    <div class="night-item"><strong>المسكن:</strong> 145 سم² للطير (125 على سلك) — قفص 13×20 سم لطيرين — معلف 1.25–2.5 سم — نبل لكل 5 طيور — سلك 7 مم — بياضات 10–12 في القفص</div>
+    <div class="night-item"><strong>الإضاءة:</strong> 14–18 ساعة للبيض — 8 ساعات منخفضة الشدة للتسمين</div>
+    <div class="night-item"><strong>التغذية:</strong> 6 أسابيع الأولى 25% بروتين و12.6 MJ و1% كالسيوم — البياض 24% بروتين و11.7 MJ و2.5–3% كالسيوم (3.5% في الحار) — حصى/حجر جيري بعد 5 أسابيع — علف أقدم من 8 أسابيع بيبوظ</div>
+    <div class="night-item"><strong>الأمراض:</strong> مقاومة أعلى من الفراخ → <b>مفيش تحصين مطلوب</b> — ونقص فيتامينات الأمهات بيدي كتاكيت ضعيفة — ونقل البياضة بيوقف الإنتاج 2–3 أسابيع</div>
+
+    <div class="divider"></div>
+
+    <div class="night-item"><strong>أرقام متتغيّرش:</strong> 18% – 2 سنة – 30 سنة – 70 بيضة – 16 ساعة – 1–3 أفدنة – 39–44 يوم – 97–98.4°F – 20–30% | 1983 – 6 أسابيع – 50 يوم – 300/280 بيضة – 10 جم و8% – 15°C – 25 جم/35 مل – 17–18 يوم – 37.5 و37.2°C – 60% و70% – 25% و24% – 145 سم²</div>
+  </div>
+</div>
+
+<div id="mcq" class="section">
+  <div class="mcq-stats">
+    <div class="stat-box total"><div class="stat-num" id="totalCount">0</div><div class="stat-label">Answered</div></div>
+    <div class="stat-box correct"><div class="stat-num" id="correctCount">0</div><div class="stat-label">Correct</div></div>
+    <div class="stat-box wrong"><div class="stat-num" id="wrongCount">0</div><div class="stat-label">Wrong</div></div>
+  </div>
+  <div class="mcq-progress"><div class="mcq-progress-bar" id="progressBar" style="width:0%"></div></div>
+  <div id="mcq-container"></div>
+  <div class="mcq-nav">
+    <button onclick="prevQ()">← Previous</button>
+    <button onclick="nextQ()">Next →</button>
+    <button class="primary" onclick="resetMCQ()">🔄 Restart</button>
+  </div>
+</div>
+
+</div><!-- end .main -->
+
+<footer>
+  صُنع بـ ❤️ لطلاب الطب البيطري | StudyFlow
+</footer>
+
+<script>
+// ===================== NAVIGATION =====================
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+// ===================== TOGGLE =====================
+function toggle(header) {
+  const body = header.nextElementSibling;
+  const icon = header.querySelector('.toggle-icon');
+  body.classList.toggle('open');
+  icon.style.transform = body.classList.contains('open') ? 'rotate(180deg)' : '';
+}
+
+// ===================== MCQ DATA =====================
+const questions = [{"q": "The current demand for ostrich breeding stock compared with supply is:", "o": ["Far greater than supply, resulting in excessively high prices", "Less than supply", "Equal to supply", "Irrelevant to price"], "a": 0, "e": "Demand far surpasses supply, raising prices."}, {"q": "Ostrich prices are expected to decline once:", "o": ["Speculative demand for breeders is satisfied and prices depend on market demand for products", "Breeding stops", "Export is banned", "Feed prices fall"], "a": 0, "e": "Prices will depend on market demand for products once speculative demand is met."}, {"q": "Ostrich products mentioned in the lecture include:", "o": ["Skin or hide, plumage and meat", "Wool and milk", "Eggs only", "Horns and hooves"], "a": 0, "e": "The products are skin/hide, plumage and meat."}, {"q": "Buying eggs and hatching chicks requires:", "o": ["The least capital initially, provided eggs can be obtained at reasonable cost", "The most capital", "No capital", "A mature breeding herd"], "a": 0, "e": "Eggs require the least initial capital."}, {"q": "If you start by buying eggs, production begins:", "o": ["About two years away", "Immediately", "After 6 weeks", "After 6 months"], "a": 0, "e": "Production is at 2 years away."}, {"q": "Buying started, sexed chicks means chicks of:", "o": ["8 weeks or older", "1 week", "1 year", "2 years"], "a": 0, "e": "Started chicks are 8 weeks or older."}, {"q": "Buying started sexed chicks reduces problems involved in:", "o": ["Hatching and early brooding", "Marketing", "Transport", "Record keeping"], "a": 0, "e": "It reduces hatching and early brooding problems."}, {"q": "Buying juveniles means buying birds of:", "o": ["Year-old birds", "8-week-old birds", "Eggs", "Adults of 5 years"], "a": 0, "e": "Juveniles are year-old birds."}, {"q": "Buying proven breeders enables the producer to:", "o": ["Begin production immediately", "Wait two years", "Avoid all costs", "Select within a year"], "a": 0, "e": "Proven breeders allow immediate production."}, {"q": "Producers should plan ahead when buying breeding stock to avoid:", "o": ["Potential inbreeding problems", "High feed costs", "Transport costs", "Marketing problems"], "a": 0, "e": "Planning avoids inbreeding problems."}, {"q": "When purchasing adults, you should obtain only:", "o": ["Guaranteed breeders from reliable sources", "Cull stock", "Non-breeders", "Unsexed birds"], "a": 0, "e": "Only guaranteed breeders from reliable sources."}, {"q": "In North Carolina, a chick breeding pair costs approximately:", "o": ["$6,000", "$12,000", "$600", "$60,000"], "a": 0, "e": "A chick breeding pair costs about $6,000."}, {"q": "In North Carolina, an adult pair (1 year old) costs about:", "o": ["$12,000", "$6,000", "$1,200", "$120,000"], "a": 0, "e": "An adult pair costs about $12,000."}, {"q": "Ostrich feedstuffs must provide adequate levels of:", "o": ["Protein and essential amino acids, vitamins, minerals and energy", "Only protein", "Only energy", "Only vitamins"], "a": 0, "e": "All these nutrient groups are required."}, {"q": "Chicks should be started on turkey or game bird starter ration containing at least:", "o": ["18% protein", "10% protein", "30% protein", "5% protein"], "a": 0, "e": "The starter ration contains at least 18% protein."}, {"q": "Ostrich chicks should be started on the starter ration when they are:", "o": ["24 to 48 hours old", "1 week old", "1 month old", "1 day before hatching"], "a": 0, "e": "Chicks start at 24-48 hours old."}, {"q": "Chicks should receive continuous light and access to starter ration during the first:", "o": ["3 weeks", "3 days", "3 months", "6 weeks"], "a": 0, "e": "Continuous light is needed for the first 3 weeks."}, {"q": "Night lights are not required after chicks reach:", "o": ["3 weeks of age", "1 week of age", "8 weeks of age", "6 months of age"], "a": 0, "e": "Night lights stop after 3 weeks."}, {"q": "Supplementing the high protein starter ration with alfalfa ensures adequate nutrients while:", "o": ["Minimizing excessive weight gain which may contribute to leg weakness", "Increasing weight gain", "Reducing protein intake", "Preventing disease"], "a": 0, "e": "Alfalfa limits excessive weight gain and leg weakness."}, {"q": "A common problem with young ostrich chicks is:", "o": ["Refusal to eat and drink", "Feather picking", "Cannibalism", "Egg binding"], "a": 0, "e": "Refusal to eat and drink is common in young chicks."}, {"q": "Refusal to eat and drink can be alleviated by placing with the younger chicks:", "o": ["Several older chicks (1 to 3 weeks of age) that are already eating", "Adult birds", "Eggs", "Feed only"], "a": 0, "e": "Older chicks teach younger ones to eat and drink."}, {"q": "If older chicks are not available, you can place with new-hatched ostrich chicks:", "o": ["Domestic poultry chicks", "Rabbits", "Ducklings only", "Nothing"], "a": 0, "e": "Domestic poultry chicks can teach them to eat and drink."}, {"q": "At 8 weeks of age ostrich chicks can be placed on:", "o": ["A good quality turkey grower ration", "Starter ration", "Breeder ration", "Only alfalfa"], "a": 0, "e": "Grower ration starts at 8 weeks."}, {"q": "Ostrich sexual maturity is reached at about:", "o": ["2 years", "6 months", "1 year", "4 years"], "a": 0, "e": "Sexual maturity is at about 2 years."}, {"q": "After 2 years of age ostriches should receive:", "o": ["Finisher-breeder ration containing high calcium", "Starter ration", "Only alfalfa", "Grower ration"], "a": 0, "e": "Finisher-breeder ration is given after 2 years."}, {"q": "Breeder rations:", "o": ["Contain high calcium and should not be fed to juveniles", "Are low in calcium", "Are fed to juveniles only", "Are the same as starter"], "a": 0, "e": "Breeder rations must not be fed to juveniles."}, {"q": "Excess body weight in the form of fat affects:", "o": ["Egg production by breeders and meat quality of slaughtered birds", "Only egg shell colour", "Only feather quality", "Nothing"], "a": 0, "e": "Fat affects egg production and meat quality."}, {"q": "Breeding birds should receive daily supplements of high protein breeder ration to ensure:", "o": ["Optimum egg production, fertility and hatchability", "Faster growth only", "Better plumage only", "Lower feed cost"], "a": 0, "e": "It ensures egg production, fertility and hatchability."}, {"q": "Well-nourished ostrich hens begin laying at approximately:", "o": ["2 years of age", "6 months", "4 years", "8 years"], "a": 0, "e": "Laying starts at about 2 years."}, {"q": "The reported productive life of an ostrich hen is more than:", "o": ["30 years", "5 years", "10 years", "50 years"], "a": 0, "e": "Productive life is reported as more than 30 years."}, {"q": "Ostrich egg production can exceed:", "o": ["70 eggs per year", "10 eggs per year", "200 eggs per year", "300 eggs per year"], "a": 0, "e": "Production can exceed 70 eggs per year."}, {"q": "Ostrich egg production begins in:", "o": ["Early spring and continues into the fall", "Winter only", "Summer only", "Any month randomly"], "a": 0, "e": "Production starts in early spring and continues into the fall."}, {"q": "The reproductive performance of ostrich birds is regulated by:", "o": ["The length of daylight per day", "Feed colour", "Pen size only", "Body weight only"], "a": 0, "e": "Daylight length regulates reproductive performance."}, {"q": "Breeding cocks should receive how much light per day beginning 3 to 4 weeks before being penned with hens?", "o": ["16 hours", "8 hours", "12 hours", "24 hours"], "a": 0, "e": "Cocks receive 16 hours of light per day."}, {"q": "After being placed together, hens and cocks should receive how much light per day during the breeding season?", "o": ["16 hours", "8 hours", "10 hours", "20 hours"], "a": 0, "e": "They receive 16 hours during the breeding season."}, {"q": "The breeding pen for each cock and his two to four hens should be:", "o": ["1 to 3 acres", "1 to 3 square metres", "10 to 20 acres", "1 to 3 hectares"], "a": 0, "e": "Pens are 1 to 3 acres."}, {"q": "One acre equals:", "o": ["4200 square metres", "1000 square metres", "420 square metres", "10,000 square metres"], "a": 0, "e": "The lecture states 1 acre = 4200 square metres."}, {"q": "The line between ostrich pens should be how wide to prevent fighting between cocks?", "o": ["6 to 8 feet", "1 to 2 feet", "20 to 30 feet", "1 foot"], "a": 0, "e": "A 6 to 8 foot wide line is recommended."}, {"q": "Ostrich eggs are normally laid in a shallow scrape and should be collected:", "o": ["Twice daily", "Once a week", "Once daily", "Every hour"], "a": 0, "e": "Eggs should be collected twice daily."}, {"q": "An adult ostrich cock may stand how tall?", "o": ["8 feet (2.44 m)", "4 feet (1.22 m)", "12 feet (3.66 m)", "6 feet (1.83 m)"], "a": 0, "e": "An adult cock may stand 8 feet tall."}, {"q": "An adult ostrich cock may weigh over:", "o": ["350 pounds (158.76 kg)", "100 pounds", "700 pounds", "50 pounds"], "a": 0, "e": "An adult cock may weigh over 350 pounds."}, {"q": "Ostrich stride length is about:", "o": ["16 to 23 feet", "2 to 3 feet", "40 to 50 feet", "1 to 2 feet"], "a": 0, "e": "Strides are 16 to 23 feet long."}, {"q": "Sex differentiation in ostrich can be done at:", "o": ["9 months of age during urination", "Birth", "2 years", "6 weeks"], "a": 0, "e": "Sex can be differentiated at 9 months during urination."}, {"q": "Ostrich eggs should be stored:", "o": ["With the large end up at 65 to 70 F (18.33 to 21.11 C)", "With the small end up at 37 C", "In a refrigerator at 4 C", "At 30 C"], "a": 0, "e": "Eggs are stored large end up at 65-70 F."}, {"q": "During holding time, ostrich eggs should be rotated:", "o": ["Twice a day", "Once a week", "Every hour", "Not at all"], "a": 0, "e": "Eggs are rotated twice a day."}, {"q": "Better hatchability occurs if eggs are set within:", "o": ["2 to 4 days after lay", "2 weeks after lay", "1 day after lay", "10 days after lay"], "a": 0, "e": "Setting within 2-4 days gives better hatchability."}, {"q": "Ostrich incubation time to hatch is between:", "o": ["39 and 44 days with 42 days the average", "21 and 28 days", "17 and 18 days", "60 and 70 days"], "a": 0, "e": "Incubation is 39-44 days, average 42."}, {"q": "The optimum dry bulb incubation temperature for ostrich eggs is:", "o": ["97.0 to 98.4 F (36.1 to 36.89 C)", "90 to 92 F", "100 to 102 F", "85 to 88 F"], "a": 0, "e": "The optimum range is 97.0-98.4 F."}, {"q": "The relative humidity for ostrich incubation is in the range of:", "o": ["20 to 30%", "50 to 60%", "70 to 80%", "10 to 15%"], "a": 0, "e": "Relative humidity is 20-30%."}, {"q": "Ostrich chicks should remain in the hatcher:", "o": ["Only for the time sufficient for drying without dehydration", "For 24 hours", "For 3 days", "For a week"], "a": 0, "e": "Chicks stay only long enough to dry without dehydration."}, {"q": "The scientific name of the Japanese quail is:", "o": ["Coturnix japonica", "Gallus gallus", "Meleagris gallopavo", "Columba livia"], "a": 0, "e": "The Japanese quail is Coturnix japonica."}, {"q": "The Japanese quail is found in:", "o": ["East Asia", "South America", "North Africa", "Australia"], "a": 0, "e": "It is found in East Asia."}, {"q": "The Japanese quail was distinguished as its own species in:", "o": ["1983", "1908", "1953", "2001"], "a": 0, "e": "It was distinguished as a species in 1983."}, {"q": "The order of the Japanese quail is:", "o": ["Galliformes", "Anseriformes", "Columbiformes", "Passeriformes"], "a": 0, "e": "Quail belong to Galliformes."}, {"q": "The family of the Japanese quail is:", "o": ["Phasianidae", "Anatidae", "Bovidae", "Felidae"], "a": 0, "e": "The family is Phasianidae."}, {"q": "Japanese quail are described as:", "o": ["Hardy birds that thrive in small cages and are inexpensive to keep", "Fragile birds needing large space", "Expensive to keep", "Unable to live in cages"], "a": 0, "e": "They are hardy and inexpensive to keep."}, {"q": "Japanese quail mature in about:", "o": ["6 weeks", "6 months", "1 year", "2 weeks"], "a": 0, "e": "They mature in about 6 weeks."}, {"q": "Japanese quail are usually in full egg production by:", "o": ["50 days of age", "100 days of age", "200 days of age", "30 days of age"], "a": 0, "e": "Full egg production by 50 days."}, {"q": "With proper care, quail hens should lay how many eggs in their first year of lay?", "o": ["300", "100", "500", "50"], "a": 0, "e": "Hens should lay 300 eggs in the first year."}, {"q": "The life expectancy of Japanese quail is:", "o": ["2 to 2.5 years", "5 to 6 years", "6 months", "10 years"], "a": 0, "e": "Life expectancy is 2 to 2.5 years."}, {"q": "Without genetic selection for bodyweight, adult male quail weigh about:", "o": ["100-140 g", "200-240 g", "50-60 g", "300-400 g"], "a": 0, "e": "Adult males weigh about 100-140 g."}, {"q": "Adult female quail without selection weigh about:", "o": ["120-160 g", "100-140 g", "250-300 g", "60-80 g"], "a": 0, "e": "Females weigh about 120-160 g."}, {"q": "The plumage of Japanese quail is:", "o": ["Sexually dimorphic", "Identical in both sexes", "Always white", "Always black"], "a": 0, "e": "Plumage is sexually dimorphic."}, {"q": "Female quail breast feathers are:", "o": ["Littered with dark spots among generally pale feathers", "Uniform dark reddish-brown", "Pure white", "Bright green"], "a": 0, "e": "Female breast feathers have dark spots."}, {"q": "Male quail breast feathers show:", "o": ["A uniform dark reddish-brown colour devoid of dark spots", "Dark spots on pale feathers", "White feathers", "Blue feathers"], "a": 0, "e": "Male breast feathers are uniform dark reddish-brown."}, {"q": "Female cheek feathers are more:", "o": ["Cream coloured", "Reddish-brown", "Black", "Green"], "a": 0, "e": "Female cheek feathers are more cream coloured."}, {"q": "Japanese quail eggs are:", "o": ["Mottled brown and often covered with a light blue chalky material", "Pure white always", "Large and green", "Very large"], "a": 0, "e": "Eggs are mottled brown with a chalky blue covering."}, {"q": "The average quail egg weighs about:", "o": ["10 g, about 8% of the hen's bodyweight", "50 g", "2 g", "30 g"], "a": 0, "e": "Eggs weigh about 10 g, 8% of bodyweight."}, {"q": "Quail chicks weigh how much when hatched?", "o": ["6-7 g", "20-25 g", "1-2 g", "15-18 g"], "a": 0, "e": "Chicks weigh 6-7 g at hatching."}, {"q": "Quail chick shells are:", "o": ["Fragile, so handle with care", "Very thick", "Rubber-like", "Transparent"], "a": 0, "e": "Shells are fragile and need careful handling."}, {"q": "Which is an advantage of quail farming?", "o": ["Requires minimum floor space and low investment", "Requires large land area", "High investment", "Slow growth"], "a": 0, "e": "Quail need minimum space and low investment."}, {"q": "Quail can be marketed at an early age of:", "o": ["Five weeks", "Five months", "One year", "Ten weeks"], "a": 0, "e": "Quail can be marketed at five weeks."}, {"q": "Quail start laying eggs at about:", "o": ["Six to seven weeks of age", "Six months of age", "One year of age", "Three weeks of age"], "a": 0, "e": "They start laying at 6-7 weeks."}, {"q": "The high rate of egg laying in quail is about:", "o": ["280 eggs per year", "50 eggs per year", "500 eggs per year", "100 eggs per year"], "a": 0, "e": "The lecture states 280 eggs per year."}, {"q": "Compared with chicken, quail meat is:", "o": ["Tastier and has less fat content", "Tastier but fattier", "Less tasty and fattier", "Identical"], "a": 0, "e": "Quail meat is tastier with less fat."}, {"q": "Nutritionally, quail meat and eggs contain:", "o": ["Less cholesterol", "More cholesterol", "No protein", "Only fat"], "a": 0, "e": "Quail products contain less cholesterol."}, {"q": "Quail meat and eggs are a nutritious diet for:", "o": ["Pregnant and nursing mothers", "Only athletes", "Only children", "Nobody in particular"], "a": 0, "e": "They suit pregnant and nursing mothers."}, {"q": "Grouping a single male with how many females generally gives high fertility?", "o": ["Two or three females", "Ten females", "One female", "Twenty females"], "a": 0, "e": "One male to two or three females gives high fertility."}, {"q": "In colony pens, one male to three females:", "o": ["Is sufficient and reduces fighting among males", "Is not sufficient", "Increases fighting", "Stops egg production"], "a": 0, "e": "1:3 reduces fighting among males."}, {"q": "Fertility in quail decreases markedly in:", "o": ["Older birds", "Younger birds", "Males only", "Females only"], "a": 0, "e": "Fertility declines markedly in older birds."}, {"q": "Mating closely related individuals should be avoided because inbreeding:", "o": ["Increases abnormalities and can greatly reduce reproductive performance", "Increases fertility", "Improves growth", "Has no effect"], "a": 0, "e": "Inbreeding raises abnormalities and reduces reproduction."}, {"q": "After how many months does a rapid decline in reproductive performance occur in quail?", "o": ["Eight months", "Two months", "Twenty months", "Two years"], "a": 0, "e": "Rapid decline occurs after eight months."}, {"q": "Quail eggs should be stored at:", "o": ["15°C", "4°C in a household refrigerator", "30°C", "-18°C"], "a": 0, "e": "Eggs are stored at 15°C; a household refrigerator is too cold."}, {"q": "Best results are obtained when quail eggs are held no longer than:", "o": ["1 week before setting", "3 weeks before setting", "1 month before setting", "1 day before setting"], "a": 0, "e": "Hold no longer than one week."}, {"q": "Cracked quail eggs:", "o": ["Hatch very poorly, if at all", "Hatch normally", "Hatch better", "Are preferred for setting"], "a": 0, "e": "Cracked eggs hatch very poorly."}, {"q": "The coloured quail egg shells make which procedure difficult?", "o": ["Candling", "Fumigation", "Storage", "Weighing"], "a": 0, "e": "Coloured shells make candling difficult."}, {"q": "Eggs to be incubated should be cleaned with:", "o": ["Fine sandpaper or other abrasives, and should not be washed", "Water and soap", "Disinfectant only", "They should not be cleaned at all"], "a": 0, "e": "Use fine sandpaper; do not wash eggs to be incubated."}, {"q": "Eggs should be fumigated after collection or within:", "o": ["12 hours after being placed in the incubator", "3 days after setting", "1 week after setting", "24 hours after hatching"], "a": 0, "e": "Fumigation within 12 hours of setting is acceptable."}, {"q": "Embryos that should NOT be fumigated are between:", "o": ["2 and 5 days old", "0 and 1 day old", "10 and 12 days old", "17 and 18 days old"], "a": 0, "e": "Do not fumigate embryos 2-5 days old."}, {"q": "For fumigation, how much potassium permanganate is used per cubic metre of incubator space?", "o": ["25 g", "50 g", "5 g", "100 g"], "a": 0, "e": "25 g of potassium permanganate per cubic metre."}, {"q": "For fumigation, how much formalin (40%) is used per cubic metre?", "o": ["35 mL", "10 mL", "100 mL", "250 mL"], "a": 0, "e": "35 mL of 40% formalin per cubic metre."}, {"q": "During fumigation the temperature must be between:", "o": ["20°C and 30°C", "30°C and 40°C", "10°C and 15°C", "35°C and 45°C"], "a": 0, "e": "Temperature must be 20-30°C with high humidity."}, {"q": "The incubation period for quail is:", "o": ["17-18 days", "21-23 days", "28-30 days", "10-12 days"], "a": 0, "e": "Quail incubate for 17-18 days."}, {"q": "Forced-draft incubators should maintain an incubating temperature of:", "o": ["37.5 ± 0.3°C", "39.5°C", "35.0°C", "40.0°C"], "a": 0, "e": "Incubating temperature is 37.5 ± 0.3°C."}, {"q": "The relative humidity in the incubator until the 14th day should be:", "o": ["60% (wet bulb 30 ± 0.5°C)", "30%", "80%", "45%"], "a": 0, "e": "Humidity is 60% wet bulb 30°C."}, {"q": "Quail eggs should be turned every:", "o": ["2-4 hours", "24 hours", "12 hours", "48 hours"], "a": 0, "e": "Eggs are turned every 2-4 hours."}, {"q": "On the 14th day of incubation you should:", "o": ["Candle, remove cracked, infertile and dead eggs, transfer to hatching trays and stop turning", "Start turning the eggs", "Increase temperature to 40°C", "Open the hatcher frequently"], "a": 0, "e": "Day 14 involves candling, transfer and stopping turning."}, {"q": "A separate hatcher should be operated at:", "o": ["37.2°C and 70% relative humidity", "37.5°C and 60%", "39°C and 50%", "35°C and 80%"], "a": 0, "e": "The hatcher runs at 37.2°C and 70% humidity."}, {"q": "If the incubator is a combined setter and hatcher, the humidity should be increased to:", "o": ["70% (wet bulb 32.2°C)", "50%", "60%", "80%"], "a": 0, "e": "Combined units run at 37.5°C with humidity raised to 70%."}, {"q": "The hatcher should:", "o": ["Not be opened during the hatching process", "Be opened every hour", "Be opened to count chicks", "Be kept at 40°C"], "a": 0, "e": "Do not open the hatcher during hatching."}];
+
+// ===================== MCQ STATE =====================
+let current = 0;
+let answered = 0;
+let correct = 0;
+let wrong = 0;
+const answerState = {};
+
+function renderQuestion(index) {
+  const q = questions[index];
+  const state = answerState[index];
+  const container = document.getElementById('mcq-container');
+  
+  let optionsHTML = q.o.map((opt, i) => {
+    let cls = 'option-btn';
+    if (state !== undefined) {
+      if (i === q.a) cls += ' correct-ans';
+      else if (i === state && state !== q.a) cls += ' wrong-ans';
+    }
+    return `<button class="${cls}" onclick="checkAnswer(${index}, ${i})" ${state !== undefined ? 'disabled' : ''}><span class="opt-letter">${String.fromCharCode(65+i)}</span>${opt}</button>`;
+  }).join('');
+  
+  let feedbackHTML = '';
+  if (state !== undefined) {
+    const isCorrect = state === q.a;
+    feedbackHTML = `<div class="feedback ${isCorrect ? 'correct' : 'wrong'} show">
+      <div class="feedback-icon">${isCorrect ? '✅ Correct!' : '❌ Wrong!'}</div>
+      <div>${q.e}</div>
+    </div>`;
+  }
+  
+  container.innerHTML = `<div class="question-card">
+    <div class="question-num">QUESTION ${index+1} / ${questions.length}</div>
+    <div class="question-text">${q.q}</div>
+    <div class="options">${optionsHTML}</div>
+    ${feedbackHTML}
+  </div>`;
+  
+  // update progress
+  document.getElementById('progressBar').style.width = (answered / questions.length * 100) + '%';
+  document.getElementById('totalCount').textContent = answered;
+  document.getElementById('correctCount').textContent = correct;
+  document.getElementById('wrongCount').textContent = wrong;
+}
+
+function checkAnswer(qIndex, optIndex) {
+  if (answerState[qIndex] !== undefined) return;
+  answerState[qIndex] = optIndex;
+  answered++;
+  if (optIndex === questions[qIndex].a) correct++;
+  else wrong++;
+  renderQuestion(qIndex);
+}
+
+function nextQ() {
+  if (current < questions.length - 1) { current++; renderQuestion(current); }
+}
+function prevQ() {
+  if (current > 0) { current--; renderQuestion(current); }
+}
+function resetMCQ() {
+  current = 0; answered = 0; correct = 0; wrong = 0;
+  for (let k in answerState) delete answerState[k];
+  renderQuestion(0);
+}
+
+// Init MCQ
+document.getElementById('mcq').addEventListener('click', function(e) {
+  if (this.classList.contains('active') && !document.querySelector('#mcq-container .question-card')) {
+    renderQuestion(0);
+  }
+});
+
+// Also init when tab clicked
+document.querySelector('[onclick="showSection(\'mcq\')"]').addEventListener('click', function() {
+  setTimeout(() => { if (!document.querySelector('#mcq-container .question-card')) renderQuestion(0); }, 50);
+});
+
+renderQuestion(0);
+</script>
+
+
+</body></html>

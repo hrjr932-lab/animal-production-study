@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animal Production – File 1 | StudyFlow</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1e2530;
+    --border: #30363d;
+    --accent: #58a6ff;
+    --accent2: #3fb950;
+    --accent3: #f78166;
+    --accent4: #d2a8ff;
+    --accent5: #ffa657;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --warn: #f0883e;
+    --danger: #ff7b72;
+    --correct: #3fb950;
+    --wrong: #ff7b72;
+    --tag-bg: #1f3a5f;
+    --tag-text: #79c0ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', Tahoma, Arial, sans-serif; font-size: 16px; line-height: 1.7; }
+  
+  /* HEADER */
+  .header { background: linear-gradient(135deg, #0d1117 0%, #1a2332 50%, #0d1117 100%); border-bottom: 2px solid var(--accent); padding: 30px 20px; text-align: center; position: relative; overflow: hidden; }
+  .header::before { content:''; position:absolute; inset:0; background: radial-gradient(ellipse at 50% 0%, rgba(88,166,255,0.12) 0%, transparent 70%); pointer-events:none; }
+  .header h1 { font-size: clamp(1.4rem, 4vw, 2.2rem); color: var(--accent); font-weight: 800; letter-spacing: 1px; }
+  .header p { color: var(--muted); margin-top: 6px; font-size: 0.95rem; }
+  .parts-badge { display: inline-flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; justify-content: center; }
+  .parts-badge span { background: var(--tag-bg); color: var(--tag-text); border: 1px solid var(--accent); border-radius: 20px; padding: 4px 14px; font-size: 0.82rem; font-weight: 700; }
+
+  /* NAV */
+  .nav { display: flex; gap: 8px; padding: 16px 20px; overflow-x: auto; border-bottom: 1px solid var(--border); background: var(--surface); flex-wrap: wrap; }
+  .nav-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--muted); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; white-space: nowrap; transition: all .2s; }
+  .nav-btn:hover, .nav-btn.active { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 700; }
+
+  /* MAIN */
+  .main { max-width: 900px; margin: 0 auto; padding: 24px 16px 60px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* TOPIC CARD */
+  .topic-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 20px; overflow: hidden; }
+  .topic-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; cursor: pointer; user-select: none; transition: background .2s; }
+  .topic-header:hover { background: var(--surface2); }
+  .topic-header h2 { font-size: 1.1rem; color: var(--accent); display: flex; align-items: center; gap: 10px; }
+  .topic-header h2 .icon { font-size: 1.3rem; }
+  .toggle-icon { color: var(--muted); font-size: 1.2rem; transition: transform .3s; }
+  .topic-body { padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height .4s ease, padding .3s; }
+  .topic-body.open { max-height: 9999px; padding: 0 20px 24px; }
+
+  /* BLOCKS */
+  .block { margin-bottom: 22px; }
+  .block-label { font-size: 0.78rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .explain-box { background: var(--surface2); border-right: 4px solid var(--accent); border-radius: 8px; padding: 14px 16px; font-size: 0.97rem; line-height: 1.8; }
+  .warn-box { background: rgba(240,136,62,0.1); border: 1px solid var(--warn); border-radius: 8px; padding: 14px 16px; }
+  .warn-box .warn-title { color: var(--warn); font-weight: 800; margin-bottom: 6px; }
+  .memory-box { background: rgba(63,185,80,0.08); border: 1px solid var(--accent2); border-radius: 8px; padding: 14px 16px; }
+  .memory-box .mem-title { color: var(--accent2); font-weight: 800; margin-bottom: 6px; }
+  .exam-box { background: rgba(210,168,255,0.07); border: 1px solid var(--accent4); border-radius: 8px; padding: 14px 16px; }
+  .exam-box .exam-title { color: var(--accent4); font-weight: 800; margin-bottom: 8px; }
+
+  /* ENGLISH TERM */
+  .en { color: var(--accent); font-weight: 700; }
+  .en2 { color: var(--accent5); font-weight: 700; }
+  .en3 { color: var(--accent4); font-weight: 700; }
+  .highlight { color: var(--accent3); font-weight: 700; }
+
+  /* TABLE */
+  .comp-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.9rem; }
+  .comp-table th { background: var(--surface2); color: var(--accent); padding: 10px 12px; border: 1px solid var(--border); text-align: right; }
+  .comp-table td { padding: 9px 12px; border: 1px solid var(--border); vertical-align: top; }
+  .comp-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+
+  /* STEPS */
+  .steps { counter-reset: step; }
+  .step { display: flex; gap: 14px; margin-bottom: 14px; align-items: flex-start; }
+  .step-num { background: var(--accent); color: #000; font-weight: 900; min-width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; flex-shrink: 0; margin-top: 2px; }
+  .step-content { flex: 1; }
+  .step-title { color: var(--accent5); font-weight: 700; margin-bottom: 4px; }
+
+  /* CYCLE VISUAL */
+  .cycle-visual { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px; margin: 16px 0; }
+  .cycle-step { background: var(--surface2); border: 2px solid var(--border); border-radius: 10px; padding: 10px 14px; text-align: center; font-size: 0.82rem; min-width: 90px; }
+  .cycle-step .temp { color: var(--accent3); font-weight: 800; font-size: 1rem; }
+  .cycle-step .name { color: var(--text); margin-top: 2px; }
+  .cycle-step .time { color: var(--muted); font-size: 0.75rem; }
+  .cycle-arrow { color: var(--accent); font-size: 1.3rem; }
+  .cycle-step.special { border-color: var(--accent2); }
+  .cycle-step.special .temp { color: var(--accent2); }
+
+  /* DNA VISUAL */
+  .dna-box { background: var(--surface2); border-radius: 10px; padding: 16px; font-family: monospace; font-size: 0.9rem; overflow-x: auto; margin: 10px 0; }
+  .dna-box .strand1 { color: var(--accent); }
+  .dna-box .strand2 { color: var(--accent3); }
+  .dna-box .cut { color: var(--warn); font-weight: bold; }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+  /* NIGHT REVISION */
+  .night-section { background: linear-gradient(135deg, #0d2137, #0d1117); border: 2px solid var(--accent); border-radius: 16px; padding: 24px; margin-bottom: 30px; }
+  .night-title { color: var(--accent); font-size: 1.3rem; font-weight: 900; text-align: center; margin-bottom: 20px; }
+  .night-item { background: rgba(88,166,255,0.07); border-right: 3px solid var(--accent); border-radius: 6px; padding: 10px 14px; margin-bottom: 10px; font-size: 0.92rem; }
+  .night-item strong { color: var(--accent5); }
+
+  /* MCQ */
+  .mcq-container { }
+  .mcq-progress { background: var(--surface2); border-radius: 20px; height: 8px; margin-bottom: 20px; overflow: hidden; }
+  .mcq-progress-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .3s; border-radius: 20px; }
+  .mcq-stats { display: flex; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+  .stat-box { background: var(--surface2); border-radius: 10px; padding: 10px 16px; text-align: center; flex: 1; min-width: 80px; }
+  .stat-box .stat-num { font-size: 1.4rem; font-weight: 900; }
+  .stat-box .stat-label { font-size: 0.75rem; color: var(--muted); }
+  .stat-box.correct .stat-num { color: var(--correct); }
+  .stat-box.wrong .stat-num { color: var(--wrong); }
+  .stat-box.total .stat-num { color: var(--accent); }
+  
+  .question-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+  .question-num { font-size: 0.78rem; color: var(--muted); font-weight: 700; letter-spacing: 2px; margin-bottom: 8px; }
+  .question-text { font-size: 1rem; color: var(--text); margin-bottom: 16px; line-height: 1.6; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); padding: 12px 16px; border-radius: 10px; cursor: pointer; text-align: right; font-size: 0.9rem; transition: all .2s; display: flex; align-items: center; gap: 10px; }
+  .option-btn:hover:not(:disabled) { border-color: var(--accent); background: rgba(88,166,255,0.08); }
+  .option-btn .opt-letter { background: var(--border); color: var(--muted); width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; flex-shrink: 0; }
+  .option-btn.correct-ans { background: rgba(63,185,80,0.15); border-color: var(--correct); }
+  .option-btn.correct-ans .opt-letter { background: var(--correct); color: #000; }
+  .option-btn.wrong-ans { background: rgba(255,123,114,0.15); border-color: var(--wrong); }
+  .option-btn.wrong-ans .opt-letter { background: var(--wrong); color: #000; }
+  .option-btn:disabled { cursor: default; }
+  .feedback { margin-top: 14px; padding: 14px 16px; border-radius: 10px; font-size: 0.9rem; display: none; }
+  .feedback.show { display: block; }
+  .feedback.correct { background: rgba(63,185,80,0.1); border: 1px solid var(--correct); }
+  .feedback.wrong { background: rgba(255,123,114,0.1); border: 1px solid var(--wrong); }
+  .feedback-icon { font-size: 1.1rem; font-weight: 900; margin-bottom: 6px; }
+  .feedback.correct .feedback-icon { color: var(--correct); }
+  .feedback.wrong .feedback-icon { color: var(--wrong); }
+
+  .mcq-nav { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+  .mcq-nav button { background: var(--surface2); border: 1px solid var(--border); color: var(--text); padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 0.9rem; transition: all .2s; }
+  .mcq-nav button:hover { border-color: var(--accent); color: var(--accent); }
+  .mcq-nav button.primary { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 700; }
+
+  /* CONFUSE LIST */
+  .confuse-item { background: rgba(255,123,114,0.07); border: 1px solid rgba(255,123,114,0.3); border-radius: 8px; padding: 12px 16px; margin-bottom: 10px; }
+  .confuse-item .confuse-title { color: var(--danger); font-weight: 800; margin-bottom: 4px; }
+
+  /* RESPONSIVE */
+  @media(max-width:600px) {
+    .cycle-visual { flex-direction: column; align-items: center; }
+    .cycle-arrow { transform: rotate(90deg); }
+    .comp-table { font-size: 0.8rem; }
+  }
+
+  /* LIST STYLE */
+  .ar-list { padding-right: 20px; margin: 8px 0; }
+  .ar-list li { margin-bottom: 6px; line-height: 1.7; }
+
+  .tag { display: inline-block; background: var(--tag-bg); color: var(--tag-text); border-radius: 4px; padding: 1px 7px; font-size: 0.8rem; font-weight: 700; margin: 0 2px; }
+
+  .breadcrumb { color: var(--muted); font-size: 0.82rem; margin-bottom: 16px; }
+
+  footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 30px 20px; border-top: 1px solid var(--border); margin-top: 40px; }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  /* English runs inside Arabic text: keep them left-to-right and isolated */
+  .en, .en2, .en3 { direction: ltr; unicode-bidi: isolate; display: inline-block; text-align: left; }
+  .comp-table .en { display: inline; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🐄 Animal Production – Teaching Notes</h1>
+  <p>StudyFlow | شرح بالعربي مع كل المصطلحات العلمية بالإنجليزي</p>
+  <div class="parts-badge">
+    <span>File 1 – Lecture 1: Genetic Structure of Population</span>
+    <span>Lecture 1 (Part 2): Gene &amp; Genotype Frequencies</span>
+  </div>
+</div>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="showSection('lec1')">📘 المحاضرة الأولى</button>
+  <button class="nav-btn" onclick="showSection('lec2')">📗 الجزء الثاني</button>
+  <button class="nav-btn" onclick="showSection('revision')">🔥 ليلة الامتحان</button>
+  <button class="nav-btn" onclick="showSection('mcq')">📝 100 MCQ</button>
+</nav>
+
+<div class="main">
+
+<div id="lec1" class="section active">
+  <div class="breadcrumb">File 1 → Lecture 1 → Genetic Structure of Population</div>
+
+  <!-- TOPIC 1 -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🎯</span> هدف مربّي الحيوان: إيه اللي بيحاول يوصله؟</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body open">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          قبل أي مصطلح، خد الفكرة كلها في سطر واحد: <span class="highlight">المربي عايز حيوانات أحسن</span>، وكل العلم اللي جاي ده مجرد طرق توصله للحاجة دي.
+          <br><br>
+          طيب مين المربي أصلاً؟ المربي (<span class="en">animal breeder</span>) هو الشخص اللي بيدير القطيع: بيقرر مين يتزاوج مع مين، ومين يفضل في القطيع ومين يخرج منه. يعني شغله مش رعاية وتغذية وبس، ده شغل <span class="highlight">وراثة</span>: بيختار الحيوانات اللي جيناتها أحسن، عشان الجيل اللي بعده يطلع أحسن من اللي قبله.
+          <br><br>
+          وعشان كده أي مربي بيبدأ من سؤالين أساسيين، والمحاضرة كلها مبنية عليهم. السؤال الأول بيرد على «إيه اللي عايزه؟»، والسؤال التاني بيرد على «أعمله إزاي؟».
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">السؤالان اللي كل حاجة بتبدأ منهم</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">إيه أحسن حيوان؟</div><span class="en">What the "best" animal is?</span><br>يعني: من الحيوانات اللي عندي، مين الأفضل؟ وإجابة السؤال ده هي اللي بتحدد مين هيفضل في القطيع ومين هيخرج.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">إزاي المجتمعات الحيوانية بتتحسّن وراثيًا؟</div><span class="en">How are animal populations improved genetically?</span><br>ده السؤال الأهم على المدى الطويل، لأنه مش عن حيوان واحد، ده عن القطيع كله والأجيال الجاية.</div></div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">السؤال الأول بالتفصيل: إيه معنى «أحسن»؟</div>
+        <div class="explain-box">
+          أول حاجة لازم تفهمها: <span class="highlight">«أحسن» لوحدها ملهاش معنى</span>. لازم تسأل: أحسن <b>في إيه</b>؟ عشان كده الإجابة مش رقم واحد.
+          <br><br>
+          خد مثال من مزرعة أبقار حلابة (بقر بيدي لبن). أحسن بقرة عندك هي:
+          <br>• اللي بتدي أكتر كمية لبن (<span class="en">the one that gives the most milk</span>).
+          <br>• واللي عندها أفضل أرجل وأظلاف ودعامة للضرع (<span class="en">best feet, legs &amp; udder support</span>).
+          <br>• واللي بتجمع الأداء في الصفات دي كلها بأفضل شكل ممكن (<span class="en">combines performance in these traits in optimal way</span>).
+          <br><br>
+          ليه بنجمعهم مع بعض؟ لأن البقرة اللي بتدي لبن كتير بس أرجلها تعبانة هتقف عن الشغل بسرعة، والبقرة اللي ضرعها مش مدعوم هتتعب وتخرج من الإنتاج. يعني <span class="highlight">«الأفضل» = توازن بين صفات كتير، مش صفة واحدة</span>.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">السؤال التاني: إزاي نحسّن وراثيًا؟</div>
+        <div class="explain-box">
+          الإجابة: بنستخدم حاجتين مع بعض — <span class="highlight">المبادئ الوراثية + تكنولوجيا تربية الحيوان</span>.
+          <br><br>
+          • <span class="en">genetic principles</span> = الأساسيات والمبادئ اللي بتتحكم في توريث الصفات من الآباء للأبناء. دي القواعد اللي بتقولك لو زوّجت الحيوانين دول، النسل هياخد إيه من مين.
+          <br>• <span class="en">animal breeding technology</span> = الأدوات والتقنيات اللي المربي بيستخدمها في التطبيق. القواعد لوحدها نظرية، والتكنولوجيا هي اللي بتحوّلها لشغل فعلي في المزرعة.
+          <br><br>
+          وأهم نقطة: <span class="highlight">المربي هو اللي بيحدد اتجاه التغيّر الوراثي</span> (<span class="en">breeders determine direction of genetic change</span>). يعني هو اللي بيقرر القطيع رايح فين: عايز ألبان أكتر؟ أرجل أقوى؟ لحم أكتر؟ والقرار ده بيمشي على تلات مستويات: عمليات التربية والقطيع (<span class="en">breeding operations</span>)، والسلالات (<span class="en">breeds</span>)، وحتى الأنواع (<span class="en">even species</span>).
+        </div>
+      </div>
+
+      <div class="exam-box">
+        <div class="exam-title">🎯 في الامتحان ممكن تيجي إزاي؟</div>
+        <b>Define Animal Breeding:</b> العلم اللي بيستخدم مبادئ وراثة المجتمعات (<span class="en">principles of population genetics</span>) لتحسين كفاءة الإنتاج الحيواني (<span class="en">improvement of efficiency of livestock production</span>).
+        <br><br>
+        ولو السؤال: <b>What are the aims of the animal breeder?</b> الإجابة = السؤالان: أحسن حيوان إيه، وإزاي نحسّن المجتمع وراثيًا.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة حفظ القسم</div>
+        <strong>«حيوان أحسن + قطيع أحسن»</strong> = السؤالان. و<strong>«قواعد + تكنولوجيا»</strong> = طريقة التحسين. و<strong>«قطيع، سلالة، نوع»</strong> = تلات مستويات القرار.
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 2 -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🐄</span> المجتمع (Population) إيه بالظبط؟</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body open">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          الكلمة دي هتتكرر معاك في كل المحاضرة، فخدها صح من الأول: <span class="highlight">المجتمع مش أي مجموعة حيوانات</span>.
+          <br><br>
+          التعريف: مجموعة أفراد من <b>نفس النوع</b>، في <b>مكان محدد</b>، وبيمثلوا <b>مجموعة تربية</b> (<span class="en">breeding group</span>). والجملة الأخيرة هي اللي بتفرق: لازم يكونوا بيتزاوجوا مع بعض فعلاً، مش مجرد واقفين في نفس الحوش.
+          <br><br>
+          مثال يوضح الفرق: عشر بقرات في حوش واحد ومفيش تزاوج بينهم = مش مجتمع، ده مجرد مجموعة أفراد. لكن نفس العشر بقرات لو بيمثلوا وحدة تربية واحدة بتتزاوج فيما بينها = دي مجتمع.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">التعريف الأوسع (بشروط أكتر)</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">تكاثر جنسي</div>الأفراد بيتزاوجوا جنسيًا، مش تكاثر لا جنسي.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">قرابة وراثية قريبة</div>الأفراد قريبين وراثيًا من بعض، مش أنواع مختلفة متجمعة بالصدفة.</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">حدود جغرافية</div>المجتمع محدد بمكان، مش منتشر في العالم كله.</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">تزاوج داخلي (Inbreeding)</div>التزاوج بيحصل داخل المجتمع نفسه، وده اللي بيخليه مجموعة تربية حقيقية.</div></div>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ خلي بالك – المجتمع بيتغيّر</div>
+        المجتمع <span class="highlight">ديناميكي</span> (<span class="en">dynamic</span>)، يعني بيتغيّر مع الوقت: أفراد بتتولد، أفراد بتموت، وأفراد بتدخل من مجتمعات تانية. فمفيش مجتمع ثابت زي الصورة، وده اللي بيخلي «تكرارات الجينات» تتغيّر من جيل لجيل.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة حفظ التعريف</div>
+        <strong>«نفس النوع + مكان محدد + مجموعة تربية»</strong>. ولو عايز الأوسع: زوّد <strong>«جنسي + قرابة + حدود + inbreeding»</strong>.
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 3 -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🧬</span> علم الوراثة وفروعه الأربعة</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body open">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          الوراثة (<span class="en">Genetics</span>) = العلم اللي بيدرس حاجتين مع بعض: <span class="highlight">التوريث</span> (<span class="en">Heredity</span>) و<span class="highlight">التنوّع</span> (<span class="en">Variation</span>).
+          <br><br>
+          • التوريث: انتقال الصفات من الآباء للأبناء عن طريق المادة الوراثية (<span class="en">transmission of traits from parents to offspring via genetic material</span>).
+          <br>• التنوّع: الاختلافات بين أفراد النوع الواحد (<span class="en">the differences among individuals of the same species</span>).
+          <br><br>
+          يعني الوراثة مش بس «الشبه»، دي كمان «الاختلاف». الاتنين لازم يكونوا موجودين، ولو مفيش اختلاف مكنش فيه تحسين أصلاً.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">الوراثة بتهمّها حاجتين</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">البنية الوراثية للكائن</div><span class="en">Genetic structure (constitution) of organisms</span> — يعني إيه الجينات اللي جواه.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">القوانين اللي بتحكم الانتقال</div><span class="en">Laws governing transmission of hereditary information from one generation to the next</span> — يعني إزاي المعلومات دي بتنتقل للجيل اللي بعده.</div></div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">الفروع الأربعة (سؤال MCQ مشهور)</div>
+        <table class="comp-table">
+          <tbody><tr><th>الفرع</th><th>بيشتغل على إيه؟</th><th>التركيز</th></tr>
+          <tr><td><span class="en">Transmission genetics</span> (Classical)</td><td>عملية انتقال الجينات من فرد لفرد، وبتدور جوه الأفراد</td><td><b>الفرد</b></td></tr>
+          <tr><td><span class="en">Molecular genetics</span></td><td>طبيعة التوريث على مستوى الـ DNA، وإزاي الخلية بتترجم المعلومات لصفة ظاهرة</td><td><b>الخلية</b></td></tr>
+          <tr><td><span class="en">Population genetics</span></td><td>توريث الصفات في مجموعات، والصفات اللي بيحددها <b>جين واحد أو جينات قليلة</b> (صفات نوعية)</td><td><b>المجتمع</b></td></tr>
+          <tr><td><span class="en">Quantitative genetics</span></td><td>توريث الصفات في مجموعات، لكن الصفات اللي بيحددها <b>جينات كتير</b></td><td><b>المجتمع</b></td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="explain-box">
+        الفرق بين الأخيرين هو أهم حاجة في الجدول: الاتنين بيشتغلوا على المجتمع، لكن <span class="highlight">Population genetics = جين أو جينات قليلة (صفات نوعية)</span>، و<span class="highlight">Quantitative genetics = جينات كتير (صفات اقتصادية)</span>. والكمية بتتسمى كمان <span class="en">Biometrical genetics</span> أو <span class="en">Economic traits</span>.
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ خلي بالك – الفخ الشهير</div>
+        الاتنين «بيشتغلوا على المجتمع»، فالفرق بينهم مش في المستوى، الفرق في <b>عدد الجينات</b> اللي بيحدد الصفة. جين أو كام جين = Population. جينات كتير = Quantitative.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة حفظ الفروع</div>
+        <strong>«فرد → خلية → مجتمع (قليلة) → مجتمع (كتير)»</strong><br>
+        Transmission → Molecular → Population → Quantitative. يعني الترتيب بيمشي من الأصغر للأكبر.
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 4 -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">👥</span> ليه بنحسّن المجتمع مش الفرد؟</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body open">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          ده أهم تحويل في دماغك في المحاضرة كلها: <span class="highlight">التحسين الوراثي بيستهدف المجتمع والأجيال القادمة، مش الفرد</span>.
+          <br><br>
+          ليه؟ لأن الفرد لما بيتولد، جيناته بتتحدد خلاص. بعد التخصيب، مهما عملت، مش هتقدر تحسّن الحيوان ده وراثيًا. عشان كده المربي بيشتغل على حاجة تانية خالص: <span class="highlight">تكرار الجينات</span> في المجتمع، عشان الجيل اللي بعده يطلع أحسن.
+          <br><br>
+          يعني الفرد بيموت، لكن تكرار الجينات هو اللي بيفضل وينتقل من جيل لجيل. ده الفرق بين نظرة المربي ونظرة الراعي.
+        </div>
+      </div>
+
+      <div class="exam-box">
+        <div class="exam-title">🎯 في الامتحان</div>
+        سؤال متكرر: <b>Why does animal breeding target the population rather than the individual?</b> الإجابة: لأن التحسين الوراثي للفرد مستحيل بعد التخصيب، واللي بيفضل وينتقل هو تكرار الجينات في المجتمع.
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 5 -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🔗</span> امتداد وراثة مندل: من الفرد للمجتمع</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          وراثة مندل الكلاسيكية (<span class="en">Mendelian genetics</span>) كانت بتشتغل على حاجة صغيرة: فرد واحد، أو تزاوج واحد. تعرف الأب والأم، وتتوقع النسل.
+          <br><br>
+          الامتداد (<span class="en">Extension of Mendelian Genetics</span>) مش نظرية جديدة، ده <span class="highlight">توسيع لنفس النظرة</span>: بدل ما تبص على فرد، تبص على المجتمع كله. وده اللي بيفتح باب المحاضرة كلها.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">الامتداد بيهتم بإيه؟</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">توزيع الطُرز الجينية الناتجة من النسل الواحد</div><span class="en">Distribution of genotypes resulting from single progenies</span><br>يعني لو عندك تزاوج واحد، النسل اللي طالع منه بيتوزع إزاي على الطُرز الجينية المختلفة؟</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">تصنيف الأفراد حسب النوع</div><span class="en">Classification of individuals (kind)</span><br>يعني تجمّع الأفراد اللي شبه بعض في مجموعات، بدل ما تتعامل مع كل فرد لوحده.</div></div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">مفهومان جديدان ولدوا من الامتداد</div>
+        <table class="comp-table">
+          <tbody><tr><th>المفهوم الجديد</th><th>بيتبني على</th><th>الفرع الناتج</th></tr>
+          <tr><td>الخصائص الوراثية للمجتمعات<br><span class="en">Genetic properties of populations</span></td><td>توريث في مجموعات، والصفات محددها <b>جين واحد أو جينات قليلة</b></td><td><span class="en">Population genetics</span></td></tr>
+          <tr><td>توريث القياسات (الدرجة)<br><span class="en">Inheritance of measurements (degree)</span></td><td>توريث في مجموعات، لكن الصفات محددها <b>جينات كتير</b></td><td><span class="en">Quantitative genetics</span> (Biometrical)</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ خلي بالك</div>
+        الفرق بين الاتنين مش في «المجتمع»، الاتنين مجتمع. الفرق في <b>عدد الجينات</b>: قليلة = Population، كتير = Quantitative.
+      </div>
+
+      <div class="exam-box">
+        <div class="exam-title">🎯 في الامتحان</div>
+        سؤال شائع: <b>What is the extension of Mendelian genetics concerned with?</b> الإجابة: توزيع الطُرز الجينية من النسل الواحد، وتصنيف الأفراد — وده اللي أدى لمفهومي Population genetics و Quantitative genetics.
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 6 -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🗄️</span> البنية الوراثية و Gene Pool</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          تخيل المجتمع كخزان كبير. كل أليل (نسخة من جين) موجود في أي فرد جوه المجتمع بيتجمع في الخزان ده. الخزان ده اسمه <span class="highlight">Gene pool</span>.
+          <br><br>
+          التعريف: مجموع كل الأليلات اللي بتحدد البنية الوراثية للمجتمع (<span class="en">total of all alleles that determine population genetic structure</span>). وبمعنى تاني: مجموعة المعلومات الوراثية اللي بيحملها كل أفراد المجتمع (<span class="en">set of genetic information carried by all members of a population</span>). وبمعنى تالت: مجموع كل الجينات اللي بتوجد في مجتمع من نفس النوع (<span class="en">sum total of all the genes that occur in a population of organisms of the same species</span>).
+          <br><br>
+          تلات تعريفات لنفس الفكرة، وكلهم بيقولوا حاجة واحدة: <span class="highlight">الجينات كلها مع بعض، مش جينات فرد واحد</span>.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">ليه البنية الوراثية مهمة؟</div>
+        <div class="explain-box">
+          فهم البنية الوراثية للمجتمع هو المفتاح لحاجتين:
+          <br>• أهمية <b>الموارد الوراثية</b> (<span class="en">importance of genetic resources</span>).
+          <br>• أهمية الجينات في <b>الحفاظ على الأنواع والتنوّع الحيوي</b> (<span class="en">importance of genes for conservation of species &amp; biodiversity</span>).
+          <br><br>
+          يعني لو البنية الوراثية ضعفت (كل الأفراد بقوا شبه بعض)، المجتمع بيبقى هشّ قدام الأمراض والتغيّرات، وممكن النوع نفسه يبقى في خطر.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">البنية الوراثية بتتوصف إزاي؟</div>
+        <div class="explain-box">
+          بنحسب حاجتين جوه المجتمع: <span class="highlight">تكرارات الأليلات</span> (<span class="en">allelic frequencies</span>) و<span class="highlight">تكرارات الطُرز الجينية</span> (<span class="en">genotypic frequencies</span>). دول أدوات القياس اللي هنشتغل بيهم في الجزء التاني من المحاضرة.
+        </div>
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة حفظ Gene pool</div>
+        <strong>«الخزان اللي فيه كل الأليلات»</strong>. ولو الامتحان طلب تعريف: مجموع كل الأليلات اللي بتحدد البنية الوراثية للمجتمع.
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 7 -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🔍</span> Trait و Phenotype و Genotype: التلاتة اللي بيتلخبطوا</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          التلاتة دول بيتلخبطوا في الامتحان أكتر من أي حاجة، فخدهم بالترتيب ده:
+          <br><br>
+          <span class="highlight">الصفة (Trait)</span> = الخاصية نفسها. زي «لون الشعر» أو «إنتاج اللبن». يعني السؤال.
+          <br><span class="highlight">الطراز الظاهري (Phenotype)</span> = القيمة اللي خدتها الصفة. زي «أحمر» أو «100 كجم». يعني الإجابة.
+          <br><span class="highlight">الطراز الجيني (Genotype)</span> = التكوين الوراثي اللي ورا الإجابة دي.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">١. الصفة (Trait)</div>
+        <div class="explain-box">
+          التعريف: أي خاصية ملاحَظة أو قابلة للقياس في الفرد (<span class="en">any observable or measurable characteristic of an individual</span>).
+          <br><br>
+          • <b>صفات ملاحَظة</b> (<span class="en">observable traits</span>): بتوصف شكل الحيوان. أمثلة: لون الشعر، الحجم، العضلات، وضع الأرجل، شكل الرأس.
+          <br>• <b>صفات مقيسة</b> (<span class="en">measurable traits</span>): بتوصف أداء الحيوان (<span class="en">performance</span>). أمثلة: وزن الفطام، إنتاج اللبن، زمن الجري لميل.
+          <br><br>
+          ونقطة مهمة: في صفات كتير <span class="highlight">خاصة بنوع أو سلالة معينة</span>. مثال السلايد: طول الشعرة (<span class="en">staple length</span>) صفة مهمة في الأغنام الصوفية، لكن ملهاش معنى في حيوان مش بينتج صوف.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">٢. الطراز الظاهري (Phenotype)</div>
+        <div class="explain-box">
+          التعريف: القيمة اللي بتاخدها الصفة (<span class="en">value taken by trait</span>) — اللي بتلاحظه أو بتقيسه.
+          <br><br>
+          وأهم مثال في السلايد: «لون شعر أحمر» و«وزن 100 كجم عند الفطام» <span class="highlight">دول مش صفات</span>. الصفة هي «لون الشعر» و«وزن الفطام»، أما «أحمر» و«100 كجم» فدول الطُرز الظاهرة.
+        </div>
+        <table class="comp-table">
+          <tbody><tr><th>Trait</th><th>Possible phenotype</th></tr>
+          <tr><td>Horns</td><td>Horned, polled, dehorned</td></tr>
+          <tr><td>Yearling wt.</td><td>400, 500 kg</td></tr>
+          <tr><td>Shell color</td><td>White, brown</td></tr>
+          <tr><td>Calving ease</td><td>Assisted, un-assisted</td></tr>
+          <tr><td>Litter size</td><td>5, 11, 14</td></tr>
+        </tbody></table>
+        <div class="explain-box" style="margin-top:12px">
+          ونقطة إضافية: الطراز الظاهري بيوصف أكتر من الشكل. عشان كده في الصفات المقيسة بنقول <span class="en">Performance</span> بدل <span class="en">Phenotype</span>.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">٣. الطراز الجيني (Genotype)</div>
+        <div class="explain-box">
+          التعريف: الجين أو مجموعة الجينات المسؤولة عن صفة معينة (<span class="en">gene or set of genes responsible for a particular trait</span>) — يعني التكوين الوراثي للفرد.
+          <br><br>
+          وخصائصه التلاتة (بتيجي MCQ كتير):
+          <br>• خاصية ثابتة في الكائن (<span class="en">fixed characteristic</span>).
+          <br>• ثابت طول الحياة (<span class="en">remains constant throughout life</span>).
+          <br>• مش بيتأثر بالبيئة (<span class="en">unchanged by environmental factors</span>).
+          <br><br>
+          وبيدّي الخلفية للطراز الظاهري (<span class="en">provides background of the phenotype</span>).
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ الفخ الأشهر في المحاضرة</div>
+        «أحمر» و«100 كجم» مش صفات، دول <b>طرز ظاهرة</b>. الصفة هي «لون الشعر» و«وزن الفطام». ولو السؤال سأل عن «الحاجة اللي ثابتة ومش بتتأثر بالبيئة»، الإجابة <b>Genotype</b> مش Phenotype.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة التمييز بين التلاتة</div>
+        <strong>صفة = سؤال (إيه الخاصية؟)</strong> | <strong>طراز ظاهري = إجابة (قيمتها كام؟)</strong> | <strong>طراز جيني = الورق اللي ورا الإجابة</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 8 -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">📊</span> صفات نوعية وصفات كمية + معادلة P = G + E</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          الصفات في الدنيا نوعين، والفرق بينهم في <span class="highlight">عدد الجينات</span> اللي بيحددها وفي <span class="highlight">تأثرها بالبيئة</span>.
+          <br><br>
+          • <b>صفات نوعية</b> (<span class="en">Qualitative traits</span>): بيحددها جين واحد أو جينات قليلة.
+          <br>• <b>صفات كمية</b> (<span class="en">Quantitative traits</span>): بيحددها جينات كتير.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">المقارنة الكاملة</div>
+        <table class="comp-table">
+          <tbody><tr><th>الوجه</th><th>Qualitative (نوعية)</th><th>Quantitative (كمية)</th></tr>
+          <tr><td>عدد الجينات</td><td>جين واحد أو جينات قليلة</td><td>جينات كتير</td></tr>
+          <tr><td>الطراز الظاهري عبر الحياة</td><td>ثابت طول الحياة (زي لون الشعر)</td><td>بيتغيّر باستمرار طول حياة الفرد</td></tr>
+          <tr><td>تأثر البيئة</td><td>مش متأثرة بالبيئة</td><td>البيئة بتأثر في التعبير الظاهري</td></tr>
+          <tr><td>الطراز الظاهري كمؤشر للطراز الجيني</td><td>مؤشر جيد</td><td>مؤشر غير موثوق</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="block">
+        <div class="block-label">المعادلة: P = G + E</div>
+        <div class="explain-box">
+          عشان الصفات الكمية بتتأثر بالبيئة، لازم نفصل بين اللي جاي من الجينات واللي جاي من الإدارة والبيئة. وده دور المعادلة:
+          <br><br>
+          <span class="highlight">P = G + E</span>
+          <br><br>
+          • <b>P</b> = إنتاج اللبن الظاهري للبقرة (<span class="en">phenotypic milk yield</span>).
+          <br>• <b>G</b> = القيمة الوراثية لإنتاج اللبن في البقرة، يعني أثر الجينات (<span class="en">genetic merit — effect of genes</span>).
+          <br>• <b>E</b> = أثر إدارة البقرة والبيئة (<span class="en">effects of cow's management &amp; environment</span>).
+          <br><br>
+          مثال: بقرتين ليهم نفس الجينات (G متساوي)، لكن واحدة بتتاكل علف أحسن وبتترعّى صح. الفرق في إنتاج اللبن بينهم هو الـ E، مش الـ G.
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ خلي بالك – ليه المعادلة مهمة؟</div>
+        لو المربي حسب الأداء (P) على إنه جينات (G) على طول، هيغلط في الاختيار، لأن جزء من الأداء جاي من البيئة والإدارة. المعادلة هي اللي بتفصل الاتنين.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>P = G + E</strong> → <strong>P</strong>henotype = <strong>G</strong>enes + <strong>E</strong>nvironment. وافتكر: البيئة بتلعب في الكمية بس، مش في النوعية.
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 9 -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🐎</span> النوع البيولوجي (Biological Type)</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          لو لقيت حيوانات شبه بعض في الصفات اللي تهمك، ممكن تتكلم عنهم كمستوى واحد اسمه <span class="highlight">النوع البيولوجي</span>.
+          <br><br>
+          التعريف: تصنيف للحيوانات اللي ليها طُرز جينية متشابهة في الصفات محل الاهتمام (<span class="en">classification for animals with similar genotypes for traits of interest</span>).
+          <br><br>
+          أمثلة من السلايد: أنواع الجر الثقيلة في الخيول (<span class="en">heavy draft types — horses</span>)، والأنواع مزدوجة الغرض في الأبقار (<span class="en">dual purpose types — cattle</span>).
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ الفخ المهم (N.B في السلايد)</div>
+        الحيوانات اللي ليها نفس النوع البيولوجي <b>مش معناها إنها متطابقة وراثيًا</b>. هي بس <span class="highlight">أشبه لبعضها أكتر</span> من الحيوانات اللي في نوع بيولوجي تاني. يعني التشابه في الصفات محل الاهتمام، مش في كل الجينات.
+      </div>
+
+      <div class="exam-box">
+        <div class="exam-title">🎯 في الامتحان</div>
+        <b>Animals with similar genotypes are said to be of the same…</b> الإجابة: <b>Biological type</b>. ولو السؤال بيسأل «هل معناها إنهم متطابقين وراثيًا؟» الإجابة <b>لا</b>.
+      </div>
+    </div>
+  </div>
+
+</div><!-- end lec1 -->
+
+<div id="lec2" class="section">
+  <div class="breadcrumb">File 1 → Lecture 1 (Part 2) → Genetic Structure of Population (2)</div>
+
+  <!-- TOPIC 10 -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🎲</span> ليه طراز كل بقرة فريد؟ (حسابات التوليفات)</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          السؤال: ليه مفيش بقرتين في الدنيا ليهم نفس التكوين الوراثي بالظبط؟
+          <br><br>
+          السبب بسيط: الأبقار عندها <span class="highlight">30 زوج كروموسوم</span>. ولما بتتكوّن البويضة، بتاخد <span class="highlight">عضو واحد بس</span> من كل زوج: يا الأول يا التاني. يعني لكل كروموسوم فيه اختيارين، والاختيارات دي بتتراكم على بعض.
+          <br><br>
+          وفي نفس الوقت، الحيوان المنوي من الذكر بيعمل نفس الحكاية. فكل نسل بيطلع بتوليفة جديدة من الأب والأم مع بعض.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">خطوة بخطوة: زوج واحد بس</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">زوج كروموسوم واحد</div>البويضة بتاخد عضو من الاتنين: يا الأول يا التاني. يعني <b>2 احتمال</b> فقط، ونوعان فقط من البويضات بالنسبة للكروموسوم ده.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">زوجين كروموسوم (المثال في السلايد)</div>لو خدنا زوجين: الأنثى عندها <span class="en">2² = 4</span> احتمالات، والذكر كذلك <span class="en">2² = 4</span>.</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">النسل = ضرب الاتنين</div><span class="en">4 × 4 = 16</span> نسل مختلف وراثيًا، يعني <span class="en">2² × 2²</span>.</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">على كل الكروموسومات</div><span class="en">2^30 × 2^30 = 1,152,900,000,000,000</span> توليفة كروموسومية ممكنة، وكل واحدة فيهم فريدة.</div></div>
+        </div>
+      </div>
+
+      <div class="comp-table" style="overflow-x:auto">
+        <table class="comp-table" style="min-width:420px">
+          <tbody><tr><th>الحالة</th><th>الحساب</th><th>النتيجة</th></tr>
+          <tr><td>احتمالات الأنثى (زوجين)</td><td><span class="en">2²</span></td><td><span class="en">4</span></td></tr>
+          <tr><td>احتمالات الذكر (زوجين)</td><td><span class="en">2²</span></td><td><span class="en">4</span></td></tr>
+          <tr><td>نسل مختلف وراثيًا</td><td><span class="en">4 × 4</span></td><td><span class="en">16</span></td></tr>
+          <tr><td>إجمالي التوليفات (30 زوج)</td><td><span class="en">2^30 × 2^30</span></td><td><span class="en">1,152,900,000,000,000</span></td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="explain-box">
+        النتيجة النهائية اللي لازم تحفظها: <span class="highlight">لا يوجد فردان متشابهان في المجتمع</span> (<span class="en">No 2 individuals are alike in a population</span>).
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ خلي بالك – الأرقام</div>
+        الأرقام في السلايد زي ما هي: <b>30</b> زوج كروموسوم، <b>2² = 4</b> للأنثى، <b>2² = 4</b> للذكر، <b>4 × 4 = 16</b>، و<b>2^30 × 2^30 = 1,152,900,000,000,000</b>. متغيّرش ولا رقم فيهم.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>2 لكل زوج → 2² للزوجين → × بعض = 16 → 2^30 لكل الكروموسومات</strong>. وافتكر النتيجة: مفيش فردين متشابهين.
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 11 -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">📐</span> إزاي توصف المجتمع وراثيًا: تكرار الجين وتكرار الطراز</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          عايز توصف المجتمع وراثيًا؟ مش هتعدّ الأفراد واحد واحد، هتعدّ <span class="highlight">الجينات</span>. وعندك مقياسين بس:
+          <br><br>
+          <b>١. تكرار الجين</b> (<span class="en">Gene frequency</span> = <span class="en">Allelic frequency</span> = <span class="en">Gametic array</span>): نسبة أو نسبة مئوية لكل الجينات في موضع محدد (<span class="en">locus</span>) اللي بيمثلها أليل معين. بيوصف التكوين الوراثي لمجموعة أفراد.
+          <br><br>
+          <b>٢. تكرار الطراز الجيني</b> (<span class="en">Genotype frequency</span> = <span class="en">Genotypic frequency</span> = <span class="en">Zygotic frequency</span>): نسبة أو نسبة مئوية لطراز جيني معين في المجتمع.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">القاعدتان اللي متتنسوش</div>
+        <div class="explain-box">
+          • مجموع تكرارات كل الأليلات في الموضع الواحد لازم يساوي <span class="highlight">1 أو 100%</span> (<span class="en">must add up to unity or 100%</span>).
+          <br>• مجموع تكرارات كل الطُرز الجينية مع بعض لازم يساوي <span class="highlight">1 أو 100%</span>.
+          <br><br>
+          يعني لو حسبت وطلع مجموعك 0.9 أو 1.1، يبقى في حساب غلط.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">مثال يثبّت الفكرة</div>
+        <div class="explain-box">
+          في مجتمع فيه 100 فرد، وموضع معين فيه أليلين بس: A و a. لو لقيت 60 نسخة من A و40 نسخة من a، يبقى:
+          <br>• تكرار A = 60 ÷ 100 = <b>0.6</b>
+          <br>• تكرار a = 40 ÷ 100 = <b>0.4</b>
+          <br>• المجموع = 0.6 + 0.4 = <b>1</b> ✅
+          <br><br>
+          وكل النماذج اللي بتحاول توصف البنية الوراثية أو الـ Gene pool بتعتمد على المقياسين دول.
+        </div>
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>Gene = Allelic = Gametic</strong> (التلاتة نفس الحاجة) | <strong>Genotype = Genotypic = Zygotic</strong> (برضه نفس الحاجة) | والمجموع دايمًا = 1.
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 12 -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🔁</span> إيه اللي بيغيّر تكرارات الجينات؟ (4 عوامل)</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          لو تكرارات الجينات ثابتة على طول، مكنش فيه تحسين أصلاً. فيه أربع عوامل بتغيّرها، وكلهم لازم تعرفهم.
+          <br><br>
+          وقبلهم، خد الجملة اللي كل حاجة مبنية عليها: <span class="highlight">الجينات اللي بتنتقل من جيل لجيل هي مجرد عينة من جينات الآباء</span> (<span class="en">genes passed from one generation to the next are just a sample of genes in the parent generation</span>). عشان كده التكرارات بتتعرض لـ<span class="en">sampling variation</span> بين الأجيال.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">العوامل الأربعة</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">حجم المجتمع (Population Size)</div>عدد الآباء القليل = خطأ معاينة أكبر (<span class="en">greater sampling error</span>). والمجتمع الكبير هو اللي عدد البالغين فيه <b>مئات</b> مش عشرات. الفروق دي بتأثر في التكوين الوراثي للجيل اللي بعده، فمينفعش نتجاهل تأثيرات الجينات الظاهرية.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">الخصوبة والحيوية (Fertility &amp; Viability = Fitness traits)</div>الطُرز الجينية المختلفة عند الآباء ممكن تكون خصوبتها مختلفة، فتساهم بشكل غير متساوي في الجيل الجديد. وكمان الطُرز في الزيجوت الجديد ممكن يكون ليها معدلات بقاء مختلفة (<span class="en">selection</span>).</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">الهجرة والطفرة (Migration &amp; Mutation)</div>دخول أفراد من مجتمع تاني (<span class="en">immigration</span>)، أو حدوث طفرة في الجين (<span class="en">gene mutation</span>)، بيغيّروا التكرارات.</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">نظام التزاوج (Mating System)</div>الطرز الجينية للنسل بتتحدد باتحاد الأمشاج في أزواج لتكوين الزيجوت، والاتحاد ده متأثر بتزاوج الآباء. فتكرارات الطرز في جيل النسل بتتأثر بطرز الأزواج اللي اتزاوجت في جيل الآباء.</div></div>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ خلي بالك – الترتيب</div>
+        العوامل الأربعة بتيجي في الامتحان كقائمة: <b>Population size → Fertility &amp; Viability → Migration &amp; Mutation → Mating system</b>. أي واحد فيهم بيتغير، تكرارات الجينات بتتغير.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>«حجم – خصوبة – هجرة – تزاوج»</strong> = PFMM
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 13 -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">♟️</span> التزاوج العشوائي وطريقة رقعة الشطرنج</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          التزاوج العشوائي (<span class="en">Random mating</span>): أي فرد عنده فرصة متساوية إنه يتزاوج مع أي فرد تاني في نفس المجتمع (<span class="en">any individual has an equal chance of mating with any other individual in the same population</span>).
+          <br><br>
+          ولما نحسب النسل المتوقع، بنستخدم طريقة <span class="highlight">رقعة الشطرنج</span> (<span class="en">checkerboard method</span>): بنعمل جدول، أمشاج الأنثى في جهة والذكر في الجهة التانية، وبنضرب كل خلية في التانية.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">الجدول: لو P = نسبة أليل A، و q = نسبة أليل a</div>
+        <table class="comp-table">
+          <tbody><tr><th></th><th>P.A</th><th>q.a</th></tr>
+          <tr><th>P.A</th><td><span class="en">P²</span><br>AA</td><td><span class="en">Pq</span><br>Aa</td></tr>
+          <tr><th>q.a</th><td><span class="en">Pq</span><br>Aa</td><td><span class="en">q²</span><br>aa</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="explain-box">
+        الناتج: <span class="en">P²</span> للأفراد المتماثلة السائدة (AA)، و<span class="en">Pq</span> للأفراد المتخالفة (Aa)، و<span class="en">q²</span> للمتماثلة المتنحية (aa). ولما نجمعهم:
+        <br><br>
+        <span class="highlight">P² + 2pq + q² = 1 أو 100%</span>
+        <br><br>
+        وكل النسب دي لازم تجمع لواحد صحيح.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        رقعة الشطرنج = <strong>ضرب كل أمشاج في كل أمشاج</strong>. والناتج دايمًا: <strong>P² + 2pq + q² = 1</strong>.
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 14 -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">⚖️</span> قانون هاردي-واينبرج</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          القانون ده مجرد <span class="highlight">اسم للصيغة</span> اللي طلعت من رقعة الشطرنج. يعني مش معادلة جديدة، ده نفس الناتج بس اتسمى باسم.
+          <br><br>
+          التعريف: الصيغة اللي بتعبّر عن توقعات الطُرز الجينية لنسل واحد بدلالة تكرارات الأمشاج (الأليلات) في المحتوى الجيني للآباء (<span class="en">expressing the genotypic expectations of 1 progeny in terms of gametic (allelic) frequencies of parental gene pool</span>).
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">معنى كل حد في المعادلة</div>
+        <table class="comp-table">
+          <tbody><tr><th>الحد</th><th>بيمثل إيه في الجيل القادم</th></tr>
+          <tr><td><span class="en">P²</span></td><td>نسبة الأفراد المتماثلة السائدة <span class="en">homozygous dominant (AA)</span> المتوقعة</td></tr>
+          <tr><td><span class="en">2pq</span></td><td>نسبة الأفراد المتخالفة <span class="en">heterozygous (Aa)</span> المتوقعة</td></tr>
+          <tr><td><span class="en">q²</span></td><td>نسبة الأفراد المتماثلة المتنحية <span class="en">homozygous recessive (aa)</span> المتوقعة</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ خلي بالك – افتراضات القانون</div>
+        القانون بيفترض <b>مجتمع كبير وتزاوج عشوائي</b>. وده بالظبط اللي العوامل الأربعة اللي فاتت بتكسره: الحجم الصغير، والخصوبة المختلفة، والهجرة والطفرة، ونظام التزاوج غير العشوائي.
+      </div>
+
+      <div class="exam-box">
+        <div class="exam-title">🎯 في الامتحان</div>
+        سؤال متكرر: <b>The formula expressing genotypic expectations of one progeny in terms of gametic frequencies of the parental gene pool is called…</b> الإجابة: <b>Hardy-Weinberg law</b>.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>P² (AA) + 2pq (Aa) + q² (aa) = 1</strong> — والاسم: Hardy-Weinberg.
+      </div>
+    </div>
+  </div>
+
+</div><!-- end lec2 -->
+
+<div id="revision" class="section">
+  <div class="night-section">
+    <div class="night-title">🔥 ليلة الامتحان في 10 دقايق</div>
+
+    <div class="night-item"><strong>هدف المربي:</strong> سؤالان — إيه أحسن حيوان؟ وإزاي نحسّن المجتمع وراثيًا؟</div>
+    <div class="night-item"><strong>أحسن بقرة حلابة:</strong> أعلى إنتاج لبن + أفضل أرجل وأظلاف ودعامة ضرع + الجمع الأمثل بينهم</div>
+    <div class="night-item"><strong>التحسين بيتم بـ:</strong> genetic principles + animal breeding technology</div>
+    <div class="night-item"><strong>المربي بيحدد اتجاه التغيّر الوراثي في:</strong> breeding operations (قطيع) – breeds (سلالة) – even species (نوع)</div>
+    <div class="night-item"><strong>Def: Animal breeding</strong> = science uses principles of population genetics for improvement of efficiency of livestock production</div>
+
+    <div class="divider"></div>
+
+    <div class="night-item"><strong>Population:</strong> نفس النوع + مكان محدد + breeding group. والأوسع: تكاثر جنسي + قرابة وراثية + حدود جغرافية + inbreeding. والمجتمع <strong>dynamic</strong> (بيتغيّر)</div>
+    <div class="night-item"><strong>Genetics</strong> = Heredity (انتقال الصفات) + Variation (الاختلافات بين أفراد النوع)</div>
+    <div class="night-item"><strong>الفروع الأربعة:</strong> Transmission (الفرد) – Molecular (الخلية) – Population (جين أو جينات قليلة) – Quantitative (جينات كتير = Biometrical = Economic traits)</div>
+    <div class="night-item"><strong>ليه بنحسّن المجتمع مش الفرد؟</strong> بعد التخصيب بيبقى متأخر تحسّن الفرد، واللي بيفضل وينتقل هو تكرار الجينات</div>
+
+    <div class="divider"></div>
+
+    <div class="night-item"><strong>Extension of Mendelian genetics:</strong> توزيع الطُرز الجينية من النسل الواحد + تصنيف الأفراد. وولد منه: Population genetics و Quantitative genetics</div>
+    <div class="night-item"><strong>Gene pool:</strong> مجموع كل الأليلات اللي بتحدد البنية الوراثية للمجتمع. وأهميته: genetic resources + conservation of species &amp; biodiversity</div>
+    <div class="night-item"><strong>البنية الوراثية بتتوصف بـ:</strong> allelic frequencies + genotypic frequencies</div>
+    <div class="night-item"><strong>Trait:</strong> خاصية ملاحَظة (شكل) أو مقيسة (أداء). <strong>Phenotype:</strong> القيمة اللي خدتها الصفة. <strong>Genotype:</strong> التكوين الوراثي، ثابت طول الحياة ومش بيتأثر بالبيئة</div>
+    <div class="night-item"><strong>فخ:</strong> «أحمر» و«100 كجم» مش صفات — دول phenotypes. الصفة هي لون الشعر ووزن الفطام</div>
+    <div class="night-item"><strong>Qualitative:</strong> جين/جينات قليلة – ثابتة – مش متأثرة بالبيئة – مؤشر جيد للـ genotype</div>
+    <div class="night-item"><strong>Quantitative:</strong> جينات كتير – متغيّرة – متأثرة بالبيئة – مؤشر غير موثوق. والمعادلة <strong>P = G + E</strong></div>
+    <div class="night-item"><strong>Biological type:</strong> تشابه الطُرز الجينية للصفات محل الاهتمام — مش تطابق وراثي. أمثلة: heavy draft horses، dual purpose cattle</div>
+
+    <div class="divider"></div>
+
+    <div class="night-item"><strong>الأبقار:</strong> 30 زوج كروموسوم؛ البويضة بتاخد عضو واحد من كل زوج (نوعان فقط)</div>
+    <div class="night-item"><strong>الحساب:</strong> 2² = 4 للأنثى، 2² = 4 للذكر، 4 × 4 = 16 نسل. ولكل الكروموسومات: 2^30 × 2^30 = 1,152,900,000,000,000</div>
+    <div class="night-item"><strong>النتيجة:</strong> No 2 individuals are alike in a population</div>
+    <div class="night-item"><strong>Gene frequency</strong> = Allelic = Gametic array | <strong>Genotype frequency</strong> = Genotypic = Zygotic. ومجموع كل واحد فيهم = 1 أو 100%</div>
+    <div class="night-item"><strong>4 عوامل بتغيّر التكرارات:</strong> Population size (small → greater sampling error) – Fertility &amp; Viability (fitness) – Migration &amp; Mutation – Mating system</div>
+    <div class="night-item"><strong>Random mating:</strong> فرصة متساوية لأي فرد مع أي فرد. وطريقة <strong>checkerboard</strong> بتطلع P² + 2pq + q² = 1</div>
+    <div class="night-item"><strong>Hardy-Weinberg:</strong> P² = AA، 2pq = Aa، q² = aa — بيفترض مجتمع كبير وتزاوج عشوائي</div>
+
+    <div class="divider"></div>
+
+    <div class="night-item"><strong>أرقام متتغيّرش:</strong> 30 زوج – 2² = 4 – 16 – 2^30 × 2^30 = 1,152,900,000,000,000 – P² + 2pq + q² = 1 – P = G + E</div>
+  </div>
+</div>
+
+<div id="mcq" class="section">
+  <div class="mcq-stats">
+    <div class="stat-box total"><div class="stat-num" id="totalCount">0</div><div class="stat-label">Answered</div></div>
+    <div class="stat-box correct"><div class="stat-num" id="correctCount">0</div><div class="stat-label">Correct</div></div>
+    <div class="stat-box wrong"><div class="stat-num" id="wrongCount">0</div><div class="stat-label">Wrong</div></div>
+  </div>
+  <div class="mcq-progress"><div class="mcq-progress-bar" id="progressBar" style="width:0%"></div></div>
+  <div id="mcq-container"></div>
+  <div class="mcq-nav">
+    <button onclick="prevQ()">← Previous</button>
+    <button onclick="nextQ()">Next →</button>
+    <button class="primary" onclick="resetMCQ()">🔄 Restart</button>
+  </div>
+</div>
+
+</div><!-- end .main -->
+
+<footer>
+  صُنع بـ ❤️ لطلاب الطب البيطري | StudyFlow
+</footer>
+
+<script>
+// ===================== NAVIGATION =====================
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+// ===================== TOGGLE =====================
+function toggle(header) {
+  const body = header.nextElementSibling;
+  const icon = header.querySelector('.toggle-icon');
+  body.classList.toggle('open');
+  icon.style.transform = body.classList.contains('open') ? 'rotate(180deg)' : '';
+}
+
+// ===================== MCQ DATA =====================
+const questions = [{"q": "The main purpose of the animal breeder is to:", "o": ["Genetically improve individual animals", "Improve animal populations and future generations", "Increase the number of animals only", "Treat animal diseases"], "a": 1, "e": "The breeder works on populations and future generations, not on single animals."}, {"q": "Which two fundamental questions does the animal breeder start with?", "o": ["What is the best animal? and How are animal populations improved genetically?", "What is the cheapest feed? and How many animals to keep?", "What is the best breed? and When to sell?", "How to treat disease? and How to breed?"], "a": 0, "e": "The two fundamental questions are the best animal and how populations are improved genetically."}, {"q": "The best dairy cattle is the one that:", "o": ["Gives the most milk", "Has the best feet and legs", "Has the best udder support", "All of them"], "a": 3, "e": "The slide answer is 'all of them' - the best animal combines performance in all these traits in an optimal way."}, {"q": "Animal breeding is the science that uses principles of population genetics for:", "o": ["Improvement of efficiency of livestock production", "Diagnosis of animal diseases", "Feed formulation", "Marketing of livestock"], "a": 0, "e": "This is the definition given in the lecture: improvement of efficiency of livestock production."}, {"q": "Breeders determine the direction of genetic change for:", "o": ["Breeding operations", "Breeds", "Even species", "All of them"], "a": 3, "e": "The slide states all three levels: breeding operations, breeds and even species."}, {"q": "Genetic principles refer to:", "o": ["The basics and principles controlling inheritance of traits from parents to offspring", "The equipment used in farms", "The market prices of animals", "The vaccines used in the herd"], "a": 0, "e": "Genetic principles are the basics controlling transmission of traits from parents to offspring."}, {"q": "Animal breeding technology refers to:", "o": ["The tools and techniques the breeder uses in application", "The genetic make-up of the animal", "The number of chromosomes", "The environment of the farm"], "a": 0, "e": "Technology is the applied side - the tools and techniques used to apply the principles."}, {"q": "In animal breeding, the word 'best' animal means:", "o": ["The animal with the single highest value of one trait", "An optimal combination of several traits together", "The heaviest animal in the herd", "The oldest animal in the herd"], "a": 1, "e": "The best animal combines performance in the traits of interest in an optimal way."}, {"q": "Once an individual animal is conceived:", "o": ["Its genotype can still be improved genetically", "It is a bit late to improve it genetically", "Its phenotype is fixed for life", "Its genotype changes with environment"], "a": 1, "e": "The lecture states that once an individual is conceived it is a bit late to improve it genetically."}, {"q": "Which of the following is NOT a level at which breeders determine the direction of genetic change?", "o": ["Breeding operations", "Breeds", "Species", "Feedlot management"], "a": 3, "e": "The three levels are breeding operations, breeds and even species - feedlot management is not one of them."}, {"q": "A population is defined as:", "o": ["A set of individuals of the same species in a defined location forming a breeding group", "Any group of animals kept together", "All animals of different species in a farm", "A single breeding male"], "a": 0, "e": "Population = same species + defined location + breeding group."}, {"q": "A population is NOT just a group of individuals, but:", "o": ["A breeding group", "A feeding group", "A market group", "A vaccination group"], "a": 0, "e": "The slide stresses that a population is a breeding group, not merely a group of individuals."}, {"q": "The broader definition of population includes all of the following EXCEPT:", "o": ["Sexual reproduction", "Relatively close degree of genetic relationship", "Defined geographical boundaries", "Absence of inbreeding"], "a": 3, "e": "The broader definition includes inbreeding, not its absence."}, {"q": "Populations are described as dynamic, which means:", "o": ["They change over time", "They never change", "They contain only one genotype", "They have no boundaries"], "a": 0, "e": "Dynamic = changeable. Individuals are born, die, migrate in and out."}, {"q": "Two groups of the same species kept in two separate locations with no interbreeding represent:", "o": ["One population", "Two populations", "One biological type only", "One genotype"], "a": 1, "e": "A population requires a defined location and a breeding group, so separated non-interbreeding groups are separate populations."}, {"q": "Which condition is essential for a group of animals to be considered a population?", "o": ["They must interbreed as a breeding group", "They must be the same age", "They must be kept indoors", "They must be of the same colour"], "a": 0, "e": "The breeding group condition is what makes a group a population."}, {"q": "Genetics is the science that studies:", "o": ["Heredity and variation", "Nutrition and feeding", "Anatomy and physiology", "Marketing and economics"], "a": 0, "e": "Genetics = study of heredity and variation."}, {"q": "Hereditary means:", "o": ["Transmission of traits from parents to offspring via genetic material", "Differences among individuals of the same species", "The value taken by a trait", "The classification of animals by type"], "a": 0, "e": "Hereditary is the transmission of traits via genetic material."}, {"q": "Variation (genetic variation) means:", "o": ["The differences among individuals of the same species", "The transmission of traits", "The genetic make-up of one animal", "The number of chromosomes"], "a": 0, "e": "Variation refers to differences among individuals of the same species."}, {"q": "Transmission genetics (classical genetics) focuses on:", "o": ["The individual", "The cell", "The population", "The species"], "a": 0, "e": "Classical/transmission genetics focuses on the individual."}, {"q": "Molecular genetics focuses on:", "o": ["The cell", "The individual", "The population", "The breed"], "a": 0, "e": "Molecular genetics focuses on the cell and the molecular nature of heredity."}, {"q": "Population genetics studies heredity in groups of individuals for traits determined by:", "o": ["One or only a few genes", "Many genes", "The environment only", "The management only"], "a": 0, "e": "Population genetics = traits determined by one or a few genes (qualitative traits)."}, {"q": "Quantitative genetics studies heredity in groups of individuals for traits determined by:", "o": ["Many genes", "One gene only", "No genes", "Only the environment"], "a": 0, "e": "Quantitative genetics = traits determined by many genes."}, {"q": "Quantitative genetics is also called:", "o": ["Biometrical genetics or economic traits", "Classical genetics", "Molecular genetics", "Transmission genetics"], "a": 0, "e": "The slide states quantitative genetics is called biometric genetics = economic traits."}, {"q": "How genes are passed from one individual to another is concerned with:", "o": ["Classical (transmission) genetics", "Molecular genetics", "Quantitative genetics", "Population genetics"], "a": 0, "e": "Passing genes between individuals is transmission/classical genetics."}, {"q": "How genetic information is encoded within DNA is concerned with:", "o": ["Molecular genetics", "Classical genetics", "Quantitative genetics", "Population genetics"], "a": 0, "e": "DNA encoding and cellular translation belong to molecular genetics."}, {"q": "Animal breeding targets the population rather than the individual because:", "o": ["An individual cannot be genetically improved after conception", "Individuals live longer than populations", "Populations are easier to feed", "Individuals have no genotype"], "a": 0, "e": "After conception the genotype is fixed, so improvement must target populations and future generations."}, {"q": "The main purpose of the animal breeder is NOT to:", "o": ["Genetically improve individual animals", "Improve future generations of animals", "Improve animal populations", "Change gene frequencies"], "a": 0, "e": "The lecture explicitly says the main purpose is not to genetically improve individual animals."}, {"q": "Improving future generations of animals requires:", "o": ["Improving animal populations", "Improving one outstanding animal", "Changing the feed only", "Changing the housing only"], "a": 0, "e": "To improve future generations you must improve the population."}, {"q": "Why are gene frequencies more important than the performance of a single animal?", "o": ["Because genes persist and are transmitted across generations", "Because performance cannot be measured", "Because genes change with feeding", "Because populations never change"], "a": 0, "e": "Gene frequencies are what is transmitted to the next generation."}, {"q": "The extension of Mendelian genetics is concerned with:", "o": ["Distribution of genotypes resulting from single progenies and classification of individuals", "Only single matings", "Only molecular mechanisms", "Only mutation rates"], "a": 0, "e": "The two concerns are distribution of genotypes from single progenies and classification of individuals."}, {"q": "The new concept connected with genetic properties of populations gave rise to:", "o": ["Population genetics", "Molecular genetics", "Transmission genetics", "Cytogenetics"], "a": 0, "e": "Genetic properties of populations led to population genetics."}, {"q": "The new concept connected with inheritance of measurements (degree) gave rise to:", "o": ["Quantitative genetics", "Population genetics", "Classical genetics", "Molecular genetics"], "a": 0, "e": "Inheritance of measurements led to quantitative (biometrical) genetics."}, {"q": "Which pair correctly matches the concept with the traits it covers?", "o": ["Population genetics - one or few genes; Quantitative genetics - many genes", "Population genetics - many genes; Quantitative genetics - one gene", "Both cover only one gene", "Both cover only many genes"], "a": 0, "e": "Population genetics covers one/few genes, quantitative covers many genes."}, {"q": "Gene pool is:", "o": ["The total of all alleles that determine population genetic structure", "The total number of animals in a farm", "The number of breeds in a country", "The phenotype of the best animal"], "a": 0, "e": "Gene pool = total of all alleles determining the genetic structure of the population."}, {"q": "Understanding the genetic structure of a population is a key to understand:", "o": ["The importance of genetic resources and of genes for conservation of species and biodiversity", "The market price of animals", "The feeding cost", "The vaccination schedule"], "a": 0, "e": "The slide lists genetic resources and conservation of species and biodiversity."}, {"q": "The genetic structure of a population is described by calculating:", "o": ["Allelic frequencies and genotypic frequencies", "Body weight and milk yield", "Number of males and females", "Age at first calving"], "a": 0, "e": "Genetic structure is described by allelic and genotypic frequencies."}, {"q": "The gene pool can also be described as:", "o": ["The set of genetic information carried by all members of a population", "The genotype of the best individual", "The number of chromosomes in one cell", "The phenotype of the population"], "a": 0, "e": "Gene pool = set of genetic information carried by all members of the population."}, {"q": "Which of the following best describes the relationship between gene pool and genetic structure?", "o": ["Genetic structure (gene pool) is described by allelic and genotypic frequencies", "Gene pool is unrelated to genetic structure", "Genetic structure is the same as phenotype", "Gene pool is measured by body weight"], "a": 0, "e": "The slide states genetic structure (i.e. gene pool) is described by allelic and genotypic frequencies."}, {"q": "An observable or measurable characteristic of an individual is called:", "o": ["Trait", "Phenotype", "Genotype", "Gene pool"], "a": 0, "e": "That is the definition of a trait."}, {"q": "Coat colour, size and muscling are examples of:", "o": ["Observable traits", "Measurable traits", "Genotypes", "Gene pools"], "a": 0, "e": "These describe appearance, so they are observable traits."}, {"q": "Weaning weight, lactation yield and growth rate are examples of:", "o": ["Measurable traits", "Observable traits", "Biological types", "Qualitative traits"], "a": 0, "e": "These describe performance, so they are measurable traits."}, {"q": "'Red coat colour' and '100 kg weaning weight' are:", "o": ["Phenotypes", "Traits", "Genotypes", "Gene pools"], "a": 0, "e": "They are the values taken by the traits, so they are phenotypes, not traits."}, {"q": "Which of the following remains constant throughout life and is not changed by environmental factors?", "o": ["Genotype", "Phenotype", "Performance", "Trait value"], "a": 0, "e": "The genotype is a fixed characteristic, constant throughout life."}, {"q": "Staple length is a useful trait for:", "o": ["Wool sheep", "Dairy cattle", "Poultry", "Horses used for draft"], "a": 0, "e": "Staple length is a wool fibre measure, useful in wool-producing sheep only."}, {"q": "We use 'performance' instead of 'phenotype' for:", "o": ["Measured traits", "Observed traits", "Genotypes", "Breeding groups"], "a": 0, "e": "For measured traits we say performance rather than phenotype."}, {"q": "Qualitative traits are:", "o": ["Unchanged throughout life and not affected by environment", "Changed continually and strongly affected by environment", "Determined by many genes only", "Reliable only when environment changes"], "a": 0, "e": "Qualitative traits are stable and unaffected by the environment, so they are good indicators of genotype."}, {"q": "Quantitative traits are characterised by:", "o": ["Phenotype changing continually, environment affecting expression, and phenotype not a reliable indicator of genotype", "Being fixed for life and unaffected by environment", "Being determined by one gene only", "Having no phenotypic variation"], "a": 0, "e": "All three statements describe quantitative traits."}, {"q": "In the equation P = G + E for milk yield, P represents:", "o": ["The phenotypic milk yield of the cow", "The genetic merit only", "The environmental effect only", "The number of genes involved"], "a": 0, "e": "P is the observed phenotypic value of milk yield."}, {"q": "In the equation P = G + E, E represents:", "o": ["The effects of the cow's management and environment", "The effect of genes", "The phenotype", "The gene frequency"], "a": 0, "e": "E is the environmental and management effect."}, {"q": "Two cows have the same genotype but different milk yield. The difference is due to:", "o": ["E (environment and management)", "G (genes)", "P only", "The gene pool"], "a": 0, "e": "Same genotype means the difference comes from the environment component E."}, {"q": "Which statement about qualitative traits is correct?", "o": ["They are a good indicator of genotype", "They are a poor indicator of genotype", "They change continually during life", "They are strongly affected by the environment"], "a": 0, "e": "Because they are stable and unaffected by environment, they are good indicators of genotype."}, {"q": "Which of these is a quantitative trait?", "o": ["Lactation yield", "Coat colour", "Horned or polled", "Shell colour"], "a": 0, "e": "Lactation yield is a measured performance trait determined by many genes."}, {"q": "Animals with similar genotypes for traits of interest are said to be of the same:", "o": ["Biological type", "Population size", "Gene pool", "Phenotype"], "a": 0, "e": "That is the definition of biological type."}, {"q": "Heavy draft horses and dual-purpose cattle are examples of:", "o": ["Biological types", "Traits", "Phenotypes", "Gene pools"], "a": 0, "e": "The slide gives these as examples of biological types."}, {"q": "Animals of the same biological type are:", "o": ["More alike than animals of a different biological type, but not genetically identical", "Genetically identical", "Identical in every gene", "The same individual"], "a": 0, "e": "Same biological type means more alike, not genetically identical."}, {"q": "Cattle have how many pairs of chromosomes?", "o": ["30 pairs", "23 pairs", "16 pairs", "46 pairs"], "a": 0, "e": "The slide states cattle have 30 pairs of chromosomes."}, {"q": "When an ovum is formed, for a particular chromosome it receives:", "o": ["One of the two members of the chromosome pair", "Both members of the pair", "A random number of copies", "No chromosome at all"], "a": 0, "e": "The ovum receives one of the two members of each chromosome pair."}, {"q": "For one particular chromosome, how many different kinds of ova are possible?", "o": ["Two", "Four", "Sixteen", "Thirty"], "a": 0, "e": "Only two different kinds of ova are possible for that particular chromosome."}, {"q": "If we take two pairs of chromosomes, the possibilities of the female are:", "o": ["2 squared = 4", "2 = 2", "4 squared = 16", "30 squared"], "a": 0, "e": "For two pairs the possibilities of the female are 2 squared = 4."}, {"q": "The number of possible genetically different offspring from two pairs of chromosomes is:", "o": ["4 x 4 = 16", "2 x 2 = 4", "30 x 30 = 900", "16 x 16 = 256"], "a": 0, "e": "4 possibilities from the female x 4 from the male = 16 different offspring."}, {"q": "The total possible chromosome combinations in cattle is:", "o": ["2^30 x 2^30 = 1,152,900,000,000,000", "2^30 = 1,073,741,824", "30 x 30 = 900", "2^16 = 65,536"], "a": 0, "e": "The slide gives 2^30 x 2^30 = 1,152,900,000,000,000 combinations, each unique."}, {"q": "Which statement is a direct conclusion of the chromosome combination calculation?", "o": ["No two individuals are alike in a population", "All individuals have identical genotypes", "Chromosome number differs between animals", "Environment determines the genotype"], "a": 0, "e": "Because each combination is unique, no two individuals are alike."}, {"q": "The genetic uniqueness of each animal results mainly from:", "o": ["The random assortment of one of two members of each chromosome pair into gametes", "The feed the animal receives", "The age of the parents", "The colour of the coat"], "a": 0, "e": "Unique combinations arise from which member of each pair enters each gamete."}, {"q": "Gene (allelic) frequency refers to:", "o": ["The proportion or percentage of all genes at a specific locus represented by a particular allele", "The number of individuals carrying a specific genotype", "The ratio between dominant and recessive traits", "The percentage of heterozygous individuals"], "a": 0, "e": "Gene frequency is the proportion of all alleles at a locus represented by a particular allele."}, {"q": "Genotype (genotypic) frequency describes:", "o": ["The proportion or percentage of a particular genotype in the population", "The number of alleles in a gene pool", "The dominance of one allele over another", "The mutation rate in the population"], "a": 0, "e": "Genotype frequency is the proportion of a particular genotype in the population."}, {"q": "The frequencies of all alleles at any one locus must add up to:", "o": ["Unity or 100%", "50%", "More than 100%", "Zero"], "a": 0, "e": "Allelic frequencies at a locus must add up to unity or 100%."}, {"q": "The sum of all genotype frequencies in a population is always:", "o": ["Equal to 1 or 100%", "Less than 100%", "Greater than 1", "Equal to the number of animals"], "a": 0, "e": "All genotype frequencies together add up to unity or 100%."}, {"q": "The term 'zygotic frequency' is equivalent to:", "o": ["Genotype frequency", "Gene frequency", "Allele frequency", "Mutation rate"], "a": 0, "e": "Zygotic frequency is another name for genotype (genotypic) frequency."}, {"q": "The term 'gametic array' is equivalent to:", "o": ["Gene (allelic) frequency", "Genotype frequency", "Phenotypic frequency", "Mutation rate"], "a": 0, "e": "Gametic array is another name for gene (allelic) frequency."}, {"q": "Which two measures are used to describe the genetic structure of a population?", "o": ["Gene frequency and genotype frequency", "Body weight and milk yield", "Fertility and viability", "Migration and mutation"], "a": 0, "e": "Populations are described by gene frequency and genotype frequency."}, {"q": "If the frequency of allele A is 0.7 and of allele a is 0.3, the sum is:", "o": ["1", "0.7", "0.3", "0.21"], "a": 0, "e": "Allelic frequencies must add to unity: 0.7 + 0.3 = 1."}, {"q": "Gene frequency describes the genetic constitution of:", "o": ["A group of individuals", "A single cell only", "A single gene only", "The environment"], "a": 0, "e": "Gene frequency describes the genetic constitution of a group of individuals."}, {"q": "Which is TRUE about genotype frequencies?", "o": ["They describe the proportion of a particular genotype in the population", "They describe the proportion of alleles at a locus", "They always equal 50%", "They cannot be calculated"], "a": 0, "e": "Genotype frequency is the proportion of a particular genotype in the population."}, {"q": "Genes passed from one generation to the next are:", "o": ["Just a sample of the genes in the parent generation", "A complete copy of all parent genes", "Identical in every generation", "Independent of the parents"], "a": 0, "e": "The genes transmitted are only a sample of the parental genes, which is why sampling variation occurs."}, {"q": "Gene frequencies are subject to sampling variation between successive generations because:", "o": ["Only a sample of parental genes is transmitted", "All genes are transmitted equally", "Populations never change", "Genotypes are fixed"], "a": 0, "e": "Because transmission is a sampling process, frequencies vary between generations."}, {"q": "In a small population with few parents, the sampling error is:", "o": ["Greater", "Smaller", "Absent", "Equal to zero"], "a": 0, "e": "A small number of parents gives a greater sampling error."}, {"q": "A 'large population' is defined in the lecture as one in which the number of adults is:", "o": ["Hundreds rather than tens", "Tens rather than hundreds", "Less than ten", "Exactly thirty"], "a": 0, "e": "The lecture defines a large population as hundreds of adults rather than tens."}, {"q": "Fertility and viability are called:", "o": ["Fitness traits", "Qualitative traits", "Observable traits", "Economic traits only"], "a": 0, "e": "Fertility and viability are referred to as fitness traits."}, {"q": "Different genotypes among parents may change gene frequency in the next generation because:", "o": ["They may have different fertilities and contribute unequally", "They all contribute equally", "Fertility is not heritable", "Gene frequency cannot change"], "a": 0, "e": "Unequal fertility means unequal contribution of genes to the next generation."}, {"q": "Different survival rates among genotypes of newly formed zygotes is a form of:", "o": ["Selection", "Mutation", "Migration", "Random mating"], "a": 0, "e": "Differential survival is selection."}, {"q": "Gene frequencies in a population may be changed by:", "o": ["Immigration of individuals from another population and by gene mutation", "Feeding and watering only", "Age of the animals only", "Coat colour only"], "a": 0, "e": "Migration (immigration) and mutation both change gene frequencies."}, {"q": "Genotype frequencies in the offspring generation are influenced by:", "o": ["The genotypes of the pairs that mate in the parent generation", "The colour of the barn", "The number of chromosomes only", "The market price"], "a": 0, "e": "Mating pairs determine the union of gametes and hence offspring genotype frequencies."}, {"q": "Which of the following is NOT one of the four factors that change gene frequencies?", "o": ["Population size", "Fertility and viability", "Migration and mutation", "Coat colour pattern"], "a": 3, "e": "The four factors are population size, fertility and viability, migration and mutation, and mating system."}, {"q": "Random mating means:", "o": ["Any individual has an equal chance of mating with any other individual in the same population", "Only the best males mate", "Mating occurs between relatives only", "Mating occurs at random times of day"], "a": 0, "e": "Random mating gives every individual an equal chance of mating with any other in the population."}, {"q": "The checkerboard method is used to:", "o": ["Produce all possible chance combinations of gametes", "Measure body weight", "Count the number of animals", "Determine feed requirements"], "a": 0, "e": "The checkerboard produces all possible combinations of the gametes."}, {"q": "If P is the percentage of A alleles and q the percentage of a alleles, then P.A x P.A gives:", "o": ["P squared (AA)", "Pq (Aa)", "q squared (aa)", "2pq (Aa)"], "a": 0, "e": "The union of two P.A gametes gives P squared homozygous dominant AA."}, {"q": "In the checkerboard, P.A x q.a gives:", "o": ["Pq heterozygous Aa", "P squared AA", "q squared aa", "P + q"], "a": 0, "e": "A P.A gamete with a q.a gamete gives the heterozygote Aa with frequency Pq."}, {"q": "In the checkerboard, q.a x q.a gives:", "o": ["q squared homozygous recessive aa", "P squared AA", "2pq Aa", "Pq AA"], "a": 0, "e": "Two q.a gametes give q squared homozygous recessive aa."}, {"q": "All of the genotypic fractions from the checkerboard must add to:", "o": ["Unity (1 or 100%)", "50%", "2", "The number of parents"], "a": 0, "e": "All genotypic fractions add up to unity or 100%."}, {"q": "The expression P squared + 2pq + q squared equals:", "o": ["1 or 100%", "P + q only", "2pq", "The number of alleles"], "a": 0, "e": "The three genotypic fractions sum to unity."}, {"q": "Which term represents the expected fraction of heterozygous individuals in the next generation?", "o": ["2pq", "P squared", "q squared", "P + q"], "a": 0, "e": "2pq is the expected fraction of heterozygotes Aa."}, {"q": "The formula expressing genotypic expectations of one progeny in terms of gametic frequencies of the parental gene pool is called:", "o": ["The Hardy-Weinberg law", "The Mendelian law", "The law of segregation", "The law of independent assortment"], "a": 0, "e": "That is the definition of the Hardy-Weinberg law given in the lecture."}, {"q": "In the Hardy-Weinberg law, P squared represents the fraction expected to be:", "o": ["Homozygous dominant (AA)", "Heterozygous (Aa)", "Homozygous recessive (aa)", "Mutant"], "a": 0, "e": "P squared is the expected fraction of homozygous dominant AA."}, {"q": "In the Hardy-Weinberg law, q squared represents the fraction expected to be:", "o": ["Homozygous recessive (aa)", "Homozygous dominant (AA)", "Heterozygous (Aa)", "Wild type"], "a": 0, "e": "q squared is the expected fraction of homozygous recessive aa."}, {"q": "The Hardy-Weinberg law assumes:", "o": ["A large population with random mating", "A small population with inbreeding", "Strong selection and mutation", "Frequent migration"], "a": 0, "e": "The law assumes a large population and random mating; the four factors break these assumptions."}, {"q": "If allele frequencies in a population are P = 0.6 and q = 0.4, the expected frequency of heterozygotes (2pq) is:", "o": ["0.48", "0.36", "0.16", "0.24"], "a": 0, "e": "2pq = 2 x 0.6 x 0.4 = 0.48."}, {"q": "Using P = 0.6 and q = 0.4, the expected frequency of homozygous recessive (q squared) is:", "o": ["0.16", "0.36", "0.48", "0.24"], "a": 0, "e": "q squared = 0.4 x 0.4 = 0.16."}, {"q": "The Hardy-Weinberg law links genotypic expectations to:", "o": ["Allelic (gametic) frequencies in the parental gene pool", "The number of animals in the herd", "Feed conversion ratio", "Body weight at weaning"], "a": 0, "e": "It expresses genotypic expectations in terms of parental allelic frequencies."}, {"q": "Which statement about the Hardy-Weinberg law is correct?", "o": ["It predicts genotype frequencies of one progeny from parental allelic frequencies", "It predicts the phenotype of a single animal", "It describes mutation rates directly", "It replaces the concept of gene frequency"], "a": 0, "e": "It predicts genotypic expectations for one progeny generation from allelic frequencies."}];
+
+// ===================== MCQ STATE =====================
+let current = 0;
+let answered = 0;
+let correct = 0;
+let wrong = 0;
+const answerState = {};
+
+function renderQuestion(index) {
+  const q = questions[index];
+  const state = answerState[index];
+  const container = document.getElementById('mcq-container');
+  
+  let optionsHTML = q.o.map((opt, i) => {
+    let cls = 'option-btn';
+    if (state !== undefined) {
+      if (i === q.a) cls += ' correct-ans';
+      else if (i === state && state !== q.a) cls += ' wrong-ans';
+    }
+    return `<button class="${cls}" onclick="checkAnswer(${index}, ${i})" ${state !== undefined ? 'disabled' : ''}><span class="opt-letter">${String.fromCharCode(65+i)}</span>${opt}</button>`;
+  }).join('');
+  
+  let feedbackHTML = '';
+  if (state !== undefined) {
+    const isCorrect = state === q.a;
+    feedbackHTML = `<div class="feedback ${isCorrect ? 'correct' : 'wrong'} show">
+      <div class="feedback-icon">${isCorrect ? '✅ Correct!' : '❌ Wrong!'}</div>
+      <div>${q.e}</div>
+    </div>`;
+  }
+  
+  container.innerHTML = `<div class="question-card">
+    <div class="question-num">QUESTION ${index+1} / ${questions.length}</div>
+    <div class="question-text">${q.q}</div>
+    <div class="options">${optionsHTML}</div>
+    ${feedbackHTML}
+  </div>`;
+  
+  // update progress
+  document.getElementById('progressBar').style.width = (answered / questions.length * 100) + '%';
+  document.getElementById('totalCount').textContent = answered;
+  document.getElementById('correctCount').textContent = correct;
+  document.getElementById('wrongCount').textContent = wrong;
+}
+
+function checkAnswer(qIndex, optIndex) {
+  if (answerState[qIndex] !== undefined) return;
+  answerState[qIndex] = optIndex;
+  answered++;
+  if (optIndex === questions[qIndex].a) correct++;
+  else wrong++;
+  renderQuestion(qIndex);
+}
+
+function nextQ() {
+  if (current < questions.length - 1) { current++; renderQuestion(current); }
+}
+function prevQ() {
+  if (current > 0) { current--; renderQuestion(current); }
+}
+function resetMCQ() {
+  current = 0; answered = 0; correct = 0; wrong = 0;
+  for (let k in answerState) delete answerState[k];
+  renderQuestion(0);
+}
+
+// Init MCQ
+document.getElementById('mcq').addEventListener('click', function(e) {
+  if (this.classList.contains('active') && !document.querySelector('#mcq-container .question-card')) {
+    renderQuestion(0);
+  }
+});
+
+// Also init when tab clicked
+document.querySelector('[onclick="showSection(\'mcq\')"]').addEventListener('click', function() {
+  setTimeout(() => { if (!document.querySelector('#mcq-container .question-card')) renderQuestion(0); }, 50);
+});
+
+renderQuestion(0);
+</script>
+
+
+</body></html>

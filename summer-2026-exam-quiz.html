@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=390, initial-scale=1">
+<title>كويز امتحان Animal Production — صيف ٢٠٢٦</title><style>
+html, body, #root { margin: 0; min-height: 100%; }
+body { background: var(--ds-page); }
+.file-nav { display: flex; flex-wrap: wrap; gap: 20px; border-bottom: 1px solid var(--ds-hairline); }
+.file-nav a { padding: 10px 0; color: var(--ds-ink-2); text-decoration: none; }
+.file-nav a[aria-current="page"] { color: var(--ds-ink); box-shadow: inset 0 -1px 0 var(--ds-ink); }
+@media (max-width: 600px) { .file-nav a { display: inline-flex; align-items: center; min-height: 44px; } }
+
+/* ===== pr-* ===== */
+.pr-gloss { margin: 4px 0 10px; }
+.pr-glossbtn { font: inherit; font-size: 13.5px; padding: 9px 12px; min-height: 40px; border-radius: 8px; border: 1px solid var(--ds-hairline); background: transparent; color: var(--ds-ink-2); cursor: pointer; }
+.pr-glosslist { margin-top: 8px; border: 1px solid var(--ds-hairline); border-radius: 10px; padding: 6px 10px; }
+.pr-glossrow { display: flex; flex-direction: column; gap: 2px; padding: 7px 0; border-bottom: 1px solid var(--ds-hairline); font-size: 13.5px; }
+.pr-glossrow:last-child { border-bottom: 0; }
+.pr-glossrow span[dir="ltr"] { font-family: ui-monospace, Menlo, Consolas, monospace; color: #79c0ff; }
+.pr-block { margin: 18px 0 6px; }
+.pr-block h3, .pr-quiz h3 { font-size: 16px; margin: 0 0 10px; color: #1a1a1a; }
+.pr-cards { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 560px) { .pr-cards { grid-template-columns: 1fr 1fr; } }
+.pr-card { border: 1px solid var(--ds-hairline); border-radius: 10px; padding: 10px 12px; }
+.pr-cv { color: #8a5a00; font-size: 16px; font-weight: 700; line-height: 1.5; }
+.pr-cl { font-size: 13.5px; margin-top: 2px; color: #1a1a1a; }
+.pr-cs { font-size: 11.5px; color: #5a6572; margin-top: 4px; }
+.pr-defcard { border: 1px solid var(--ds-hairline); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+.pr-term { font-family: ui-monospace, Menlo, Consolas, monospace; color: #1f4e79; font-size: 14px; }
+.pr-dtext { font-size: 13.5px; margin-top: 4px; color: #1a1a1a; }
+.pr-quiz { margin: 20px 0 8px; }
+.pr-qhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.pr-modes { display: flex; gap: 6px; }
+.pr-modes button { font: inherit; font-size: 13px; padding: 7px 10px; min-height: 38px; border-radius: 8px; border: 1px solid var(--ds-hairline); background: transparent; color: var(--ds-ink-2); cursor: pointer; }
+.pr-modes button[aria-pressed="true"] { border-color: var(--ds-ink); color: var(--ds-ink); font-weight: 600; }
+.pr-note { font-size: 12.5px; color: var(--ds-ink-2); margin: 6px 0 10px; }
+.pr-score { display: flex; gap: 14px; font-size: 12.5px; color: var(--ds-ink-2); margin-bottom: 10px; flex-wrap: wrap; }
+.pr-score .ok { color: #2f9e44; }
+.pr-score .bad { color: #e03131; }
+.pr-q { border: 1px solid var(--ds-hairline); border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+.pr-q.is-neg { border-color: #f0b429; box-shadow: inset 3px 0 0 #f0b429; }
+.pr-qtop { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--ds-ink-2); }
+.pr-qn { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; border-radius: 999px; background: var(--ds-hairline); font-size: 11px; }
+.pr-qt { border: 1px solid var(--ds-hairline); border-radius: 999px; padding: 1px 8px; }
+.pr-neg { background: #f0b429; color: #1a1a1a; border-radius: 999px; padding: 1px 8px; font-weight: 700; }
+.pr-qen { font-size: 14.5px; line-height: 1.5; margin: 8px 0; font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--ds-ink); }
+.pr-tr { margin-bottom: 8px; }
+.pr-trbtn { font: inherit; font-size: 12px; padding: 5px 9px; min-height: 32px; border-radius: 999px; border: 1px dashed var(--ds-hairline); background: transparent; color: var(--ds-ink-2); cursor: pointer; }
+.pr-trar { margin-top: 8px; font-size: 13.5px; border-right: 2px solid var(--ds-hairline); padding-right: 10px; }
+.pr-tropts { margin: 6px 0 0; padding-inline-start: 18px; font-size: 13px; }
+.pr-opts { display: grid; gap: 7px; }
+.pr-opt { display: flex; gap: 9px; align-items: flex-start; text-align: right; font: inherit; font-size: 13.5px; padding: 9px 11px; min-height: 44px; border-radius: 9px; border: 1px solid var(--ds-hairline); background: transparent; color: var(--ds-ink); cursor: pointer; }
+.pr-opt b { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--ds-ink-2); }
+.pr-opt span { font-family: ui-monospace, Menlo, Consolas, monospace; }
+.pr-opt.picked { border-color: var(--ds-ink); }
+.pr-opt.good { border-color: #2f9e44; background: rgba(47,158,68,.12); }
+.pr-opt.bad { border-color: #e03131; background: rgba(224,49,49,.12); }
+.pr-def textarea { width: 100%; font: inherit; font-size: 13.5px; padding: 9px; border-radius: 9px; border: 1px solid var(--ds-hairline); background: transparent; color: var(--ds-ink); }
+.pr-model { margin-top: 8px; font-size: 13.5px; }
+.pr-model span { font-family: ui-monospace, Menlo, Consolas, monospace; color: #2f9e44; }
+.pr-selfcheck { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: 12.5px; }
+.pr-selfcheck button { font: inherit; font-size: 12.5px; padding: 6px 12px; min-height: 34px; border-radius: 8px; border: 1px solid var(--ds-hairline); background: transparent; color: var(--ds-ink); cursor: pointer; }
+.pr-selfcheck button[aria-pressed="true"] { border-color: var(--ds-ink); font-weight: 700; }
+.pr-src { margin-top: 10px; border-top: 1px dashed var(--ds-hairline); padding-top: 8px; font-size: 12.5px; color: var(--ds-ink-2); }
+.pr-note2 { margin-bottom: 5px; }
+.pr-srcline span { color: var(--ds-ink); }
+.pr-submit, .pr-restart { font: inherit; font-size: 14px; padding: 11px 16px; min-height: 44px; border-radius: 10px; border: 1px solid var(--ds-ink); background: var(--ds-ink); color: var(--ds-page); cursor: pointer; margin: 8px 0; }
+.pr-restart { background: transparent; color: var(--ds-ink); }
+.pr-result { border: 1px solid var(--ds-hairline); border-radius: 10px; padding: 12px; font-size: 13.5px; }
+.pr-wronglist { padding-inline-start: 18px; }
+.pr-wronglist li { margin: 8px 0; }
+
+/* ===== بلوك «إزاي تتحل» ===== */
+.pr-solve { border: 1px solid #f0b42955; background: rgba(240,180,41,.06); border-radius: 12px; padding: 12px; margin: -4px 0 16px; color: #e6edf3; }
+.pr-solhead { font-weight: 800; font-size: 14px; color: #f0b429; margin-bottom: 8px; }
+.pr-diff { font-size: 13.5px; line-height: 1.75; margin-bottom: 10px; }
+.pr-sq { border: 1px solid #30363d; border-radius: 10px; padding: 10px; background: #0d1117; color: #e6edf3; }
+.pr-sqen { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13.5px; line-height: 1.5; }
+.pr-sqar { font-size: 12.5px; color: #8d9bad; margin-top: 4px; }
+.pr-optsl { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.pr-optsl li { border: 1px solid #30363d; border-radius: 8px; padding: 7px 9px; font-size: 13px; color: #e6edf3; }
+.pr-optsl li.ok { border-color: #2f9e44; background: rgba(47,158,68,.08); }
+.pr-ol { font-family: ui-monospace, Menlo, Consolas, monospace; display: block; }
+.pr-why { display: block; font-size: 12px; color: #8d9bad; margin-top: 3px; }
+.pr-optsl li.ok .pr-why { color: #1f7a33; }
+.pr-reword { margin-top: 10px; font-size: 13px; line-height: 1.7; }
+
+/* ===== مراجعة فصول د.أنور ===== */
+.rv-nav{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;border-bottom:1px solid #24344a;position:sticky;top:0;background:#0b1220;z-index:5}
+.rv-nav button{flex:0 0 auto;border:1px solid #2b3f5c;background:#111c2e;color:#cfe0f5;border-radius:9px;padding:6px 10px;font-size:13px;font-family:inherit}
+.rv-nav button[aria-pressed="true"]{background:#1d4ed8;border-color:#3b82f6;color:#fff;font-weight:700}
+.rv-hero,.rv-brain,.rv-ch{padding:12px 12px 24px}
+.rv-hero h2,.rv-brain h2,.rv-ch h2{font-size:18px;color:#ffd98a;margin:6px 0 10px}
+.rv-hero ol{margin:0;padding-inline-start:20px}
+.rv-hero li{font-size:14px;line-height:2;color:#dbe7f5;margin-bottom:8px}
+.rv-note{font-size:12.5px;color:#93a1b3;line-height:1.9;margin:0 0 12px}
+.rv-bpt{display:flex;gap:9px;align-items:flex-start;background:#111c2e;border:1px solid #24344a;border-radius:11px;padding:9px 10px;margin-bottom:8px}
+.rv-bn{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#1d4ed8;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
+.rv-bt{font-size:13.5px;line-height:1.95;color:#e6eefb}
+.rv-bx{font-size:11.5px;color:#8fb4e0;margin-top:4px;direction:ltr;text-align:right}
+.rv-chhead{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.rv-chnum{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:#1d4ed8;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:16px}
+.rv-chhead h2{font-size:17px;margin:0;color:#ffd98a}
+.rv-chsub{font-size:11.5px;color:#8fb4e0;margin:3px 0 0}
+.rv-sec{margin:16px 0 6px}
+.rv-sec h3{font-size:14px;color:#7dd3fc;margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid #1e2c42}
+.rv-pt{background:#0f1a2b;border:1px solid #1e2c42;border-radius:10px;padding:8px 10px;margin-bottom:7px}
+.rv-pt.hot{border-color:#3b5b8c;background:#101f34}
+.rv-pttop{display:flex;gap:6px;align-items:center;margin-bottom:5px;flex-wrap:wrap}
+.rv-tag{font-size:10.5px;border-radius:6px;padding:1px 6px;border:1px solid;line-height:1.7}
+.rv-tag.mcq{color:#7dd3fc;border-color:#2b5b7d;background:#0c2333}
+.rv-tag.fill{color:#fbbf24;border-color:#7a5a17;background:#2a210c}
+.rv-tag.def{color:#a7f3d0;border-color:#1f6b52;background:#0c2a22}
+.rv-hot{font-size:10px;color:#fca5a5;border:1px solid #7f1d1d;background:#2a0f12;border-radius:6px;padding:1px 6px}
+.rv-ptt{font-size:13.5px;line-height:1.95;color:#e6eefb}
+.rv-ptq{margin-top:6px;font-size:11.5px;line-height:1.8;color:#9fc0e8;background:#0a1524;border-inline-start:3px solid #1d4ed8;border-radius:6px;padding:5px 8px;text-align:left}
+.rv-nums{margin:0;padding-inline-start:18px}
+.rv-nums li{font-size:13px;line-height:1.95;color:#f0d9a8;margin-bottom:5px}
+.rv-confs{display:flex;flex-direction:column;gap:8px}
+.rv-conf{background:#111c2e;border:1px solid #24344a;border-radius:11px;padding:9px 10px}
+.rv-confpair{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:#93c5fd;margin-bottom:5px}
+.rv-confpair b{color:#64748b;font-size:10.5px;font-weight:400}
+.rv-confd{font-size:13px;line-height:1.95;color:#e6eefb}
+
+body{margin:0;background:#0b1220;color:#e6eefb;font-family:-apple-system,"SF Arabic","Segoe UI",Tahoma,sans-serif}
+.wrap{max-width:390px;margin:0 auto;padding-bottom:30px}
+.hd{padding:14px 12px 6px}
+.hd h1{font-size:19px;margin:0 0 4px;color:#ffd98a}
+.hd p{font-size:12px;color:#93a1b3;margin:0}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;border-bottom:1px solid #24344a;position:sticky;top:0;background:#0b1220;z-index:5}
+.nav button{flex:0 0 auto;border:1px solid #2b3f5c;background:#111c2e;color:#cfe0f5;border-radius:9px;padding:6px 10px;font-size:13px;font-family:inherit}
+.nav button[aria-pressed="true"]{background:#1d4ed8;border-color:#3b82f6;color:#fff;font-weight:700}
+.ft{padding:14px 12px;font-size:11px;color:#5b7089;line-height:1.9}
+.ex-head{padding:12px 12px 0}
+.ex-head h2{font-size:17px;color:#ffd98a;margin:0 0 8px}
+.ex-modes{display:flex;gap:8px;margin-bottom:8px}
+.ex-modes button{flex:1;border:1px solid #2b3f5c;background:#111c2e;color:#cfe0f5;border-radius:9px;padding:8px;font-family:inherit;font-size:13px}
+.ex-modes button[aria-pressed="true"]{background:#1d4ed8;border-color:#3b82f6;color:#fff;font-weight:700}
+.ex-status{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:#9fc0e8;padding:6px 0}
+.ex-list{padding:8px 12px}
+.ex-q{background:#0f1a2b;border:1px solid #1e2c42;border-radius:11px;padding:10px;margin-bottom:10px}
+.ex-q.is-neg{border-color:#7f1d1d}
+.ex-qtop{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.ex-n{width:22px;height:22px;border-radius:50%;background:#1d4ed8;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.ex-meta{font-size:10.5px;color:#8fb4e0}
+.ex-flag{margin-inline-start:auto;background:none;border:1px solid #2b3f5c;color:#fbbf24;border-radius:7px;padding:1px 7px;font-size:13px}
+.ex-qen{font-size:13px;line-height:1.85;color:#e6eefb;direction:ltr;text-align:left;margin-bottom:6px}
+.ex-why{margin-top:7px;font-size:12px;line-height:1.9;color:#a7f3d0;background:#0c2a22;border-radius:7px;padding:6px 8px}
+.ex-nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:5px;padding:0 12px 10px}
+.ex-cell{border:1px solid #24344a;background:#111c2e;color:#9fc0e8;border-radius:7px;padding:6px 0;font-size:11px;font-family:inherit}
+.ex-cell.done{background:#14304a;color:#dbeafe;border-color:#2b5b7d}
+.ex-cell.flag{outline:2px solid #b45309}
+.ex-submit{margin:0 12px 12px;width:calc(100% - 24px);border:0;border-radius:10px;background:#1d4ed8;color:#fff;font-weight:700;padding:11px;font-family:inherit;font-size:14px}
+.ex-result{padding:0 12px 12px}
+.ex-score{font-size:16px;color:#a7f3d0;font-weight:700;margin-bottom:6px}
+
+/* ===== قسم الأسئلة LTR ===== */
+.ex-list,.ex-q,.ex-qtop,.ex-nav,.ex-status{direction:ltr;text-align:left}
+.ex-q .ex-qen{direction:ltr;text-align:left}
+.ex-q .pr-opt{display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;text-align:left;direction:ltr}
+.ex-q .pr-opt b{flex:0 0 auto;margin:0 6px 0 0;text-align:left}
+.ex-q .pr-opt span{flex:1 1 auto;text-align:left;direction:ltr}
+.ex-q .pr-trbtn{align-self:flex-start;margin:4px 0}
+.ex-q .ex-why,.ex-q .pr-trar{direction:rtl;text-align:right}
+.ex-q .ex-meta{direction:rtl}
+.ex-nav .ex-cell{direction:ltr}
+
+/* ===== خطوط مريحة في قسم الأسئلة ===== */
+.ex-q .pr-opts{gap:10px}
+.ex-q .pr-opt{font-family:-apple-system,"SF Arabic","Segoe UI",Tahoma,Arial,sans-serif;font-size:17.5px;line-height:1.85;font-weight:400;letter-spacing:0;padding:13px 14px;min-height:52px}
+.ex-q .pr-opt b{font-family:inherit;font-weight:600;font-size:17px;color:#cfe0f5;margin:0 8px 0 0}
+.ex-q .pr-opt span{font-family:inherit;font-weight:400;letter-spacing:0;line-height:1.85}
+.ex-q .ex-qen{font-size:17px;line-height:1.8;font-weight:500}
+.ex-q .ex-why{font-family:-apple-system,"SF Arabic","Segoe UI",Tahoma,Arial,sans-serif;font-size:16px;line-height:2.05;font-weight:400;letter-spacing:0;padding:10px 12px}
+.ex-q .pr-trar{font-family:-apple-system,"SF Arabic","Segoe UI",Tahoma,Arial,sans-serif;font-size:16px;line-height:2;font-weight:400}
+.ex-q .pr-trbtn{font-size:13.5px;font-weight:500}
+
+.ex-modes button.ex-mix{flex:0 0 auto;padding:8px 14px;background:#0f2a44;border-color:#2b6cb0;color:#9fd0ff;font-weight:700}
+.shuf-badge{display:none;font-size:12px;padding:3px 9px;border-radius:999px;background:#1e3a5f;color:#9fd0ff;border:1px solid #2b6cb0;margin-bottom:8px}
+.shuf-badge.on{display:inline-block}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(10px);background:#1d4ed8;color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;transition:opacity .18s,transform .18s;pointer-events:none;z-index:999;max-width:86vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+body{margin:0;background:#0b1220;color:#e6eefb;font-family:-apple-system,"SF Arabic","Segoe UI",Tahoma,sans-serif}
+.wrap{max-width:390px;margin:0 auto;padding-bottom:30px}
+.hd{padding:14px 12px 6px}.hd h1{font-size:19px;margin:0 0 4px;color:#ffd98a}.hd p{font-size:12px;color:#93a1b3;margin:0}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;border-bottom:1px solid #24344a;position:sticky;top:0;background:#0b1220;z-index:5}
+.nav button{flex:0 0 auto;border:1px solid #2b3f5c;background:#111c2e;color:#cfe0f5;border-radius:9px;padding:6px 10px;font-size:13px;font-family:inherit}
+.nav button[aria-pressed="true"]{background:#1d4ed8;border-color:#3b82f6;color:#fff;font-weight:700}
+.ex-head{padding:12px 12px 0}.ex-head h2{font-size:17px;color:#ffd98a;margin:0 0 6px}
+.ex-modes{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.ex-modes button.ex-mix{flex:0 0 auto;padding:8px 14px;background:#0f2a44;border-color:#2b6cb0;color:#9fd0ff;font-weight:700}
+.shuf-badge{display:none;font-size:12px;padding:3px 9px;border-radius:999px;background:#1e3a5f;color:#9fd0ff;border:1px solid #2b6cb0;margin-bottom:8px}
+.shuf-badge.on{display:inline-block}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(10px);background:#1d4ed8;color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;transition:opacity .18s,transform .18s;pointer-events:none;z-index:999;max-width:86vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.ex-modes button{flex:1;border:1px solid #2b3f5c;background:#111c2e;color:#cfe0f5;border-radius:9px;padding:8px;font-family:inherit;font-size:13px}
+.ex-modes button[aria-pressed="true"]{background:#1d4ed8;border-color:#3b82f6;color:#fff;font-weight:700}
+.ex-status{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:#9fc0e8;padding:6px 0}
+.ex-list{padding:8px 12px}
+.ex-q{background:#0f1a2b;border:1px solid #1e2c42;border-radius:11px;padding:10px;margin-bottom:10px;direction:ltr;text-align:left}
+.ex-qtop{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.ex-n{width:22px;height:22px;border-radius:50%;background:#1d4ed8;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.ex-badge{font-size:10px;border-radius:6px;padding:1px 6px;border:1px solid}
+.ex-badge.warn{color:#fbbf24;border-color:#7a5a17;background:#2a210c}
+.ex-badge.out{color:#fca5a5;border-color:#7f1d1d;background:#2a0f12}
+.ex-flag{margin-inline-start:auto;background:none;border:1px solid #2b3f5c;color:#fbbf24;border-radius:7px;padding:1px 7px;font-size:13px}
+.ex-qen{font-size:17px;line-height:1.8;font-weight:500;margin-bottom:6px}
+.pr-opts{display:grid;gap:10px;margin-top:6px}
+.pr-opt{display:flex;flex-direction:row;gap:8px;align-items:flex-start;text-align:left;direction:ltr;font-family:-apple-system,"SF Arabic","Segoe UI",Tahoma,sans-serif;font-size:17.5px;line-height:1.85;padding:13px 14px;min-height:52px;border-radius:10px;border:1px solid #24344a;background:transparent;color:#e6eefb;cursor:pointer}
+.pr-opt b{font-weight:600;font-size:17px;color:#cfe0f5;flex:0 0 auto}
+.pr-opt span{flex:1 1 auto}
+.pr-opt.picked{border-color:#93c5fd}
+.pr-opt.good{border-color:#2f9e44;background:rgba(47,158,68,.12)}
+.pr-opt.bad{border-color:#e03131;background:rgba(224,49,49,.12)}
+.pr-trbtn{align-self:flex-start;margin:6px 0;border:1px solid #2b3f5c;background:#111c2e;color:#9fc0e8;border-radius:7px;padding:4px 9px;font-size:13px;font-family:inherit}
+.pr-trar{font-size:16px;line-height:2;direction:rtl;unicode-bidi:plaintext;text-align:right;color:#cfe0f5;background:#0a1524;border-radius:8px;padding:8px 10px;margin-bottom:6px}
+.ex-why{margin-top:8px;font-size:16px;line-height:1.95;direction:rtl;text-align:right;color:#a7f3d0;background:#0c2a22;border-radius:8px;padding:10px 12px}.wy-row{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.wy-lbl{color:#6ee7b7;white-space:nowrap;font-size:15px}.wy-val{flex:1;min-width:0;direction:ltr;text-align:left;unicode-bidi:isolate;color:#d9fbe8}.wy-note{margin-top:6px;direction:rtl;text-align:right;unicode-bidi:plaintext;color:#a7f3d0}
+.ex-nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:5px;padding:0 12px 10px;direction:ltr}
+.ex-cell{border:1px solid #24344a;background:#111c2e;color:#9fc0e8;border-radius:7px;padding:6px 0;font-size:11px;font-family:inherit}
+.ex-cell.done{background:#14304a;color:#dbeafe;border-color:#2b5b7d}
+.ex-cell.flag{outline:2px solid #b45309}
+.ex-submit{margin:0 12px 12px;width:calc(100% - 24px);border:0;border-radius:10px;background:#1d4ed8;color:#fff;font-weight:700;padding:11px;font-family:inherit;font-size:14px}
+.ex-result{padding:0 12px 12px}.ex-score{font-size:16px;color:#a7f3d0;font-weight:700;margin-bottom:6px}
+.rv-note{font-size:12.5px;color:#93a1b3;line-height:1.9;margin:0 0 12px;padding:0 12px}
+</style></head><body><div class="wrap">
+<header class="hd"><h1>امتحان Animal Production — صيف ٢٠٢٦</h1><p>Mansoura · DAW 214 · ١ سبتمبر ٢٠٢٦ · ١٠٠ سؤال اختياري</p><p style="margin-top:6px;color:#ffd98a">الأسئلة الموجودة: ٥٩ من ١٠٠ — الصفحات ١، ٢، ٤، ٥، ٨. ناقص صفحات ٣ و٦ و٧ (الأسئلة ٢٠-٣٣ و٦٢-٨٨) وهتتضاف أول ما توصل.</p></header>
+<nav class="nav" id="nav"></nav><main id="view"></main></div><script>
+const DB={"sections":[{"id":"mcq","title":"Part I — MCQ","sub":"٥٧ سؤال","items":[{"n":2,"q":"Which one of the following traits is considered an observable trait?","opts":["Birth weight.","Muscling.","Lactation yield.","Weaning weight."],"ans":1,"ar":"أي صفة من دول بتعتبر observable trait؟","wans":"Muscling.","wnote":"Ch1 ص6: من صفات الشكل اللي بتتشاف بالعين: Coat color, size, muscling, leg set — وDr Emad ص4 س8 إجابتها Muscling","src":"exam","out":false},{"n":4,"q":"Which of these terms exemplified by sheep as prolific wool types?","opts":["Biological types.","Genotypes.","Phenotypes.","Karyotypes."],"ans":0,"ar":"المصطلح اللي بيتقال على الأغنام اللي بتنتج صوف غزير إيه؟","wans":"Biological types.","wnote":"حل امتحانات ٢٠٢٢/٢٠٢٥ ص13 س43 ✓ Biological types","src":"exam","out":false},{"n":5,"q":"Which one of the following traits their phenotypes not a reliable indicator of the genetic composition of an individual?","opts":["Quantitative.","Mendelian.","Subjective.","Qualitative."],"ans":0,"ar":"أي نوع صفات الشكل الظاهري بتاعها مش مؤشر موثوق على التركيب الوراثي للفرد؟","wans":"Quantitative.","wnote":"Ch1 ص7: في الصفات الكمية the phenotype is not a reliable indicator of the genotype","src":"exam","out":false},{"n":6,"q":"Which one of the following terms expresses the sum total of all of the genes and combinations of genes that occur in a population of organisms of the same species?","opts":["Gene array.","Allelic frequency.","Genotype.","Gene pool."],"ans":3,"ar":"المصطلح اللي معناه مجموع كل الجينات وتركيباتها اللي بتوجد في مجتمع من نفس النوع؟","wans":"Gene pool.","wnote":"Ch1 ص5 (Def 3): Sum total of all the genes that occur in a population of organisms of the same species","src":"exam","out":false},{"n":7,"q":"The Hardy-Weinberg equation describes a mathematical relationship that allows for the prediction of offspring genotype frequency based on which of the following terms?","opts":["Parental allelic frequencies.","Progeny genotypic frequencies.","Progeny genetic frequencies.","Parental zygotic frequencies."],"ans":0,"ar":"معادلة هاردي-واينبرج بتتوقع تكرار الطرز الجينية للنسل بناءً على إيه؟","wans":"Parental allelic frequencies.","wnote":"Ch1 ص12: الصيغة بتعبر عن توقعات genotypes النسل بدلالة التكرارات الأليلية للأباء (parental allelic frequencies)","src":"exam","out":false},{"n":8,"q":"Which one of the following terms expresses an observed category or measured levels of performance for a trait in an individual?","opts":["Appearance.","Trait.","Phenotype.","Genotype."],"ans":2,"ar":"المصطلح اللي بيعبر عن فئة ملاحظة أو مستوى أداء مقاس لصفة عند فرد؟","wans":"Phenotype.","wnote":"Ch1 ص6: Phenotype = Observed category or measured levels of performance of a trait of an individual","src":"exam","out":false},{"n":9,"q":"Which one of the following terms means that any individual has an equal chance of mating with any other individual in the population?","opts":["Random mating.","Mating system.","Non-random mating.","Chance."],"ans":0,"ar":"المصطلح اللي معناه إن أي فرد له نفس الفرصة إنه يتزوج أي فرد تاني في المجتمع؟","wans":"Random mating.","wnote":"حل امتحانات ص11 س31 ✓ Panmixia (= random mating) + Ch1 ص12","src":"exam","out":false},{"n":10,"q":"What is the type of genetics that considers the heredity of traits in groups of individuals and the traits of concern are determined by many genes simultaneously?","opts":["Population.","Biometrical.","Molecular.","Transmission."],"ans":1,"ar":"أي نوع جينات بيدرس وراثة صفات في مجموعات أفراد وبتتحدد بعديد من الجينات في نفس الوقت؟","wans":"Biometrical.","wnote":"Ch1 ص3: Quantitative (Biometrical) genetics = وراثة مجموعات أفراد لصفات يحددها عديد من الجينات معًا + Dr Emad ص3 س13","src":"exam","out":false},{"n":11,"q":"Which one of the following terms expresses set of equations that describe the influence of random mating on the allele and genotypic frequencies of an infinitely large population?","opts":["Mating system.","Panmixia.","Hardy-Weinberg law.","Random mating."],"ans":2,"ar":"مجموعة المعادلات اللي بتوصف تأثير التزويج العشوائي على تكرارات الأليلات والطرز الجينية في مجتمع كبير لا نهائي؟","wans":"Hardy-Weinberg law.","wnote":"Dr Emad ص7 س2/س3: الإجابة Hardy–Weinberg law","src":"exam","out":false},{"n":12,"q":"Which one of the following is NOT a condition of the Hardy-Weinberg law?","opts":["Mating within the population occurs at random with respect to the loci under consideration.","The population is infinitely large or, in practical terms, is large enough that sampling errors and random effects are negligible.","No more than one other factor mutation, migration, or random genetic drift can be acting at one time during the period under study.","There is selective advantage among the genotypes under consideration; all genotypes are not equally viable and fertile."],"ans":3,"ar":"أي واحد من دول NOT شرط من شروط قانون هاردي-واينبرج؟","wans":"There is selective advantage among the genotypes under consideration; all genotypes are not equally viable and fertile.","wnote":"معلَّم بالقلم في ورقة الامتحان ص٢ + Ch1 ص14 شروط القانون (مفيش selective advantage ضمن الشروط)","src":"exam","out":false},{"n":13,"q":"If the Hardy-Weinberg equilibrium is assumed. Which formula calculates the frequency of homozygotes dominant among all individuals?","opts":["2pq.","p².","p²+2pq+q².","q²."],"ans":1,"ar":"لو افترضنا توازن هاردي-واينبرج، أي معادلة بتحسب تكرار الهوموزيجوت السائد؟","wans":"p².","wnote":"Ch1 ص12: p² هي نسبة الهوموزيجوت السائد AA (القلم في الورقة على 2pq والصح p²)","src":"exam","out":false},{"n":14,"q":"What can we deduce when the frequency of one allele in the population is low?","opts":["The heterozygote for that allele is the numerous genotypes.","The heterozygote for that allele is the rarest genotypes.","The homozygote for that allele is the numerous genotypes.","The homozygote for that allele is the rarest genotypes."],"ans":3,"ar":"إيه اللي نستنتجه لما تكرار أليل في المجتمع يكون قليل؟","wans":"The homozygote for that allele is the rarest genotypes.","wnote":"Ch1 ص16: لما تكرار أليل يكون قليل، الهوموزيجوت لهذا الأليل هو أندر الأنماط الجينية","src":"exam","out":false},{"n":15,"q":"Which of the following statements is true when a recessive trait, like albinism, is rare?","opts":["The majority of those carrying the allele are homozygote dominant.","The majority of those carrying the allele are normal.","The majority of those carrying the allele are heterozygous.","The majority of those carrying the allele are homozygote recessive."],"ans":2,"ar":"أي عبارة صح لما صفة متنحية زي الألبينية تكون نادرة؟","wans":"The majority of those carrying the allele are heterozygous.","wnote":"Saqr Q41 + Ch1 ص16: لما الصفة المتنحية نادرة، أغلب اللي شايلين الأليل heterozygous","src":"exam","out":false},{"n":16,"q":"Quantitative genetics differs from Mendelian genetics in that quantitative differences necessitate what?","opts":["Classification not distribution of the individuals.","Description not measurement of the individuals.","Distribution not measurement of the individuals.","Measurement not classification of the individuals."],"ans":3,"ar":"الجينات الكمية بتختلف عن المندلية إن اختلافاتها الكمية بتستلزم إيه؟","wans":"Measurement not classification of the individuals.","wnote":"حل امتحانات ص9 س14 ✓ Measurement not classification","src":"exam","out":false},{"n":17,"q":"Which one of the following would NOT alter a gene's frequency in a population?","opts":["Selection.","Migration.","Mutation.","Random mating."],"ans":3,"ar":"أي عامل من دول مبيغيّرش تكرار الجين في المجتمع؟","wans":"Random mating.","wnote":"حل امتحانات ص11 س29 ✓ Panmixia (= random mating) مش بتغيّر تكرار الجين","src":"exam","out":false},{"n":18,"q":"Which one of the following terms expresses the proportion of a particular allele in a population?","opts":["Genotype frequency.","Allelic frequency.","Zygotic frequency.","Gene pool."],"ans":1,"ar":"المصطلح اللي بيعبر عن نسبة أليل معين في المجتمع؟","wans":"Allelic frequency.","wnote":"حل امتحانات ٢٠٢٢/٢٠٢٥: نسبة أليل معين في المجتمع = allelic (gene) frequency ✓","src":"exam","out":false},{"n":19,"q":"In the case of population size as a cause of change in the genetic properties of a population, which of these is the primary cause of the greater the sampling process?","opts":["The equal the number of parents.","The small the number of parents.","The constant the number of parents.","The large the number of parents."],"ans":1,"ar":"في حالة حجم المجتمع كسبب لتغيّر الخصائص الوراثية، إيه السبب الأساسي في زيادة عملية الأخذ بالعينة؟","wans":"The small the number of parents.","wnote":"Ch1 ص11: The small the number of parents the greater is the sampling process (MU 2024)","src":"exam","out":false},{"n":34,"q":"What is the expected number of eggs that ostrich may lay per year?","opts":["100-200.","250-300.","40-70.","50-100."],"ans":2,"ar":"متوسط عدد البيض اللي النعامة بتحطه في السنة؟","wans":"40-70.","wnote":"Ch8: Ostrich Facts at a Glance — Produce 40-70 eggs per year","src":"","out":false},{"n":35,"q":"What is the variety of turkey which was popular sometimes by back not as appealing anymore, because of the black pin feathers which are noticeable on the dressed bird?","opts":["Broad Breasted White.","Broad Breasted Black.","Broad Breasted Bronze.","Beltsville White."],"ans":2,"ar":"أي نوع رومي كان مشهور وبقى أقل جاذبية بسبب الريش الأسود الظاهر على الذبيحة؟","wans":"Broad Breasted Bronze.","wnote":"Ch7 Turkey: Broad Breasted Bronze … popular some time back is not as appealing anymore, because of the black pin feathers","src":"exam","out":false},{"n":36,"q":"Which of the following diseases may not harm the chickens but is fatal to turkeys?","opts":["Blackhead.","Coccidiosis.","Air sacculitis.","Navel ill."],"ans":0,"ar":"أي مرض مبيأذيش الفراخ لكنه قاتل للرومي؟","wans":"Blackhead.","wnote":"Ch7: Black-head: A disease more common to the chickens may not harm the chickens but is fatal to turkeys","src":"exam","out":false},{"n":37,"q":"What is the age at which turkey should use starter ration?","opts":["The first eight weeks.","The first two weeks.","The first tenth weeks.","The first month."],"ans":0,"ar":"الرومي بياخد علف البادي (starter) لحد عمر كام؟","wans":"The first eight weeks.","wnote":"Ch7: The starter ration should be used for the first eight weeks","src":"exam","out":false},{"n":38,"q":"Which of the following diseases, debeaking is considered good remedy for it in turkey?","opts":["Cannibalism.","Coccidiosis.","Respiratory infections.","Navel ill."],"ans":0,"ar":"في أي مرض يعتبر قص المنقار (debeaking) علاج كويس في الرومي؟","wans":"Cannibalism.","wnote":"Ch7: A good remedy for cannibalism is debeaking","src":"exam","out":false},{"n":39,"q":"Which of the following means some genes affecting one trait also affecting the other trait?","opts":["Selection.","Epistasis.","Dominance.","Pleiotropy."],"ans":3,"ar":"إيه معنى إن جينات بتأثر على صفة بتأثر كمان على صفة تانية؟","wans":"Pleiotropy.","wnote":"حل امتحانات س96 ✓ Pleiotropy + Ch5: Some of the genes affecting one trait also affect the other","src":"exam","out":false},{"n":40,"q":"What is the classic example of a trait with both direct and maternal component?","opts":["Weaning weight.","Chest width.","Hatchability.","Fertility."],"ans":0,"ar":"المثال الكلاسيكي لصفة ليها مكوّن مباشر ومكوّن أمومي مع بعض؟","wans":"Weaning weight.","wnote":"Ch4: Milk production & mothering ability comprise the maternal component of weaning weight (direct + maternal)","src":"exam","out":false},{"n":41,"q":"What does the proportion of total phenotypic variance for a trait attributable to permanent differences among individuals describe?","opts":["Genetic correlation.","Narrow sense heritability.","Broad sense heritability.","Repeatability."],"ans":3,"ar":"نسبة التباين الظاهري الكلي اللي بيرجع لاختلافات دائمة بين الأفراد بتوصف إيه؟","wans":"Repeatability.","wnote":"حل امتحانات س74 ✓ Repeatability + Ch5 تعريف التكرارية","src":"exam","out":false},{"n":42,"q":"To make progress in selection you must paid more attention to the performance of collateral relatives and progeny in case of What?","opts":["High heritability.","Weak heritability.","Medium heritability.","Low correlation."],"ans":1,"ar":"عشان نتقدم في الانتخاب لازم نهتم بأداء الأقارب والنسل في حالة إيه؟","wans":"Weak heritability.","wnote":"حل امتحانات س98 ✓ Weak heritability + Ch5: لما ال heritability منخفضة لازم نهتم بأداء الأقارب والنسل","src":"exam","out":false},{"n":43,"q":"Which of these means the proportion of total phenotypic variance attributable to additive genetic variance?","opts":["Genetic correlation.","Narrow sense heritability.","Broad sense heritability.","Repeatability."],"ans":1,"ar":"نسبة التباين الظاهري الكلي اللي بيرجع للتباين الوراثي الإضافي (additive)؟","wans":"Narrow sense heritability.","wnote":"حل امتحانات س99 ✓ Narrow sense heritability","src":"exam","out":false},{"n":44,"q":"Culling on the basis of the first record of trait may not be effective incase of What?","opts":["Medium repeatability.","Low heritability.","High repeatability.","Low repeatability."],"ans":3,"ar":"الاستبعاد على أساس أول سجل للصفة ممكن ميبقاش فعّال في حالة إيه؟","wans":"Low repeatability.","wnote":"حل امتحانات س100 ✓ Low repeatability","src":"exam","out":false},{"n":45,"q":"Which of the following traits is positively correlated with each other?","opts":["Yearling body weight and fertility in sheep.","Milk yield and fat percent.","Fleece weight and milk production.","Mortality and milk production."],"ans":0,"ar":"أي صفتين من دول مرتبطين ارتباط موجب ببعض؟","wans":"Yearling body weight and fertility in sheep.","wnote":"حل امتحانات س95 ✓ Yearling body weight and fertility in sheep","src":"exam","out":false},{"n":46,"q":"Which of the following is considered the best stocking density of an ostrich breeding pen?","opts":["5 to 6 acres/cock and his three to five hens.","1 to 3 acres/cock and his hen.","11 to 13 acres/cock and his two to four hens.","1 to 3 acres/cock and his two to four hens."],"ans":3,"ar":"أحسن كثافة تسكين لقلم تربية النعام؟","wans":"1 to 3 acres/cock and his two to four hens.","wnote":"حل امتحانات س86 ✓ 1 to 3 acres/cock and his two to four hens","src":"exam","out":false},{"n":47,"q":"Which of the following is likely to be observed only for simply-inherited traits or for highly heritable polygenic traits?","opts":["Pleiotropy.","Breeding purity.","Prepotency.","Dominance."],"ans":2,"ar":"إيه اللي بيتلاحظ بس في الصفات البسيطة أو عالية التوريث؟","wans":"Prepotency.","wnote":"حل امتحانات س70 ✓ Prepotency + Ch4: True prepotency is likely to be observed only for simply inherited traits…","src":"exam","out":false},{"n":48,"q":"Which of these refers to amount of the superiority of the parent above their contemporaries which on average is passed on to the offspring?","opts":["Genetic correlation.","Environmental correlation.","Heritability.","Repeatability."],"ans":2,"ar":"مقدار تميّز الأب عن أقرانه اللي بينتقل في المتوسط للنسل؟","wans":"Heritability.","wnote":"حل امتحانات س71 ✓ Heritability + Ch5: superiority of the parent above contemporaries اللي بتنتقل للنسل","src":"exam","out":false},{"n":49,"q":"Which of the following refers to selection response as a proportion to selection differential?","opts":["Repeatability.","Heritability.","Selection intensity.","Correlation."],"ans":1,"ar":"استجابة الانتخاب كنسبة من الفرق الانتخابي (selection differential)؟","wans":"Heritability.","wnote":"حل امتحانات س72 ✓ Heritability + Ch5: selection response as a proportion of the selection differential","src":"exam","out":false},{"n":50,"q":"What is the range of heritability at which mating the best animals to each other's should produce desirable offspring?","opts":["0 - 0.1.","0.1 - 0.2.","-1 to -2.","0.3 or above."],"ans":3,"ar":"مدى ال heritability اللي فيه تزويج أحسن الحيوانات لبعضها يدي نسل مرغوب؟","wans":"0.3 or above.","wnote":"حل امتحانات س73 ✓ 0.3 or above","src":"exam","out":false},{"n":51,"q":"Which of the following may not have good treatment, and the only way to prevent it is to buy the poults from a hatchery that tests for this disease in the breeder flock?","opts":["Blackhead.","Coccidiosis.","Air sacculitis.","Navel ill."],"ans":2,"ar":"أي مرض ملهوش علاج كويس والطريقة الوحيدة للوقاية إنك تشتري الكتاكيت من مفرخة بتختبر المرض في قطيع التربية؟","wans":"Air sacculitis.","wnote":"Ch7: There is no good treatment for air-sacculitis & the only way to prevent it is to buy the Poults from a hatchery that tests…","src":"exam","out":false},{"n":52,"q":"What is the inbreeding (%) at which Professor Lush considered that you must \"stop, look, and listen\"?","opts":["10.","6.","16.","4."],"ans":1,"ar":"نسبة التربية الداخلية اللي البروفيسور لاش قال عندها قف، بص، واسمع ؟","wans":"6.","wnote":"حل امتحانات س38 ✓ 6 + Ch4: Professor lush considered that 6% inbreeding was the \"stop, look and listen\" stage","src":"exam","out":false},{"n":53,"q":"Which of these has not been widely exploited in animal production because of the technical difficulty of getting species with different numbers of chromosomes to cross?","opts":["Inbreeding.","Hybrid vigor.","Crossing species.","Outbreeding."],"ans":2,"ar":"إيه اللي لسه مش مستغل على نطاق واسع بسبب صعوبة تخليط أنواع بأعداد كروموسومات مختلفة؟","wans":"Crossing species.","wnote":"Ch4: Crossing Species: This has not been widely exploited in animal production because of the technical difficulty of getting species with different numbers of chromosomes to cross","src":"exam","out":false},{"n":54,"q":"Which of the following increases the probability that the offspring will possess the same genes as the ancestor to whom the breeding is directed?","opts":["Outbreeding.","Linebreeding.","Grading up.","Outcrossing."],"ans":1,"ar":"إيه اللي بيزوّد احتمال إن النسل يشيل نفس جينات الجد اللي التربية متوجهة له؟","wans":"Linebreeding.","wnote":"حل امتحانات س40 ✓ Linebreeding","src":"exam","out":false},{"n":55,"q":"What is the suitable age for sexing an ostrich?","opts":["9 months.","9 years.","9 weeks.","2 weeks."],"ans":0,"ar":"العمر المناسب لتفريق جنس النعام؟","wans":"9 months.","wnote":"حل امتحانات س41 ✓ 9 months","src":"exam","out":false},{"n":56,"q":"Which of the following usually declines traits related to survivability?","opts":["Inbreeding.","Crisscross.","Grading up.","Outbreeding."],"ans":0,"ar":"إيه اللي عادة بيقلل الصفات المرتبطة بالبقاء (survivability)؟","wans":"Inbreeding.","wnote":"حل امتحانات س84 ✓ Inbreeding","src":"exam","out":false},{"n":57,"q":"What is the level of heritability at which the trait is mainly affected by additive gene action?","opts":["High.","Low.","Negative.","Medium."],"ans":0,"ar":"مستوى ال heritability اللي فيه الصفة متأثرة أساسًا بفعل الجينات الإضافي؟","wans":"High.","wnote":"حل امتحانات س85 ✓ High","src":"exam","out":false},{"n":58,"q":"What is the average length (day) of the incubation period in ostrich?","opts":["28.","17.","42.","21."],"ans":2,"ar":"متوسط طول فترة تحضين بيض النعام بالأيام؟","wans":"42.","wnote":"حل امتحانات س87 ✓ 42 يوم","src":"exam","out":false},{"n":59,"q":"Which of the following traits have important maternal components?","opts":["Chest width.","Stocking density.","Dystocia and survivability.","Maturity."],"ans":2,"ar":"أي صفات ليها مكوّن أمومي مهم؟","wans":"Dystocia and survivability.","wnote":"حل امتحانات س88 ✓ Dystocia and survivability + Ch4: Other traits having important maternal components: Dystocia & survivability","src":"exam","out":false},{"n":60,"q":"How many hours of light per day should breeding ostrich cocks receive during the first 3 to 4 weeks of age?","opts":["24.","14.","10.","16."],"ans":1,"ar":"كام ساعة إضاءة في اليوم لازم دكور النعام التربية تاخدها في أول 3-4 أسابيع؟","wans":"14.","wnote":"حل امتحانات س89 ✓ 14 ساعة (ملاحظة: سلايد Ch8 بيقول 16 ساعة — خد بالك)","src":"exam","out":false},{"n":61,"q":"What is the extension of backcrossing at which A and B are used alternately and can proceed continuously?","opts":["Crossing species.","Crisscrossing.","Breed complementation.","Outbreeding."],"ans":1,"ar":"امتداد التهجين الرجعي اللي فيه A وB بيتستخدموا بالتبادل ويكمل باستمرار؟","wans":"Crisscrossing.","wnote":"حل امتحانات س90 ✓ Crisscrossing (القلم في الورقة معلّم على (c) Breed complementation)","src":"exam","out":false},{"n":89,"q":"Which of the following variations does not pass to the progeny?","opts":["Genetic variation.","Phenotypic variation.","Non-genetic variation.","Additive gene action."],"ans":2,"ar":"إيه الاختلافات اللي مش بتنتقل للنسل؟","wans":"Non-genetic variation.","wnote":"Ch6: Variation that is due to non-genetic sources will not be passed on to progeny","src":"","out":false},{"n":90,"q":"Which of the following will happen if the rate of inbreeding increases?","opts":["Loss of non-genetic variation.","Increasing heterozygosity.","Loss of environmental variation.","Loss of genetic variation."],"ans":3,"ar":"إيه اللي بيحصل لو معدل التربية الداخلية زاد؟","wans":"Loss of genetic variation.","wnote":"معلَّم بالقلم في ورقة الامتحان ص٨ (d) + Ch4: التربية الداخلية بتزوّد الهوموزيجوسيتي وبتقلل الاختلاف الوراثي","src":"exam","out":false},{"n":91,"q":"In genetic improvement, what is the result of superovulation and sex determination?","opts":["Lower genetic gain.","Shorter generation interval.","Lower selection intensity.","Longer generation interval."],"ans":1,"ar":"إيه نتيجة superovulation و sex determination في التحسين الوراثي؟","wans":"Shorter generation interval.","wnote":"Ch6: these reproductive technologies reduce the generation interval and increase selection intensity","src":"","out":false},{"n":92,"q":"Which of the following refers to the superiority of the parents in phenotypic standard deviation units?","opts":["Selection intensity.","Selection index.","Selection differential.","Response to selection."],"ans":0,"ar":"اللي بيعبر عن تميّز الأباء بوحدات الانحراف المعياري الظاهري؟","wans":"Selection intensity.","wnote":"Ch6: the superiority of the parents in phenotypic standard deviation units … is called Selection intensity","src":"","out":false},{"n":93,"q":"What is the factor that is a population parameter and can not be influenced by the breeder?","opts":["Non-genetic variance.","Selection intensity.","Genetic variance.","Accuracy of selection."],"ans":2,"ar":"أي عامل population parameter ومش ممكن المربّي يأثر فيه؟","wans":"Genetic variance.","wnote":"Ch6: The heritability (h²) & the genetic variance (σG) are population parameters & Cannot be influenced by the breeder","src":"","out":false},{"n":94,"q":"Which of these is defined as the average age of the parents in a population at the time that their progeny are born?","opts":["Genetic gain.","Generation interval.","Selection intensity.","Breeding value."],"ans":1,"ar":"إيه اللي بيتعرف كمتوسط عمر الأباء في المجتمع وقت ولادة النسل؟","wans":"Generation interval.","wnote":"حل امتحانات س56 ✓ Generation length (= generation interval)","src":"exam","out":false},{"n":95,"q":"What is the type of selection used when the heritability of the trait is medium to high?","opts":["Sibling performance.","Progeny performance.","Individual's own performance.","Relative performance."],"ans":2,"ar":"نوع الانتخاب المستخدم لما ال heritability متوسطة إلى عالية؟","wans":"Individual's own performance.","wnote":"امتحان ٢٠٢٢ المعلَّم: لما ال heritability متوسطة أو عالية الاختيار بيبقى على أداء الفرد نفسه ✓","src":"exam","out":false},{"n":96,"q":"Which of the following is NOT considered a factor affecting the rate of genetic gain?","opts":["Genetic variation.","Heritability.","Non-genetic variation.","Selection intensity."],"ans":2,"ar":"أي واحد من دول NOT من عوامل معدل الربح الوراثي؟","wans":"Non-genetic variation.","wnote":"Ch6: عوامل الربح هي heritability و genetic variation و accuracy و selection intensity و generation interval — وال non-genetic variation مش منها","src":"","out":false},{"n":97,"q":"Which of the following refers to the difference between the average of progeny and the average of the population?","opts":["Selection intensity.","Selection index.","Selection differential.","Response to selection."],"ans":3,"ar":"الفرق بين متوسط النسل ومتوسط المجتمع اسمه إيه؟","wans":"Response to selection.","wnote":"Ch5: Selection response = (average of the present generation − average of population)","src":"exam","out":false},{"n":98,"q":"Which of the following equations is used to calculate genetic gain per generation?","opts":["h² x σP.","h² x i x σP.","h² x i.","h² x R."],"ans":1,"ar":"أي معادلة بتحسب الربح الوراثي في الجيل؟","wans":"h² x i x σP.","wnote":"Ch6: Response per generation = heritability × selection differential → h² × i × σP","src":"","out":false},{"n":99,"q":"What does the number of offspring that a parent can produce over a lifetime or breeding mean?","opts":["Fertility.","Viability.","Fitness.","Fecundity."],"ans":3,"ar":"عدد النسل اللي الأب يقدر ينتجه خلال حياته أو موسم التربية معناه إيه؟","wans":"Fecundity.","wnote":"حل امتحانات س16 ✓ Fecundity (عدد النسل اللي الأب أو الأم يقدر ينتجه)","src":"exam","out":false},{"n":100,"q":"Which of the following does mean the selection for increased milk production also increases protein production?","opts":["Negative genetic correlation.","Repeatability.","Favorable genetic correlation.","Unfavorable genetic correlation."],"ans":2,"ar":"الاختيار لزيادة إنتاج اللبن بيزوّد البروتين كمان — ده معناه إيه؟","wans":"Favorable genetic correlation.","wnote":"Ch6: selecting for increased milk production also increases protein production (favourable genetic correlation)","src":"","out":false}]}],"out":[{"n":1,"q":"Which of these is a precise definition of population?","opts":["Members of the same species, living in the same area, those have the potential to interbreed.","Members of the same genus, living in the same area, those have the potential to interbreed.","Interbreeding members of the same species.","Members of the same species."],"ans":null,"ar":"","wans":null,"wnote":"تعريف ال population في السلايدات متقطّع في الOCR (Ch1 ص2-4) ومفيش سطر بيقول التعريف بالحرف، فمش هنخمّن.","src":"","out":true},{"n":3,"q":"Which one of the following terms used interchangeably in animal breeding science?","opts":["Appearance and performance.","Appearance and trait.","Phenotype and performance.","Phenotype and appearance."],"ans":null,"ar":"","wans":null,"wnote":"مفيش سطر في المصادر بيقول أي مصطلحين بيتستخدموا interchangeably.","src":"","out":true}]};
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const iso=s=>{const str=String(s);const isLat=c=>/[A-Za-z0-9]/.test(c);const isAr=c=>/[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]/.test(c);let out='',cur='',cls=null;const flush=()=>{if(!cur)return;out+=cls==='lat'?'<bdi dir="ltr">'+esc(cur)+'</bdi>':esc(cur);cur='';};for(const c of str){const k=isLat(c)?'lat':(isAr(c)?'ar':(cls||'ar'));if(k!==cls){flush();cls=k;}cur+=c;}flush();return out;};
+
+function shuffleInPlace(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function shuffleQOpts(q){if(!q.opts||q.ans===null||q.ans===undefined)return;const oldAns=q.ans;const idx=q.opts.map((_,i)=>i);shuffleInPlace(idx);q.opts=idx.map(i=>q.opts[i]);q.ans=idx.indexOf(oldAns);}
+function toast(msg){let t=document.getElementById('__toast');if(!t){t=document.createElement('div');t.id='__toast';t.className='toast';document.body.appendChild(t);}t.textContent=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1900);}
+const TABS=DB.sections.map(s=>({id:s.id,label:s.title.split('—')[0].trim()+' '+s.sub}));
+TABS.push({id:'out',label:'مش متأكد ('+AR(DB.out.length)+')'});
+const nav=document.getElementById('nav');
+TABS.forEach(t=>{const b=el('button',null,t.label);b.dataset.id=t.id;b.onclick=()=>go(t.id);nav.appendChild(b);});
+function go(id){
+ document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+ const v=document.getElementById('view');v.innerHTML='';
+ if(id==='out')v.appendChild(renderSection({id:'out',title:'مش متأكد',sub:AR(DB.out.length)+' سؤال',items:DB.out},true));
+ else {const s=DB.sections.find(x=>x.id===id); if(s)v.appendChild(renderSection(s,false));}
+ window.scrollTo(0,0);
+}
+function renderSection(sec,isOut){
+ const d=el('div');
+ const head=el('div','ex-head');
+ head.appendChild(el('h2',null,esc(sec.title)+' — '+AR(sec.items.length)+' سؤال'));
+ if(isOut)head.appendChild(el('p','rv-note','الأسئلة دي مفيش لها سطر صريح في المصادر المتاحة (امتحانات ٢٠٢٢/٢٠٢٥ المحلولة، ملف د. عماد المعلَّم بالأصفر، سلايدات الفصول ١-٩). معلّمة ⚠️ ومش بتتحسب في الدرجة.'));
+ const modes=el('div','ex-modes');const bP=el('button',null,'تدريب'),bE=el('button',null,'وضع الامتحان');
+ const shufBtn=el('button','ex-mix','خلط');modes.appendChild(bP);modes.appendChild(bE);modes.appendChild(shufBtn);head.appendChild(modes);
+ const shufBadge=el('span','shuf-badge','الترتيب مخلوط');head.appendChild(shufBadge);
+ const status=el('div','ex-status');head.appendChild(status);d.appendChild(head);
+ const list=el('div','ex-list');d.appendChild(list);
+ const grid=el('div','ex-nav');const submit=el('button','ex-submit','تسليم');
+ d.appendChild(grid);d.appendChild(submit);const result=el('div','ex-result');d.appendChild(result);
+ const items=sec.items;
+ let mode='practice',picked={},flagged={},submitted=false,timer=null,left=items.length*45;
+ const fmt=s=>{s=Math.max(0,s);return AR(Math.floor(s/60))+':'+AR(String(s%60).padStart(2,'0'));};
+ function render(){
+  list.innerHTML='';grid.innerHTML='';result.innerHTML='';
+  bP.setAttribute('aria-pressed',mode==='practice');bE.setAttribute('aria-pressed',mode==='exam');
+  const answered=items.filter((_,i)=>picked[i]!==undefined).length;
+  status.innerHTML='<span>'+AR(items.length)+' سؤال</span><span>متجاوب: '+AR(answered)+'</span>'+(mode==='exam'?'<span id="clock">'+fmt(left)+'</span>':'');
+  if(mode==='exam'&&!timer&&!submitted){timer=setInterval(()=>{left--;const c=document.getElementById('clock');if(c)c.textContent=fmt(left);if(left<=0)submitAll();},1000);}
+  items.forEach((q,i)=>{
+   const card=el('div','ex-q');const top=el('div','ex-qtop');
+   top.appendChild(el('span','ex-n',AR(q.n||i+1)));
+   if(q.ans===null)top.appendChild(el('span','ex-badge warn','⚠️ مفيش إجابة في المصدر'));
+   if(isOut||q.out)top.appendChild(el('span','ex-badge out','مش متأكد'));
+   const fb=el('button','ex-flag',flagged[i]?'★':'☆');fb.onclick=()=>{flagged[i]=!flagged[i];fb.textContent=flagged[i]?'★':'☆';};
+   top.appendChild(fb);card.appendChild(top);
+   card.appendChild(el('div','ex-qen',esc(q.q)));
+   if(q.ar){const trb=el('button','pr-trbtn','ترجم');const arBox=el('div','pr-trar',iso(q.ar));arBox.setAttribute('dir','rtl');arBox.style.display='none';
+    trb.onclick=()=>{const open=arBox.style.display==='none';arBox.style.display=open?'block':'none';trb.textContent=open?'اقفل الترجمة':'ترجم';};
+    card.appendChild(trb);card.appendChild(arBox);}
+   const opts=el('div','pr-opts');
+   q.opts.forEach((o,oi)=>{
+    const b=el('button','pr-opt');b.appendChild(el('b',null,'ABCD'[oi]));b.appendChild(el('span',null,esc(o)));
+    const chosen=picked[i]===oi;const reveal=submitted||(mode==='practice'&&picked[i]!==undefined);
+    if(chosen)b.classList.add('picked');
+    if(reveal&&q.ans!==null&&oi===q.ans)b.classList.add('good');
+    if(reveal&&chosen&&oi!==q.ans)b.classList.add('bad');
+    b.onclick=()=>{if(submitted)return;if(mode==='practice'&&picked[i]!==undefined)return;picked[i]=oi;render();};
+    opts.appendChild(b);
+   });
+   card.appendChild(opts);
+   if(submitted||(mode==='practice'&&picked[i]!==undefined)){
+     const wb=el('div','ex-why');wb.setAttribute('dir','rtl');
+     const row=(lbl,val)=>{const r=el('div','wy-row');r.appendChild(el('span','wy-lbl',lbl));const v=el('span','wy-val',esc(val));v.setAttribute('dir','ltr');r.appendChild(v);return r;};
+     if(q.wans)wb.appendChild(row('الإجابة الصح',q.wans));
+     if(q.wcorr)wb.appendChild(row('التصحيح',q.wcorr));
+     if(q.wnote)wb.appendChild(el('div','wy-note',iso(q.wnote)));
+     if(!q.wans&&!q.wcorr)wb.appendChild(el('div','wy-note',iso(q.why||'')));
+     card.appendChild(wb);
+   }
+   list.appendChild(card);
+  });
+  items.forEach((_,i)=>{
+   const b=el('button','ex-cell'+(picked[i]!==undefined?' done':'')+(flagged[i]?' flag':''),AR(i+1));
+   b.onclick=()=>{const cards=list.querySelectorAll('.ex-q');if(cards[i])cards[i].scrollIntoView({block:'start'});};
+   grid.appendChild(b);
+  });
+  if(submitted){
+   const scored=items.filter(q=>!q.out&&q.ans!==null);
+   const correct=items.filter((q,i)=>!q.out&&q.ans!==null&&picked[i]===q.ans).length;
+   result.innerHTML='<div class="ex-score">الدرجة: '+AR(correct)+' / '+AR(scored.length)+'</div><div class="rv-note" style="padding:0">'+AR(items.length-scored.length)+' سؤال مش في القايمة ومش محسوب في الدرجة.</div>';
+  }
+  submit.style.display=submitted?'none':'block';
+ }
+ function submitAll(){submitted=true;if(timer){clearInterval(timer);timer=null;}render();}
+ bP.onclick=()=>{mode='practice';picked={};flagged={};submitted=false;if(timer){clearInterval(timer);timer=null;}left=items.length*45;render();};
+ bE.onclick=()=>{mode='exam';picked={};flagged={};submitted=false;if(timer){clearInterval(timer);timer=null;}left=items.length*45;render();};
+ submit.onclick=submitAll;
+ shufBtn.onclick=()=>{
+  const running=submitted||Object.keys(picked).length>0;
+  shuffleInPlace(items);
+  const targets=items.map((_,i)=>i%4);shuffleInPlace(targets);
+  items.forEach((q,i)=>{
+    if(!q.opts||q.ans===null||q.ans===undefined||q.opts.length!==4){return;}
+    const correct=q.opts[q.ans];
+    const rest=q.opts.filter((_,k)=>k!==q.ans);shuffleInPlace(rest);
+    const slot=targets[i]%4;
+    const arr=[];let r=0;
+    for(let k=0;k<4;k++){arr.push(k===slot?correct:rest[r++]);}
+    q.opts=arr;q.ans=slot;
+  });
+  picked={};flagged={};submitted=false;if(timer){clearInterval(timer);timer=null;}left=items.length*45;
+  shufBadge.classList.add('on');render();window.scrollTo(0,0);
+  toast(running?'الترتيب اتخلط — بدأنا من الأول':'الترتيب اتخلط');
+ };
+ render();
+ return d;
+}
+go('s22');
+</script></body></html>

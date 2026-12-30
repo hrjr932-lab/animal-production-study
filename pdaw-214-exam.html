@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDAW 214 - Animal Production Exam (Model 2) | Mansoura University</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        arabic: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }
+        .dark ::-webkit-scrollbar-thumb { background: #475569; }
+        .option-btn { transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1); }
+        .option-btn:active { transform: scale(0.99); }
+        @media print {
+            header, aside, #startScreen, #quizScreen, .no-print { display: none !important; }
+            #resultScreen { display: block !important; max-width: 100% !important; }
+            body { background: white !important; color: black !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
+
+    <!-- Top Header -->
+    <header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-600 to-brand-900 text-white flex items-center justify-center shadow-md shrink-0">
+                        <i class="fa-solid fa-graduation-cap text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-tight">
+                            Mansoura University &bull; Faculty of Veterinary Medicine
+                        </h1>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-x-2">
+                            <span class="font-semibold text-brand-600 dark:text-brand-400">Animal Production (PDAW 214) - Model (2)</span>
+                            <span class="text-slate-300 dark:text-slate-600">|</span>
+                            <span>Date: 31/12/2025</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Controls: Theme, Mode Badge, Timer -->
+                <div class="flex items-center gap-2 sm:gap-3 self-start md:self-auto flex-wrap">
+                    <button id="themeToggle" title="Toggle Dark/Light Mode" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-amber-400 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+                        <i class="fa-solid fa-moon dark:hidden"></i>
+                        <i class="fa-solid fa-sun hidden dark:inline"></i>
+                    </button>
+
+                    <span id="modeBadge" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 border border-brand-100 dark:border-brand-800">
+                        <i class="fa-solid fa-bolt"></i> Practice Mode
+                    </span>
+
+                    <div id="timerBox" class="flex items-center gap-2 bg-slate-900 dark:bg-slate-800 text-white px-3.5 py-1.5 rounded-xl shadow-sm border border-transparent dark:border-slate-700">
+                        <i class="fa-regular fa-clock text-amber-400"></i>
+                        <span id="timerDisplay" class="font-mono font-bold text-sm sm:text-base tracking-wider">02:00:00</span>
+                        <button id="toggleTimerBtn" title="Pause / Resume Timer" class="ml-1 text-slate-300 hover:text-white transition p-1 rounded">
+                            <i class="fa-solid fa-pause text-xs"></i>
+                        </button>
+                        <button id="resetTimerBtn" title="Reset Timer" class="text-slate-300 hover:text-white transition p-1 rounded">
+                            <i class="fa-solid fa-rotate-left text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- START SCREEN -->
+        <section id="startScreen" class="max-w-3xl mx-auto mt-4 sm:mt-8">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-100 dark:border-slate-800 overflow-hidden">
+                <div class="bg-gradient-to-r from-brand-700 via-brand-600 to-indigo-600 p-6 sm:p-10 text-white text-center relative">
+                    <span class="inline-block px-3 py-1 bg-white/15 backdrop-blur-sm rounded-full text-xs font-semibold tracking-wider uppercase mb-3">
+                        Animal Wealth Development Department &bull; Second Level
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">Theoretical Examination of Animal Production</h2>
+                    <p class="font-arabic text-base sm:text-lg text-indigo-100" dir="rtl">امتحان تفاعلي كامل (100 سؤال) - مادة الإنتاج الحيواني (PDAW 214) - نموذج (2)</p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <!-- Stats Row -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4 text-center">
+                        <div class="bg-slate-50 dark:bg-slate-800 rounded-2xl p-3 sm:p-4 border border-slate-100 dark:border-slate-700">
+                            <div class="text-xl sm:text-2xl font-extrabold text-brand-600 dark:text-brand-400">100</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">MCQ Questions</div>
+                        </div>
+                        <div class="bg-slate-50 dark:bg-slate-800 rounded-2xl p-3 sm:p-4 border border-slate-100 dark:border-slate-700">
+                            <div class="text-xl sm:text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">50.0</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Degrees (100 pts)</div>
+                        </div>
+                        <div class="bg-slate-50 dark:bg-slate-800 rounded-2xl p-3 sm:p-4 border border-slate-100 dark:border-slate-700">
+                            <div class="text-xl sm:text-2xl font-extrabold text-amber-600 dark:text-amber-400">2 Hrs</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Time Limit</div>
+                        </div>
+                    </div>
+
+                    <!-- Mode Selection -->
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 dark:text-slate-200 mb-3">Choose Exam Mode:</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <button type="button" onclick="selectMode('practice')" id="btnModePractice" class="mode-card text-left p-4 rounded-2xl border-2 border-brand-600 bg-brand-50/50 dark:bg-brand-900/20 transition hover:shadow-md">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                                        <i class="fa-solid fa-bolt text-brand-600 dark:text-brand-400"></i> Practice Mode
+                                    </span>
+                                    <span class="w-4 h-4 rounded-full border-4 border-brand-600 bg-white"></span>
+                                </div>
+                                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Instant feedback after each answer. Green for correct, red for wrong.</p>
+                            </button>
+
+                            <button type="button" onclick="selectMode('exam')" id="btnModeExam" class="mode-card text-left p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/50 transition hover:border-slate-300 hover:shadow-md">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                                        <i class="fa-solid fa-file-signature text-indigo-600 dark:text-indigo-400"></i> Exam Mode
+                                    </span>
+                                    <span class="w-4 h-4 rounded-full border-2 border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800"></span>
+                                </div>
+                                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Simulates real exam. Submit all at the end to see your score & full review.</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Options -->
+                    <label class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-700/70 transition">
+                        <input type="checkbox" id="shuffleToggle" class="w-4 h-4 text-brand-600 rounded focus:ring-brand-500">
+                        <span class="text-sm font-medium text-slate-700 dark:text-slate-200">Shuffle questions order (ترتيب عشوائي للأسئلة)</span>
+                    </label>
+
+                    <!-- Start Button -->
+                    <button onclick="startExam()" class="w-full py-4 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-base sm:text-lg shadow-lg shadow-brand-200 dark:shadow-none transition flex items-center justify-center gap-2">
+                        <span>Start Examination (100 Questions)</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUIZ SCREEN -->
+        <section id="quizScreen" class="hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                <!-- Left: Question Card -->
+                <div class="lg:col-span-8 space-y-4">
+                    <!-- Progress Bar -->
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-800">
+                        <div class="flex items-center justify-between text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 mb-2">
+                            <span id="progressText">Question 1 of 100</span>
+                            <span id="answeredCountText" class="text-brand-600 dark:text-brand-400">0 Answered</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                            <div id="progressBar" class="h-full bg-gradient-to-r from-brand-500 to-indigo-600 rounded-full transition-all duration-300" style="width: 1%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Question Container -->
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-8 shadow-sm border border-slate-200 dark:border-slate-800">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                            <div class="flex items-center gap-2">
+                                <span id="questionNumberBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                                    Q1
+                                </span>
+                            </div>
+                            <button id="flagBtn" onclick="toggleFlag()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-amber-900/30 hover:text-amber-700 dark:hover:text-amber-300 hover:border-amber-200 transition">
+                                <i class="fa-regular fa-flag"></i>
+                                <span>Flag</span>
+                            </button>
+                        </div>
+
+                        <h2 id="questionText" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-relaxed mb-6">
+                            Loading question...
+                        </h2>
+
+                        <!-- Options -->
+                        <div id="optionsContainer" class="space-y-3"></div>
+
+                        <!-- Practice Mode Instant Feedback Box -->
+                        <div id="instantFeedback" class="hidden mt-5 p-4 rounded-2xl text-sm font-semibold flex items-center gap-2.5"></div>
+
+                        <!-- Navigation Buttons -->
+                        <div class="flex items-center justify-between gap-3 mt-8 pt-5 border-t border-slate-100 dark:border-slate-800">
+                            <button id="prevBtn" onclick="prevQuestion()" class="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm hover:bg-slate-50 dark:hover:bg-slate-800 transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2">
+                                <i class="fa-solid fa-chevron-left"></i> Previous
+                            </button>
+
+                            <div class="flex items-center gap-2">
+                                <button id="nextBtn" onclick="nextQuestion()" class="px-6 py-2.5 rounded-xl bg-brand-600 text-white font-semibold text-sm hover:bg-brand-700 transition shadow-sm flex items-center gap-2">
+                                    Next <i class="fa-solid fa-chevron-right"></i>
+                                </button>
+                                <button id="submitBtn" onclick="confirmSubmitModal()" class="hidden px-6 py-2.5 rounded-xl bg-emerald-600 text-white font-semibold text-sm hover:bg-emerald-700 transition shadow-sm flex items-center gap-2">
+                                    <i class="fa-solid fa-check-double"></i> Submit Exam
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Question Navigator -->
+                <aside class="lg:col-span-4 space-y-4">
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-sm border border-slate-200 dark:border-slate-800 sticky top-24">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-table-cells text-brand-600 dark:text-brand-400"></i> Navigator (1–100)
+                            </h3>
+                            <select id="filterSelect" onchange="renderNavigator()" class="text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                <option value="all">All (100)</option>
+                                <option value="answered">Answered</option>
+                                <option value="unanswered">Unanswered</option>
+                                <option value="flagged">Flagged</option>
+                            </select>
+                        </div>
+
+                        <div id="navigatorGrid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-1.5 max-h-80 overflow-y-auto pr-1"></div>
+
+                        <!-- Legend -->
+                        <div class="grid grid-cols-2 gap-2 mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400">
+                            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600"></span> Unanswered</div>
+                            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-brand-600"></span> Answered</div>
+                            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-amber-400"></span> Flagged</div>
+                            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-emerald-500"></span> Correct</div>
+                        </div>
+
+                        <button onclick="confirmSubmitModal()" class="w-full mt-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition shadow-sm flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i> Finish & Show Score
+                        </button>
+                        <button onclick="resetExam()" class="w-full mt-2 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 font-semibold text-xs transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-rotate-right"></i> Reset / Retake Exam
+                        </button>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- RESULT & REVIEW SCREEN -->
+        <section id="resultScreen" class="hidden max-w-4xl mx-auto space-y-6">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-100 dark:border-slate-800 overflow-hidden">
+                <div class="bg-gradient-to-br from-slate-900 via-brand-900 to-indigo-900 p-8 text-center text-white">
+                    <div id="resultIcon" class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-white/10 flex items-center justify-center text-3xl">
+                        <i class="fa-solid fa-trophy text-amber-400"></i>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-1">Examination Completed!</h2>
+                    <div class="mt-2 mb-3">
+                        <span id="passFailBadge" class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-500 text-white">
+                            PASS
+                        </span>
+                    </div>
+                    <p id="resultMessage" class="text-indigo-200 text-sm sm:text-base">Great effort! Here is your detailed performance summary.</p>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 max-w-2xl mx-auto">
+                        <div class="bg-white/10 backdrop-blur rounded-2xl p-3.5">
+                            <div id="scoreRatio" class="text-2xl font-extrabold">0 / 100</div>
+                            <div class="text-[11px] text-indigo-200 uppercase font-semibold mt-0.5">Correct</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur rounded-2xl p-3.5">
+                            <div id="scoreDegrees" class="text-2xl font-extrabold text-amber-300">0.0 / 50</div>
+                            <div class="text-[11px] text-indigo-200 uppercase font-semibold mt-0.5">Degrees</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur rounded-2xl p-3.5">
+                            <div id="scorePercent" class="text-2xl font-extrabold text-emerald-300">0%</div>
+                            <div class="text-[11px] text-indigo-200 uppercase font-semibold mt-0.5">Percentage</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur rounded-2xl p-3.5">
+                            <div id="scorePoints" class="text-2xl font-extrabold text-sky-300">0 / 100</div>
+                            <div class="text-[11px] text-indigo-200 uppercase font-semibold mt-0.5">Points</div>
+                        </div>
+                    </div>
+
+                    <div class="no-print flex flex-wrap items-center justify-center gap-3 mt-6">
+                        <button onclick="resetExam()" class="px-6 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm hover:bg-indigo-50 transition flex items-center gap-2">
+                            <i class="fa-solid fa-rotate-right"></i> Retake Exam
+                        </button>
+                        <button onclick="window.print()" class="px-6 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/20 font-bold text-sm transition flex items-center gap-2">
+                            <i class="fa-solid fa-print"></i> Print / Export PDF
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Review Controls -->
+                <div class="no-print p-5 sm:p-6 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50 dark:bg-slate-800/50">
+                    <h3 class="font-bold text-slate-800 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-brand-600 dark:text-brand-400"></i> Detailed Answer Review (100 Questions)
+                    </h3>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="renderReview('all', this)" class="rev-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white">All</button>
+                        <button onclick="renderReview('wrong', this)" class="rev-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100">Wrong Only</button>
+                        <button onclick="renderReview('correct', this)" class="rev-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100">Correct Only</button>
+                        <button onclick="renderReview('flagged', this)" class="rev-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100">Flagged</button>
+                    </div>
+                </div>
+
+                <div id="reviewContainer" class="p-5 sm:p-6 space-y-4 divide-y divide-slate-100 dark:divide-slate-800"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Modal -->
+    <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 dark:border-slate-800 text-center">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl mb-3">
+                <i class="fa-solid fa-circle-question"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">Submit Examination?</h3>
+            <p id="modalSummaryText" class="text-sm text-slate-600 dark:text-slate-400 mb-6">Are you sure you want to finish and view your final score?</p>
+            <div class="flex items-center gap-3">
+                <button onclick="closeSubmitModal()" class="flex-1 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm hover:bg-slate-50 dark:hover:bg-slate-800 transition">Cancel</button>
+                <button onclick="submitExam()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white font-semibold text-sm hover:bg-emerald-700 transition shadow-sm">Yes, Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-4 text-center text-xs text-slate-500 dark:text-slate-400 mt-auto">
+        Mansoura University &bull; Faculty of Veterinary Medicine &bull; Animal Production (PDAW 214) - Model (2) &bull; Total: 100 Points = 50 Degrees
+    </footer>
+
+    <script>
+        // Complete 100 Questions Dataset from _Final Production 2026 Emad Hemdan (1).pdf
+        // Exact answers from Answer key.txt (Q27 and Q51 auto-solved & flagged)
+        const baseQuestions = [
+            { id: 1, q: "What would any deviation of the F1 from the geometric mean of the two parental groups indicate?", options: ["Dominance and additive are involved.", "Additive and non-additive are involved.", "Dominance and epistasis are involved.", "Over dominance and additive are involved."], answer: 2 },
+            { id: 2, q: "What happens in a large random-mating population when there are no agencies influencing its genetic properties?", options: ["Gene and genotypic frequencies are constant.", "Gene and genotypic frequencies decrease.", "Gene and genotypic frequencies increase.", "Gene and genotypic frequencies increase then decrease."], answer: 0 },
+            { id: 3, q: "What happens to the maternal environment when there are litters of offspring?", options: ["Limits subsequent genetic expression of growth traits.", "Improves subsequent genetic expression of growth traits.", "Limits subsequent genetic expression of reproductive traits.", "Improves subsequent genetic expression of fitness traits."], answer: 0 },
+            { id: 4, q: "Which of the following is true when a recessive trait, such as cystic fibrosis, is rare?", options: ["The majority of those carrying the allele are homozygote dominant.", "The majority of those carrying the allele are normal.", "The majority of those carrying the allele are homozygote recessive.", "The majority of those carrying the allele are heterozygous."], answer: 3 },
+            { id: 5, q: "Why does genetic drift seem to be random?", options: ["Because we cannot predict what the genetic frequencies will be after drift has occurred.", "Because we cannot predict what the zygotic frequencies will be after drift has occurred.", "Because we cannot predict what the allelic frequencies will be after drift has occurred.", "Because we cannot predict what the genotypic frequencies will be after drift has occurred."], answer: 2 },
+            { id: 6, q: "What is the third variety of turkey, which is noticed as a small white-feathered bird?", options: ["Broad Breasted White.", "Broad Breasted Black.", "Broad Breasted Bronze.", "Beltsville White."], answer: 3 },
+            { id: 7, q: "Which of these about brooding in poults is true?", options: ["They are brooded at lower temperatures than chicks.", "They are brooded at higher temperatures than chicks.", "They are brooded at the same temperatures of chicks.", "They are brooded at higher humidity and temperature."], answer: 0 },
+            { id: 8, q: "Which of these increases the number of pairs of genes that exist in the homozygous state, regardless of the kind of gene action involved?", options: ["Ordinary inbreeding.", "Random mating.", "Outbreeding.", "Outcross."], answer: 0 },
+            { id: 9, q: "What is the age at which juvenile ostrich hens and cocks should be reared separately?", options: ["From one year of age to sexual maturity.", "After sexual maturity.", "After the breeding season.", "Not important to be separated."], answer: 0 },
+            { id: 10, q: "Which of the following statements is true when the Hardy–Weinberg law conditions are met?", options: ["The equilibrium gene frequencies are attained in one single generation of random mating.", "The equilibrium zygotic frequencies are attained in one single generation of random mating.", "The equilibrium genetic variation is attained in one single generation of random mating.", "The equilibrium genetic relationship is attained in one single generation of random mating."], answer: 1 },
+            { id: 11, q: "What happens when the allelic frequencies of immigrants and natives differ?", options: ["Selection changes the allelic frequencies within the native population.", "Migration changes the genetic array within the native population.", "Migration changes the zygotic frequencies within the native population.", "Gene flow changes the allelic frequencies within the native population."], answer: 3 },
+            { id: 12, q: "What happens to the progress rate as the number of traits included in a breeding program increase?", options: ["The slower is the rate of progress in any one of them.", "The faster is the rate of progress in any one of them.", "The slower is the rate of progress in all of them.", "The faster is the rate of progress in all of them."], answer: 0 },
+            { id: 13, q: "Which of the following statements about Hardy-Weinberg equilibrium is true?", options: ["It explains why dominant alleles do not necessarily replace recessive alleles in a population.", "It applies only to populations in which there is gene flow.", "It assumes that populations are small.", "It assumes that individuals prefer to mate with individuals with certain genotypes."], answer: 0 },
+            { id: 14, q: "Quantitative genetics differs from Mendelian genetics in that quantitative differences necessitate what?", options: ["Classification not distribution of the individuals.", "Description not measurement of the individuals.", "Distribution not measurement of the individuals.", "Measurement not classification of the individuals."], answer: 3 },
+            { id: 15, q: "Which of the following statements about members of a population is correct?", options: ["Must be able to interbreed with each other.", "Must have the same allele for at least one genetic locus.", "Can include all of the plants and animals within a geographic area.", "All have the same genotype."], answer: 0 },
+            { id: 16, q: "Which of the following is true about mutations in population genetics?", options: ["Mutation frequencies can be calculated from the frequency of homozygous recessive genotypic class alone.", "Except in situations of Hardy-Weinberg equilibrium, mutation plays a significant role in changing allelic frequencies.", "Mutation is a major force in generating genetic variability, but by itself plays a relatively insignificant role in changing allelic frequencies.", "Mutation do not change gene frequencies, rather they alter genotypic frequencies and thereby alter phenotypic properties of the population."], answer: 1 },
+            { id: 17, q: "Which of the following is true about mating of the parents?", options: ["Only one gene from the pair at each locus of the parent goes to gamete.", "The pair genes at each locus of the parent go to gamete.", "Only one genotype from the pair at each locus of the parent goes to gamete.", "Only one phenotype from the pair at each locus of the parent goes to gamete."], answer: 0 },
+            { id: 18, q: "Which of the following is true about genetic drift?", options: ["It is more likely to occur in a large population than in a small population.", "It may lead to an allele becoming fixed in a population when alternative allele is lost from the population.", "It increases the number of heterozygotes in a population.", "It increases the level of rare alleles in a population."], answer: 3 },
+            { id: 19, q: "Which one of the following types of non-random mating depends on phenotype?", options: ["Inbreeding and outbreeding.", "Assortative and disassortative mating.", "Outbreeding and assortative mating.", "Disassortative and inbreeding."], answer: 1 },
+            { id: 20, q: "How does the environment affect genotype indirectly?", options: ["By the alteration of gene frequency.", "By the alteration of performance.", "By the alteration of genotype correlation.", "By the alteration of mating system."], answer: 0 },
+            { id: 21, q: "Which of the following equations calculates genetic variation?", options: ["σ²EP + σ²ET.", "σ²A + σ²NA + σGE.", "σ²A + σ²D + σ²I.", "σ²A + σ²NA + E + GE."], answer: 2 },
+            { id: 22, q: "Which of these terms best describes inter-herd differences?", options: ["Environmental correlations.", "Phenotypic variations.", "Permanent environment effects.", "Temporary environment effects."], answer: 2 },
+            { id: 23, q: "Which of the following best describes that two entirely separate pairs of genes may interact with each other to produce a particular phenotype?", options: ["Inter allelic interaction (Epistasis).", "Additive gene action.", "Non additive gene action.", "Intra allelic interaction."], answer: 0 },
+            { id: 24, q: "Which one of the following mutations offers no advantage under current environmental conditions but may become beneficial if environmental conditions change?", options: ["Non recurrent.", "Neutral.", "Harmful.", "Lethal."], answer: 1 },
+            { id: 25, q: "Which of the following traits is exemplified by efficiency of feed conversion?", options: ["Subjective.", "Simple.", "Qualitative.", "Quantitative."], answer: 3 },
+            { id: 26, q: "Which one of the following changes genotypic frequencies but does not change allelic frequencies?", options: ["Migration.", "Non-random mating.", "Random mating.", "Selection."], answer: 1 },
+            { id: 27, q: "What is the change in gene frequency due to one direction recurrent mutation, if A₁ mutates to A₂ with a frequency μ per generation?", options: ["μp₀.", "-vq₀.", "-μp₀.", "vq₀."], answer: 2, autoSolved: true },
+            { id: 28, q: "Which one of the following non-random matings tends to increase the variation in the population?", options: ["Outbreeding.", "Disassortative.", "Both (a) and (b).", "Neither (a) nor (b)."], answer: 2 },
+            { id: 29, q: "Which one of the following would not alter a gene frequency in a population?", options: ["Selection.", "Migration.", "Bottleneck effect.", "Panmixia."], answer: 3 },
+            { id: 30, q: "Which one of the following forms of genetic drift occurs when populations are initially established by a small number of breeding individuals?", options: ["Bottleneck effect.", "Effective population size.", "Inbreeding effect.", "Founder effect."], answer: 3 },
+            { id: 31, q: "Which one of the following terms means that any individual has an equal chance of mating with any other individual in the population?", options: ["Non-random mating.", "Mating system.", "Panmixia.", "Chance."], answer: 2 },
+            { id: 32, q: "What is the origin of turkey, from which about eight varieties of turkeys emerged?", options: ["The wild Bronze.", "The wild Breasted Black.", "The wild Breasted Bronze.", "Beltsville White."], answer: 0 },
+            { id: 33, q: "What is the largest variety of ostrich?", options: ["White Neck.", "Hybrid Blue.", "Red Neck.", "Blue Neck."], answer: 3 },
+            { id: 34, q: "Which of the following is used in estimation for traits that cannot be measured very well until after the death of the individual?", options: ["Relationship.", "Crossbreeding.", "Grading up.", "Outbreeding."], answer: 0 },
+            { id: 35, q: "Which of the following usually improves traits related to physical fitness?", options: ["Inbreeding.", "Linebreeding.", "Random mating.", "Outbreeding."], answer: 3 },
+            { id: 36, q: "What is the expected length (year) of an ostrich's productive life if all conditions are normal?", options: ["30.", "25.", "20.", "15."], answer: 0 },
+            { id: 37, q: "Which of the following may not have good treatment, and the only way to prevent it is to buy the poults from a hatchery that tests for this disease in the breeder flock?", options: ["Blackhead.", "Coccidiosis.", "Air sacculitis.", "Navel ill."], answer: 2 },
+            { id: 38, q: "What is the level of inbreeding (%) at which Professor Lush considered that you must \"stop, look, and listen\"?", options: ["10.", "6.", "16.", "4."], answer: 1 },
+            { id: 39, q: "Which of these has not been widely exploited in animal production because of the technical difficulty of getting species with different numbers of chromosomes to cross?", options: ["Inbreeding.", "Hybrid vigor.", "Crossing species.", "Outbreeding."], answer: 2 },
+            { id: 40, q: "Which of the following increases the probability that the offspring will possess the same genes as the ancestor to whom the breeding is directed?", options: ["Outbreeding.", "Linebreeding.", "Grading up.", "Outcrossing."], answer: 1 },
+            { id: 41, q: "What is the suitable age for sexing an ostrich?", options: ["9 months.", "9 years.", "9 weeks.", "2 weeks."], answer: 0 },
+            { id: 42, q: "Which of the following traits is analyzed by making counts and ratio?", options: ["Objective.", "Qualitative.", "Quantitative.", "Polygenic."], answer: 1 },
+            { id: 43, q: "Which of these terms is exemplified by sheep as prolific wool types?", options: ["Karyotypes.", "Genotypes.", "Phenotypes.", "Biological types."], answer: 3 },
+            { id: 44, q: "In a breeding population, if the number of males and females are 50 and 50, respectively. What is the effective population size?", options: ["100.", "50.", "8.", "4NmNf / (Nm + Nf)."], answer: 0 },
+            { id: 45, q: "Which one of the following describes a trait that is measured rather than observed with eye?", options: ["Genotype.", "Performance.", "Appearance.", "Phenotype."], answer: 1 },
+            { id: 46, q: "Which of the following traits is concerned with a population of organisms made up of all possible kinds of matings?", options: ["Quantitative.", "Simple.", "Qualitative.", "Subjective."], answer: 0 },
+            { id: 47, q: "If the mutation rate of A → a is μ = 10⁻⁵ with no reverse mutation. What is the frequency of a at equilibrium?", options: ["0.0.", "0.5.", "10⁻⁵.", "1.0."], answer: 0 },
+            { id: 48, q: "Which one of the following traits the phenotype gives a good indication of the genetic composition of an individual?", options: ["Qualitative.", "Quantitative.", "Biometrical.", "Measurable."], answer: 0 },
+            { id: 49, q: "If Hardy-Weinberg equilibrium is assumed, which of these formulas is used to calculate the frequency of heterozygotes or carriers of recessive abnormalities among all individuals including homozygote?", options: ["2q / (1+q).", "2p / (1+q).", "2p / (1+p).", "2pq."], answer: 3 },
+            { id: 50, q: "Which one of the following terms refers to movement of individuals out of a population?", options: ["Emigration.", "Migration.", "Gene flow.", "Immigration."], answer: 0 },
+            { id: 51, q: "In a unique mutation, if the frequency of A₁ in one generation is p₀, what is the frequency of newly mutated A₂ genes by v in the next generation?", options: ["μp₀.", "-μp₀.", "-vp₀.", "vp₀."], answer: 3, autoSolved: true },
+            { id: 52, q: "Which one of the following traits is measured by scores, grades, proportions?", options: ["Objective.", "Complex.", "Subjective.", "Quantitative."], answer: 2 },
+            { id: 53, q: "Which one of the following factors is predictable in the magnitude but unpredictable in direction?", options: ["Selection.", "Mutation.", "Drift.", "Migration."], answer: 2 },
+            { id: 54, q: "A superior herd or flock will not result from the best possible environment unless what must be applied?", options: ["Proper environment.", "Proper inheritance.", "Selection.", "Mating system."], answer: 1 },
+            { id: 55, q: "Which of the following equals the phenotype of the birth weight trait?", options: ["Environment effect.", "Genetic effect.", "G + E.", "NA + D + E."], answer: 2 },
+            { id: 56, q: "Which one of the following describes animals of certain genotype that may perform more satisfactorily in one environment than they do in another?", options: ["Environmental variation.", "Interaction of G and E.", "Genetic variation.", "Genetic correlation."], answer: 1 },
+            { id: 57, q: "What is the unit of study for biometrical genetics?", options: ["Population.", "Individual.", "Cell.", "Animal."], answer: 0 },
+            { id: 58, q: "Which one of the following processes tends to change the gene frequency in a manner predictable both in amount and in direction?", options: ["Artificial.", "Dispersive.", "Systematic.", "Disruptive."], answer: 2 },
+            { id: 59, q: "Which one of the following equations calculates the effect of t-generations of migration at a certain rate (m) if the initial frequency (q₀ and qₘ) is known?", options: ["(1−m)²(q₀ − qₘ) + qₜ.", "(1−m)ᵗ(q₀ − qₘ) + qₘ.", "(1−m)ᵗ(qₘ − q₀).", "(1−m)³(qₜ − qₘ)."], answer: 1 },
+            { id: 60, q: "Which one of the following traits its basic nature, combined influence of large numbers of genes and changes in environment, makes it much more difficult to determine the genotype accurately?", options: ["Qualitative.", "Simple.", "Subjective.", "Quantitative."], answer: 3 },
+            { id: 61, q: "Which of the following gene action is not stable and not regularly passed on from one generation to the next?", options: ["Multiplicative.", "Non-additive.", "Phenotypic expression.", "Additive."], answer: 1 },
+            { id: 62, q: "How many generations would be required to change the frequency from 0.50 to 0.49 by gene mutation?", options: ["10,000.", "1000.", "100,000.", "2000."], answer: 1 },
+            { id: 63, q: "How much is the gametic array when the maximum frequency of the heterozygote is 0.5?", options: ["0.8 and 0.2.", "0.7 and 0.3.", "0.5 and 0.5.", "0.6 and 0.4."], answer: 2 },
+            { id: 64, q: "Which of the following factors enables comparisons across populations varying in size and sex composition?", options: ["Selection.", "Mutation.", "Migration.", "Chance."], answer: 3 },
+            { id: 65, q: "Which of the following is basic to all models attempting to describe the genetic structure of natural populations?", options: ["Genotype frequency.", "Gene frequency.", "Zygotic frequency.", "Gene pool."], answer: 1 },
+            { id: 66, q: "A Mendelian population is a group of sexually reproducing organisms with a relatively close degree of which of the following?", options: ["Outbreeding.", "Superiority.", "Genetic relationship.", "Inferiority."], answer: 2 },
+            { id: 67, q: "What is the science that uses the principles of population genetics for the improvement of efficiency of livestock production?", options: ["Animal production.", "Animal breeding.", "Genetic population.", "Genetics."], answer: 1 },
+            { id: 68, q: "What is the type of genetics that is primarily concerned with genetics processes that occur within individuals, and how genes are passed from one individual to another?", options: ["Transmission.", "Molecular.", "Population.", "Quantitative."], answer: 0 },
+            { id: 69, q: "In case of random genetic drift, what does the following equation pq / (2Ne) measure?", options: ["Standard error of allelic frequency.", "Variance of allelic frequency.", "Effective population size.", "Rate of inbreeding."], answer: 0 },
+            { id: 70, q: "Which of the following is likely to be observed only for simply-inherited traits or for highly heritable polygenic traits?", options: ["Pleiotropy.", "Breeding purity.", "Prepotency.", "Dominance."], answer: 2 },
+            { id: 71, q: "Which of these refers to amount of the superiority of the parent above their contemporaries which on average is passed on to the offspring?", options: ["Genetic correlation.", "Environmental correlation.", "Heritability.", "Repeatability."], answer: 2 },
+            { id: 72, q: "Which of the following refers to selection response as a proportion to selection differential?", options: ["Repeatability.", "Heritability.", "Selection intensity.", "Correlation."], answer: 1 },
+            { id: 73, q: "What is the range of heritability at which mating the best animals to each other should produce desirable offspring?", options: ["0 – 0.1.", "0.1 – 0.2.", "-1 to -2.", "0.3 or above."], answer: 3 },
+            { id: 74, q: "What does the proportion of total phenotypic variance for a trait attributable to permanent differences among individuals describe?", options: ["Genetic correlation.", "Narrow sense heritability.", "Broad sense heritability.", "Repeatability."], answer: 3 },
+            { id: 75, q: "Which of these species looks for an opportunity to die rather than live in bad conditions?", options: ["Turkey.", "Quail.", "Laying hen.", "Broilers."], answer: 0 },
+            { id: 76, q: "Which of the following means that the individual is more likely to transmit the same genes to each of its offspring?", options: ["Heritability.", "Mating system.", "Breeding purity.", "Inbreeding."], answer: 2 },
+            { id: 77, q: "What is the synonym for crossing inbred lines?", options: ["Grading up.", "In-crossbreeding.", "Species crossing.", "Top crossing."], answer: 1 },
+            { id: 78, q: "What is the expected age (month) at which well-nourished ostrich hens begin laying?", options: ["24 (2 years).", "15.", "12.", "9–10."], answer: 0 },
+            { id: 79, q: "What is the better egg layer variety of ostrich?", options: ["White Neck.", "Hybrid Blue.", "Red Neck.", "Blue Neck."], answer: 1 },
+            { id: 80, q: "Which of the following usually declines traits related to survivability?", options: ["Inbreeding.", "Crossing species.", "Grading up.", "Outcrossing."], answer: 0 },
+            { id: 81, q: "To prevent fighting between ostrich cocks, what is the recommended distance between pens?", options: ["6 to 8-foot-wide lane.", "16 to 18-foot-wide lane.", "10 to 12-foot-wide lane.", "100 to 200-foot-wide lane."], answer: 0 },
+            { id: 82, q: "Which of these tends to pair the deleterious recessive genes in the population?", options: ["Inbreeding.", "Crisscross.", "Grading up.", "Outbreeding."], answer: 0 },
+            { id: 83, q: "In which of the following is the inheritance of truly outstanding individuals concentrated in the pedigree?", options: ["Ordinary Inbreeding.", "Linebreeding.", "Grading up.", "Outcrossing."], answer: 1 },
+            { id: 84, q: "How many generations do most breed associations accept for crossing with a registered sire as purebred status?", options: ["Four generations.", "Five generations.", "Six generations.", "Seven generations."], answer: 0 },
+            { id: 85, q: "What is the level of heritability at which the trait is mainly affected by additive gene action?", options: ["High.", "Low.", "Negative.", "Medium."], answer: 0 },
+            { id: 86, q: "Which of the following is considered the best stocking density of an ostrich breeding pen?", options: ["5 to 6 acres/cock and his three to five hens.", "1 to 3 acres/cock and his hen.", "11 to 13 acres/cock and his two to four hens.", "1 to 3 acres/cock and his two to four hens."], answer: 3 },
+            { id: 87, q: "What is the average length (day) of the incubation period in ostrich?", options: ["28.", "17.", "42.", "21."], answer: 2 },
+            { id: 88, q: "Which of the following traits have important maternal components?", options: ["Chest width.", "Stocking density.", "Dystocia and survivability.", "Maturity."], answer: 2 },
+            { id: 89, q: "How many hours of light per day should breeding ostrich cocks receive during the first 3 to 4 weeks of age?", options: ["24.", "14.", "10.", "16."], answer: 3 },
+            { id: 90, q: "What is the extension of backcrossing at which A and B are used alternately and can proceed continuously?", options: ["Crossing species.", "Crisscrossing.", "Breed complementation.", "Outbreeding."], answer: 1 },
+            { id: 91, q: "What determines the genetic constitution of a population?", options: ["Gene array.", "Gene pool.", "Genotype.", "Genotype frequency."], answer: 1 },
+            { id: 92, q: "Mastitis is a polygenic trait that exhibits categorical phenotypes. This trait belongs to which of the following traits?", options: ["Quantitative.", "Subjective.", "Objective.", "Quasi-continuous."], answer: 3 },
+            { id: 93, q: "Which one of the following expresses the factors affecting the rate of change of gene frequency in a population subject to immigration?", options: ["q₁ and qₘ.", "qₘ and qₜ / q₀.", "m and (qₘ - q₀).", "q₁ and qₘ."], answer: 2 },
+            { id: 94, q: "Which one of the following statements expresses the movement of alleles between local populations, due to migration and subsequent interbreeding?", options: ["Gene frequency.", "Gene pool.", "Gene drift.", "Gene flow."], answer: 3 },
+            { id: 95, q: "Which of the following traits is positively correlated with each other?", options: ["Yearling body weight and fertility in sheep.", "Milk yield and fat percent.", "Fleece weight and milk production.", "Mortality and milk production."], answer: 0 },
+            { id: 96, q: "Which of the following means some genes affecting one trait also affecting the other trait?", options: ["Selection.", "Epistasis.", "Dominance.", "Pleiotropy."], answer: 3 },
+            { id: 97, q: "Which of these causes the most allelic frequency changes in a population when the number of breeding individuals is small?", options: ["Genetic correlation.", "Genetic variation.", "Genetic drift.", "Low correlation."], answer: 2 },
+            { id: 98, q: "To make progress in selection you must pay more attention to the performance of collateral relatives and progeny in case of what?", options: ["High heritability.", "Weak heritability.", "Medium heritability.", "Repeatability."], answer: 1 },
+            { id: 99, q: "Which of these means the proportion of total phenotypic variance attributable to additive genetic variance?", options: ["Genetic correlation.", "Narrow sense heritability.", "Broad sense heritability.", "Repeatability."], answer: 1 },
+            { id: 100, q: "Culling on the basis of the first record of trait may not be effective in case of what?", options: ["Medium repeatability.", "Low heritability.", "High repeatability.", "Low repeatability."], answer: 3 }
+        ];
+
+        // App State
+        let questions = [...baseQuestions];
+        let currentIndex = 0;
+        let mode = 'practice'; // 'practice' | 'exam'
+        let userAnswers = {};
+        let flagged = new Set();
+        let timerSeconds = 2 * 60 * 60; // 120 minutes
+        let timerInterval = null;
+        let timerPaused = false;
+        const letters = ['a', 'b', 'c', 'd'];
+
+        // Dark / Light Theme Toggle
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+        });
+
+        // Mode selection on Start Screen
+        function selectMode(selectedMode) {
+            mode = selectedMode;
+            const pBtn = document.getElementById('btnModePractice');
+            const eBtn = document.getElementById('btnModeExam');
+
+            if (mode === 'practice') {
+                pBtn.className = "mode-card text-left p-4 rounded-2xl border-2 border-brand-600 bg-brand-50/50 dark:bg-brand-900/20 transition hover:shadow-md";
+                pBtn.querySelector('.rounded-full').className = "w-4 h-4 rounded-full border-4 border-brand-600 bg-white";
+                eBtn.className = "mode-card text-left p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/50 transition hover:border-slate-300 hover:shadow-md";
+                eBtn.querySelector('.rounded-full').className = "w-4 h-4 rounded-full border-2 border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800";
+            } else {
+                eBtn.className = "mode-card text-left p-4 rounded-2xl border-2 border-brand-600 bg-brand-50/50 dark:bg-brand-900/20 transition hover:shadow-md";
+                eBtn.querySelector('.rounded-full').className = "w-4 h-4 rounded-full border-4 border-brand-600 bg-white";
+                pBtn.className = "mode-card text-left p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/50 transition hover:border-slate-300 hover:shadow-md";
+                pBtn.querySelector('.rounded-full').className = "w-4 h-4 rounded-full border-2 border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800";
+            }
+        }
+
+        function startExam() {
+            const shouldShuffle = document.getElementById('shuffleToggle').checked;
+            questions = [...baseQuestions];
+            if (shouldShuffle) {
+                for (let i = questions.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [questions[i], questions[j]] = [questions[j], questions[i]];
+                }
+            }
+
+            userAnswers = {};
+            flagged.clear();
+            currentIndex = 0;
+            timerSeconds = 2 * 60 * 60;
+            timerPaused = false;
+            document.querySelector('#toggleTimerBtn i').className = 'fa-solid fa-pause text-xs';
+
+            document.getElementById('modeBadge').innerHTML = mode === 'practice'
+                ? '<i class="fa-solid fa-bolt"></i> Practice Mode'
+                : '<i class="fa-solid fa-file-signature"></i> Exam Mode';
+
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+
+            startTimer();
+            renderQuestion();
+            renderNavigator();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                if (!timerPaused) {
+                    timerSeconds--;
+                    updateTimerDisplay();
+                    if (timerSeconds <= 0) {
+                        clearInterval(timerInterval);
+                        submitExam();
+                    }
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const h = Math.floor(timerSeconds / 3600);
+            const m = Math.floor((timerSeconds % 3600) / 60);
+            const s = timerSeconds % 60;
+            const display = [h, m, s].map(v => String(v).padStart(2, '0')).join(':');
+            const el = document.getElementById('timerDisplay');
+            el.textContent = display;
+            if (timerSeconds < 300) {
+                el.classList.add('text-red-400');
+            } else {
+                el.classList.remove('text-red-400');
+            }
+        }
+
+        document.getElementById('toggleTimerBtn').addEventListener('click', () => {
+            timerPaused = !timerPaused;
+            const icon = document.querySelector('#toggleTimerBtn i');
+            icon.className = timerPaused ? 'fa-solid fa-play text-xs text-emerald-400' : 'fa-solid fa-pause text-xs';
+        });
+
+        document.getElementById('resetTimerBtn').addEventListener('click', () => {
+            timerSeconds = 2 * 60 * 60;
+            timerPaused = false;
+            document.querySelector('#toggleTimerBtn i').className = 'fa-solid fa-pause text-xs';
+            updateTimerDisplay();
+        });
+
+        function renderQuestion() {
+            const item = questions[currentIndex];
+            const total = questions.length;
+            const answeredCount = Object.keys(userAnswers).length;
+
+            document.getElementById('progressText').textContent = `Question ${currentIndex + 1} of ${total}`;
+            document.getElementById('answeredCountText').textContent = `${answeredCount} / ${total} Answered`;
+            document.getElementById('progressBar').style.width = `${((currentIndex + 1) / total) * 100}%`;
+            document.getElementById('questionNumberBadge').textContent = `Q${currentIndex + 1} (Original #${item.id})`;
+            document.getElementById('questionText').textContent = item.q;
+
+            // Flag button state
+            const flagBtn = document.getElementById('flagBtn');
+            if (flagged.has(currentIndex)) {
+                flagBtn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border bg-amber-50 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 border-amber-300 dark:border-amber-700 transition";
+                flagBtn.innerHTML = '<i class="fa-solid fa-flag"></i><span>Flagged</span>';
+            } else {
+                flagBtn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-amber-900/30 hover:text-amber-700 dark:hover:text-amber-300 hover:border-amber-200 transition";
+                flagBtn.innerHTML = '<i class="fa-regular fa-flag"></i><span>Flag</span>';
+            }
+
+            // Options
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+            const selected = userAnswers[currentIndex];
+            const feedbackBox = document.getElementById('instantFeedback');
+            feedbackBox.classList.add('hidden');
+
+            item.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                let classes = "option-btn w-full text-left p-4 rounded-2xl border-2 flex items-start gap-3.5 ";
+
+                if (mode === 'practice' && selected !== undefined) {
+                    if (i === item.answer) {
+                        classes += "border-emerald-500 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-900 dark:text-emerald-200 font-semibold";
+                    } else if (i === selected && selected !== item.answer) {
+                        classes += "border-red-500 bg-red-50 dark:bg-red-900/30 text-red-900 dark:text-red-200";
+                    } else {
+                        classes += "border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 text-slate-400 dark:text-slate-500";
+                    }
+                } else if (selected === i) {
+                    classes += "border-brand-600 bg-brand-50 dark:bg-brand-900/30 text-brand-900 dark:text-brand-100 font-semibold shadow-sm";
+                } else {
+                    classes += "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/60 text-slate-700 dark:text-slate-200 hover:border-brand-300 dark:hover:border-brand-600 hover:bg-slate-50 dark:hover:bg-slate-800";
+                }
+
+                btn.className = classes;
+                btn.onclick = () => selectOption(i);
+                btn.innerHTML = `
+                    <span class="w-7 h-7 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold uppercase ${
+                        (mode === 'practice' && selected !== undefined && i === item.answer) ? 'bg-emerald-500 text-white' :
+                        (mode === 'practice' && selected === i && selected !== item.answer) ? 'bg-red-500 text-white' :
+                        selected === i ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
+                    }">${letters[i]}</span>
+                    <span class="text-sm sm:text-base leading-snug pt-0.5">${opt}</span>
+                `;
+                container.appendChild(btn);
+            });
+
+            // Instant feedback in Practice mode
+            if (mode === 'practice' && selected !== undefined) {
+                feedbackBox.classList.remove('hidden');
+                if (selected === item.answer) {
+                    feedbackBox.className = "mt-5 p-4 rounded-2xl text-sm font-semibold flex items-center gap-2.5 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800";
+                    feedbackBox.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400 text-lg"></i> Correct Answer!';
+                } else {
+                    feedbackBox.className = "mt-5 p-4 rounded-2xl text-sm font-semibold flex items-center gap-2.5 bg-red-50 dark:bg-red-900/30 text-red-800 dark:text-red-200 border border-red-200 dark:border-red-800";
+                    feedbackBox.innerHTML = `<i class="fa-solid fa-circle-xmark text-red-600 dark:text-red-400 text-lg"></i> Incorrect. Correct answer: (${letters[item.answer]}) ${item.options[item.answer]}`;
+                }
+            }
+
+            // Prev/Next/Submit button visibility
+            document.getElementById('prevBtn').disabled = currentIndex === 0;
+            if (currentIndex === total - 1) {
+                document.getElementById('nextBtn').classList.add('hidden');
+                document.getElementById('submitBtn').classList.remove('hidden');
+            } else {
+                document.getElementById('nextBtn').classList.remove('hidden');
+                document.getElementById('submitBtn').classList.add('hidden');
+            }
+        }
+
+        function selectOption(optIndex) {
+            userAnswers[currentIndex] = optIndex;
+            renderQuestion();
+            renderNavigator();
+        }
+
+        function toggleFlag() {
+            if (flagged.has(currentIndex)) {
+                flagged.delete(currentIndex);
+            } else {
+                flagged.add(currentIndex);
+            }
+            renderQuestion();
+            renderNavigator();
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+                renderNavigator();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIndex < questions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+                renderNavigator();
+            }
+        }
+
+        function renderNavigator() {
+            const grid = document.getElementById('navigatorGrid');
+            const filter = document.getElementById('filterSelect').value;
+            grid.innerHTML = '';
+
+            questions.forEach((q, idx) => {
+                const isAnswered = userAnswers[idx] !== undefined;
+                const isFlagged = flagged.has(idx);
+
+                if (filter === 'answered' && !isAnswered) return;
+                if (filter === 'unanswered' && isAnswered) return;
+                if (filter === 'flagged' && !isFlagged) return;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = idx + 1;
+
+                let cls = "h-8 rounded-lg text-xs font-bold transition relative ";
+                if (idx === currentIndex) {
+                    cls += "ring-2 ring-offset-1 ring-brand-600 dark:ring-offset-slate-900 ";
+                }
+
+                if (mode === 'practice' && isAnswered) {
+                    cls += userAnswers[idx] === q.answer ? "bg-emerald-500 text-white" : "bg-red-500 text-white";
+                } else if (isFlagged) {
+                    cls += "bg-amber-400 text-amber-950";
+                } else if (isAnswered) {
+                    cls += "bg-brand-600 text-white";
+                } else {
+                    cls += "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700";
+                }
+
+                btn.className = cls;
+                btn.onclick = () => {
+                    currentIndex = idx;
+                    renderQuestion();
+                    renderNavigator();
+                };
+                grid.appendChild(btn);
+            });
+        }
+
+        function confirmSubmitModal() {
+            const unanswered = questions.length - Object.keys(userAnswers).length;
+            const text = unanswered > 0
+                ? `You have ${unanswered} unanswered question(s). Are you sure you want to submit now?`
+                : `You have answered all ${questions.length} questions! Ready to view your final score?`;
+            document.getElementById('modalSummaryText').textContent = text;
+            document.getElementById('confirmModal').classList.remove('hidden');
+        }
+
+        function closeSubmitModal() {
+            document.getElementById('confirmModal').classList.add('hidden');
+        }
+
+        function submitExam() {
+            closeSubmitModal();
+            clearInterval(timerInterval);
+
+            let correct = 0;
+            questions.forEach((q, idx) => {
+                if (userAnswers[idx] === q.answer) correct++;
+            });
+
+            const total = questions.length; // 100
+            const percent = Math.round((correct / total) * 100);
+            const points = correct; // 1 point per question = 100 total
+            const degrees = (correct * 0.5).toFixed(1); // 0.5 degree per question = 50.0 total
+            const passed = percent >= 50;
+
+            document.getElementById('scoreRatio').textContent = `${correct} / ${total}`;
+            document.getElementById('scoreDegrees').textContent = `${degrees} / 50`;
+            document.getElementById('scorePercent').textContent = `${percent}%`;
+            document.getElementById('scorePoints').textContent = `${points} / 100`;
+
+            const badge = document.getElementById('passFailBadge');
+            if (passed) {
+                badge.textContent = "PASS (ناجح)";
+                badge.className = "inline-flex items-center gap-1.5 px-4 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-500 text-white";
+            } else {
+                badge.textContent = "FAIL (راسب)";
+                badge.className = "inline-flex items-center gap-1.5 px-4 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-red-500 text-white";
+            }
+
+            const msg = document.getElementById('resultMessage');
+            if (percent >= 85) msg.textContent = "Outstanding! Excellent mastery of Animal Production.";
+            else if (percent >= 65) msg.textContent = "Good job! Keep reviewing the highlighted questions.";
+            else if (percent >= 50) msg.textContent = "You passed! Review the wrong answers below to improve.";
+            else msg.textContent = "Keep practicing! Review the wrong answers below to improve.";
+
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.remove('hidden');
+            renderReview('all');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderReview(filter, clickedBtn = null) {
+            if (clickedBtn) {
+                document.querySelectorAll('.rev-filter').forEach(btn => {
+                    btn.className = "rev-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100";
+                });
+                clickedBtn.className = "rev-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white";
+            }
+
+            const container = document.getElementById('reviewContainer');
+            container.innerHTML = '';
+
+            questions.forEach((q, idx) => {
+                const selected = userAnswers[idx];
+                const isCorrect = selected === q.answer;
+                const isFlagged = flagged.has(idx);
+
+                if (filter === 'wrong' && isCorrect) return;
+                if (filter === 'correct' && !isCorrect) return;
+                if (filter === 'flagged' && !isFlagged) return;
+
+                const div = document.createElement('div');
+                div.className = "pt-4 first:pt-0";
+                div.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <span class="w-7 h-7 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold ${isCorrect ? 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300' : 'bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300'}">
+                            ${idx + 1}
+                        </span>
+                        <div class="flex-1">
+                            <p class="font-semibold text-slate-900 dark:text-white text-sm sm:text-base mb-1.5">
+                                ${q.q}
+                            </p>
+                            <div class="text-xs sm:text-sm space-y-1">
+                                <p class="${isCorrect ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-700 dark:text-red-400'} font-medium">
+                                    Your answer: ${selected !== undefined ? `(${letters[selected]}) ${q.options[selected]}` : 'Not answered'}
+                                    ${isCorrect ? '<i class="fa-solid fa-check ml-1"></i>' : '<i class="fa-solid fa-xmark ml-1"></i>'}
+                                </p>
+                                ${!isCorrect ? `<p class="text-emerald-700 dark:text-emerald-400 font-semibold">Correct answer: (${letters[q.answer]}) ${q.options[q.answer]}</p>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+
+            if (!container.innerHTML.trim()) {
+                container.innerHTML = '<p class="text-center text-slate-500 dark:text-slate-400 py-8 text-sm">No questions match this filter.</p>';
+            }
+        }
+
+        function resetExam() {
+            clearInterval(timerInterval);
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.add('hidden');
+            document.getElementById('startScreen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

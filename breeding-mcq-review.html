@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<title>مراجعة التربية ووراثة العشائر - Animal Breeding MCQ Review</title>
+<style>
+:root{
+  --bg:#0f1720; --card:#18232e; --card2:#1f2d3a; --line:#2c3d4d;
+  --txt:#eef4f8; --muted:#9db0c0; --accent:#37c2a8; --accent2:#f2b53b;
+  --ok:#2fbf71; --bad:#e05a5a;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--txt);
+  font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;
+  font-size:19px;line-height:1.85;}
+header{padding:18px 16px 12px;background:linear-gradient(180deg,#132030,#0f1720);border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:24px;line-height:1.4}
+.sub{color:var(--muted);font-size:15px;margin-top:4px}
+nav{position:sticky;top:0;z-index:20;display:flex;gap:6px;padding:8px;background:#0f1720ee;
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);overflow-x:auto}
+nav button{flex:1 0 auto;padding:11px 14px;border-radius:12px;border:1px solid var(--line);
+  background:var(--card);color:var(--muted);font:inherit;font-size:17px;font-weight:600;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--accent);color:#06231e;border-color:var(--accent)}
+main{padding:14px 12px 90px;max-width:860px;margin:0 auto}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.hidden{display:none}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.chip{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:15px;color:var(--muted)}
+.chip.score{color:var(--accent2);border-color:#4a3c18}
+.chip.flag{color:#ffd479;border-color:#6b5217;background:#2a2413}
+.progress{height:8px;background:#0b1218;border-radius:99px;overflow:hidden;margin:8px 0 14px;border:1px solid var(--line)}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#4fd1b6);width:0;transition:width .25s}
+.qtext{font-size:21px;font-weight:700;line-height:1.7;margin:2px 0 14px;direction:ltr;text-align:left;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+.opt{display:block;width:100%;text-align:right;padding:14px 16px;margin:10px 0;border-radius:14px;
+  border:1.5px solid var(--line);background:var(--card2);color:var(--txt);font:inherit;font-size:19px;cursor:pointer;
+  transition:transform .06s,border-color .15s,background .15s}
+.opt:active{transform:scale(.995)}
+.opt .k{display:inline-block;min-width:30px;height:30px;line-height:30px;text-align:center;border-radius:9px;
+  background:#0e1a24;color:var(--muted);font-weight:700;margin-left:10px;font-size:15px}
+.opt.en{direction:ltr;text-align:left;font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:18px}
+.opt.en .k{float:right;margin:0 0 0 10px}
+.opt.ok{border-color:var(--ok);background:#15302480}
+.opt.bad{border-color:var(--bad);background:#30181880}
+.opt.dim{opacity:.55}
+.fb{margin-top:14px;border-radius:14px;padding:14px;border:1px solid var(--line);background:#101c26}
+.fb b{color:var(--accent)}
+.fb.bad b{color:#ff8f8f}
+.fb .trueans{margin-top:6px;direction:ltr;text-align:left;font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  color:#ffb3b3;font-weight:700;font-size:17.5px}
+.fb .ar{margin-top:8px;font-size:18px}
+.btn{display:inline-block;padding:13px 22px;border-radius:14px;border:none;background:var(--accent);color:#06231e;
+  font:inherit;font-weight:800;font-size:19px;cursor:pointer;margin-top:14px}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--txt)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+table{width:100%;table-layout:fixed;border-collapse:collapse;margin-top:6px;font-size:17px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right}
+td:first-child{direction:ltr;text-align:left;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:#cfe0ec;overflow-wrap:anywhere}
+td:last-child{font-weight:700;color:#ffe1a6;white-space:nowrap;direction:ltr;unicode-bidi:isolate;text-align:left}
+.tbl h3{margin:0 0 8px;font-size:17px;color:var(--accent);direction:ltr;text-align:left;overflow-wrap:anywhere;line-height:1.35}
+.ncard .ntag{display:inline-block;font-size:14px;font-weight:800;border-radius:999px;padding:3px 10px;margin-bottom:8px;
+  background:var(--card2);color:var(--muted);border:1px solid var(--line)}
+.ncard.fix .ntag{color:#ff9c9c;border-color:#6b2a2a;background:#2a1414}
+.ncard.info .ntag{color:var(--accent);border-color:#1d5c51;background:#0f2a26}
+.ncard .ntitle{font-weight:800;font-size:19px;direction:ltr;text-align:left;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;margin-bottom:6px}
+.ncard .ntext{color:#d6e3ec;font-size:18px}
+.end{text-align:center;padding:26px 10px}
+.end .big{font-size:44px;font-weight:800;color:var(--accent2)}
+.end .pct{font-size:20px;color:var(--muted);margin-top:6px}
+@media(max-width:420px){body{font-size:18px}.qtext{font-size:20px}.opt{font-size:18px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>مراجعة التربية ووراثة العشائر</h1>
+  <div class="sub">Animal Breeding &amp; Population Genetics · أسئلة امتحانات 2022 و2025 + Lecture MCQ + True/False + Short-answer bank، مع شرح ليه الباقي غلط وليه الصح صح</div>
+</header>
+<nav>
+  <button class="on" data-v="quiz">الأسئلة</button>
+  <button data-v="numbers">الأرقام والقوانين المهمة</button>
+  <button data-v="notes">ملاحظات وتصحيحات</button>
+</nav>
+<main>
+  <section id="quiz" class="view on">
+    <div class="card">
+      <div class="bar">
+        <span class="chip" id="qcount">سؤال 0 من 0</span>
+        <span class="chip score" id="score">الدرجة 0 / 0</span>
+      </div>
+      <div class="progress"><i id="prog"></i></div>
+      <div class="row" style="margin-bottom:12px" id="filters">
+        <button class="btn ghost" data-src="all" style="font-size:16px;padding:9px 14px">كل الأسئلة</button>
+        <button class="btn ghost" data-src="2022 Exam" style="font-size:16px;padding:9px 14px">امتحان 2022</button>
+        <button class="btn ghost" data-src="2025 Exam" style="font-size:16px;padding:9px 14px">امتحان 2025</button>
+        <button class="btn ghost" data-src="Lecture MCQ" style="font-size:16px;padding:9px 14px">Lecture MCQ</button>
+        <button class="btn ghost" data-src="True/False" style="font-size:16px;padding:9px 14px">True / False</button>
+        <button class="btn ghost" data-src="Short Bank" style="font-size:16px;padding:9px 14px">Short-answer bank</button>
+        <button class="btn ghost" id="restart" style="font-size:16px;padding:9px 14px">ابدأ من جديد</button>
+      </div>
+      <div id="qbox"></div>
+    </div>
+  </section>
+  <section id="numbers" class="view"></section>
+  <section id="notes" class="view"></section>
+</main>
+<script>
+/* RAW entry: [src, question, [options], correctIndex, explanation(AR, nutshell: why correct + why others wrong)] */
+const RAW = [
+/* ===== Lecture MCQ (PDF: الخيل والليل والبيداء تعرفني, Q1-90) ===== */
+["Lecture MCQ","What is the main purpose of animal breeding?",["To change the genotype of adult animals directly","To improve the efficiency of livestock production using genetic principles","To eliminate all environmental differences","To increase the number of species on a farm"],1,"✓ التربية بتحسّن كفاءة الإنتاج وراثيًا عبر الأجيال. ✗ تغيير جينات حيوان بالغ مش ممكن، وإلغاء البيئة أو زيادة الأنواع مش هدفها."],
+["Lecture MCQ","Why is the term best animal relative?",["The desired traits depend on the production situation","All breeds perform equally in every environment","The heaviest animal is always the best","The same trait has priority in every breeding program"],0,"✓ الأفضل بيختلف حسب هدف وبيئة الإنتاج. ✗ السلالات مش متساوية في كل بيئة، والوزن وحده أو أولوية ثابتة لصفة واحدة تعميم غلط."],
+["Lecture MCQ","In the genetic sense, a population is best described as:",["All animals found on different continents","A breeding group of individuals of the same species","A collection of unrelated species","A group that cannot reproduce"],1,"✓ العشيرة وراثيًا = أفراد نفس النوع بيقدر يتناسل. ✗ قارات/أنواع مختلفة أو عدم التكاثر بيخرجوا عن تعريف العشيرة."],
+["Lecture MCQ","Heredity is transmission of traits from parents to offspring through:",["Housing conditions","Genetic material","Training and management","Feeding systems"],1,"✓ الوراثة بنقل المادة الوراثية (DNA/جينات). ✗ السكن والتدريب والتغذية بتأثر في النمط الظاهري فقط، مش بتنقل صفة وراثيًا."],
+["Lecture MCQ","Genetic variation refers to:",["Changes in weather between farms","Identical performance in all animals","Differences among individuals of the same species","Differences only between species"],2,"✓ تباين وراثي = فروق بين أفراد نفس النوع جينيًا. ✗ الطقس بيئة، والتطابق نقيض التباين، والفرق بين الأنواع تباين نوعي مش وراثي داخل العشيرة."],
+["Lecture MCQ","Which branch of genetics focuses on the molecular nature of hereditary information?",["Transmission genetics","Population genetics","Quantitative genetics","Molecular genetics"],3,"✓ الجزيئية بتهتم بـ DNA والتعبير الجيني. ✗ الانتقالية لانتقال الصفات بين الأفراد، والعشائرية لتركيب العشيرة، والكمية لصفات متعددة الجينات."],
+["Lecture MCQ","Which branch studies inheritance of traits determined by many genes in groups of individuals?",["Transmission genetics","Cytology","Quantitative genetics","Molecular genetics"],2,"✓ الكمية/البيومترية للصفات متعددة الجينات في العشيرة. ✗ الانتقالية لصفات فردية بسيطة، والخلوية للخلية، والجزيئية للمادة الوراثية."],
+["Lecture MCQ","What is characteristic of a Mendelian population?",["Organisms from different species that cannot interbreed","Individuals genetically identical in every respect","Sexually reproducing organisms with relatively close genetic relationships within defined geographical boundaries","A group consisting entirely of non-reproductive animals"],2,"✓ عشيرة مندلية = تناسل جنسي بقرابة وراثية قريبة نسبيًا وحدود جغرافية. ✗ أنواع مختلفة، تطابق تام، أو عدم تكاثر تنفي التعريف."],
+["Lecture MCQ","The genetic structure of a population is determined by its:",["Gene pool","Average age only","Housing capacity","Feeding schedule"],0,"✓ التركيب الوراثي بيحدده الـ gene pool (مجموع الأليلات). ✗ العمر والسكن والتغذية عوامل إدارية مش تركيب وراثي."],
+["Lecture MCQ","Which statement best defines the gene pool?",["The total of all alleles carried by the interbreeding population","The genotype of one selected sire","Only the recessive alleles of one locus","The total of all environmental effects"],0,"✓ الـ gene pool مجموع كل الأليلات عند كل الأفراد المتناسلة. ✗ فرد واحد أو أليلات متنحية فقط أو بيئة = جزء/شيء آخر تمامًا."],
+["Lecture MCQ","Which of the following is a trait rather than a specific phenotype?",["A litter of 11 offspring","Weaning weight","Red coat color","100 kg at weaning"],1,"✓ وزن الفطام صفة (خاصية قابلة للدراسة). ✗ 11 كتكوت/لون أحمر/100 كجم قيم ملاحظة محددة = phenotype."],
+["Lecture MCQ","What does the term phenotype describe?",["The observed category or measured performance for a trait","The number of chromosomes in a gamete","The set of genes passed by the sire only","The complete DNA sequence only"],0,"✓ النمط الظاهري = الفئة أو الأداء الملاحظ/المقاس. ✗ عدد الكروموسومات والجينات من الأب والتسلسل الكامل دي genotype/تركيب داخلي."],
+["Lecture MCQ","Which statement about an individual's genotype is correct?",["It is determined only by maternal nutrition","It changes whenever milk yield changes","It is established at conception and is normally unchanged by ordinary environmental effects","It is identical to the phenotype"],2,"✓ الـ genotype بيتحدد عند الإخصاب وثابت في الظروف العادية. ✗ تغذية الأم والمحصول بتأثر في الظاهر، والـ genotype مش مطابق للـ phenotype."],
+["Lecture MCQ","Animals of the same biological type generally:",["Must have identical genotypes at every locus","Have no traits in common","Belong to entirely different species","Have similar genotypes for traits of interest"],3,"✓ نفس النوع البيولوجي متشابه في جينات الصفات محل الاهتمام مش متطابق كليًا. ✗ تطابق كل مكان أو لا شيء مشترك أو أنواع مختلفة تناقض التعريف."],
+["Lecture MCQ","Which equation represents phenotypic performance in the basic model?",["P = G + E","P = G - E","G = P + E","E = P + G"],0,"✓ النموذج الأساسي: الظاهر = وراثة + بيئة. ✗ باقي المعادلات بتعكس الطرفين أو تطرح البيئة غلط."],
+["Lecture MCQ","A cow with inferior genetic merit has higher milk yield than another. What could explain this?",["An automatic change in all its alleles","The absence of environmental influences on milk yield","The cow must possess the superior genotype","More favorable management and environment"],3,"✓ بيئة/إدارة أفضل ممكن تخلي وراثة أضعف تتفوق ظاهريًا (P=G+E). ✗ أليلاتها مش بتتغير تلقائيًا، والبيئة موجودة دايمًا، والافتراض المعاكس ينفي الفرض."],
+["Lecture MCQ","Ignoring crossing over, how many chromosome combinations are possible in gametes from an individual with two chromosome pairs?",["4","8","2","16"],0,"✓ كل زوج بيدي احتمالين، 2×2=2²=4. ✗ 8 و16 مضاعفات زائدة، و2 вариант واحد بس لكل زوج."],
+["Lecture MCQ","Considering independent assortment alone, what is number of possible chromosome-origin combinations when two cattle with 30 chromosome pairs mate?",["60","2³⁰","30²","2⁶⁰"],3,"✓ أب 2³⁰ × أم 2³⁰ = 2⁶⁰ تركيبة. ✗ 60 جمع غلط، و2³⁰ لطرف واحد فقط، و30² عملية عكسية."],
+["Lecture MCQ","The proportion of copies of a particular allele among all alleles at a locus is called:",["Genotype frequency","Selection differential","Phenotypic variance","Allele frequency"],3,"✓ نسبة نسخ الأليل بين كل الأليلات = allele frequency (p أو q). ✗ Genotype frequency لنسبة الأفراد، والباقي مقاييس انتخاب/تباين."],
+["Lecture MCQ","If allele A has frequency 0.65 at a two-allele locus, what is frequency of a?",["0.23","0.35","0.65","0.42"],1,"✓ p+q=1 إذن q=1−0.65=0.35. ✗ التكرار أو نواتج عشوائية مش بتكمل لمجموع 1."],
+["Lecture MCQ","In 100 animals, 36 are AA, 48 Aa, 16 aa. What is frequency of AA?",["0.48","0.60","0.16","0.36"],3,"✓ تردد طرز وراثي = عدد الأفراد ÷ الكل = 36/100=0.36. ✗ 0.48 للـ Aa و0.16 للـ aa و0.60 لتردد أليل A."],
+["Lecture MCQ","Using 36 AA, 48 Aa, 16 aa, what is frequency of allele A?",["0.40","0.60","0.48","0.36"],1,"✓ (2×36+48)/200=120/200=0.60. ✗ 0.48 و0.36 ترددات طرز كاملة، و0.40 لا تساوي أي حساب."],
+["Lecture MCQ","Which population is most affected by random sampling changes in allele frequency?",["A population with no generations","A small population","An infinitely large population","A population in perfect equilibrium"],1,"✓ العشيرة الصغيرة الانحراف العشوائي (drift) بيغير تردداتها بقوة. ✗ الكبيرة جدًا لا تتأثر، والمتزنة ثابتة افتراضيًا، وبلا أجيال لا يوجد تغير."],
+["Lecture MCQ","What can change allele frequencies because genotypes differ in fertility or survival?",["Selection","Equal reproductive success","Identical viability","Random mating alone"],0,"✓ الانتخاب بيفضل طرز في الخصوبة/البقاء فتتغير الترددات. ✗ تساوي النجاح أو الحيوية يلغي الانتخاب، والتزاوج العشوائي وحده لا يغير تردد الأليلات."],
+["Lecture MCQ","Movement of breeding individuals into a population from another population is:",["Migration","Segregation","Mutation","Panmixia"],0,"✓ دخول أفراد متناسلة = هجرة/تدفق جيني. ✗ الانفصال انفصال أليلات في التكوين، والطفرة تغير داخلي، والعشوائية تزاوج لا حركة."],
+["Lecture MCQ","What is panmixia?",["Mating restricted to identical phenotypes","Exclusive mating among close relatives","Selection of only superior males","Random mating with respect to the genotypes under consideration"],3,"✓ Panmixia = تزاوج عشوائي بلا تفضيل للطراز. ✗ تقييد بالنمط أو الأقارب أو انتخاب الذكور = تزاوج غير عشوائي."],
+["Lecture MCQ","Which is an assumption of Hardy-Weinberg equilibrium?",["Frequent mutation in a small population","Strong selection for the dominant allele","No selection, mutation, migration or genetic drift in a large randomly mating population","Non-random mating with continuous migration"],2,"✓ شروط HW: كبيرة، عشوائية، بلا انتخاب/طفرة/هجرة/انحراف. ✗ الباقي ينتهك شرطًا أو أكثر مباشرة."],
+["Lecture MCQ","If p=0.7 and q=0.3, expected proportion of Aa under HW equilibrium?",["0.21","0.42","0.49","0.09"],1,"✓ Aa=2pq=2×0.7×0.3=0.42. ✗ 0.21 ناتج pq بلا ضعف، و0.49=p² و0.09=q² للمتجانسات."],
+["Lecture MCQ","At which allele frequencies is HW heterozygote frequency greatest?",["p=0.9, q=0.1","p=1, q=0","p=q=0.5","p=0, q=1"],2,"✓ 2pq أقصى عند تساوي p=q=0.5 ويساوي 0.50. ✗ الطرفيات تنعدم فيها الهيتروزيجوسية تقريبًا."],
+["Lecture MCQ","A recessive disorder occurs in 1% of a HW population. Proportion of all individuals expected carriers?",["81%","1%","18%","9%"],2,"✓ q²=0.01 إذن q=0.1 وp=0.9، الحاملون 2pq=0.18=18%. ✗ 1% هي المصابون أنفسهم، و9% نصف الحاملين، و81% هي AA."],
+["Lecture MCQ","What generally happens to progress in an individual trait when too many traits are included in a breeding program?",["It always increases","It becomes independent of selection","It becomes instantaneous","It becomes slower"],3,"✓ جهد الانتخاب يتوزع على صفات كثيرة فيبطؤ تقدم كل صفة. ✗ لا يزيد دايمًا ولا يصير فوريًا ولا بلا علاقة بالانتخاب."],
+["Lecture MCQ","What should a breeder do when choosing traits for improvement?",["Select every possible trait equally","Establish priorities and keep the list short","Change breeding objectives every generation","Ignore economically important traits"],1,"✓ أولويات وقائمة قصيرة للصفات الاقتصادية. ✗ كل شيء أو تغيير مستمر أو تجاهل الاقتصادي يشتت التقدم."],
+["Lecture MCQ","Which trait is a typical example of a simple trait?",["Growth rate","Coat color","Survival","Milk yield"],1,"✓ لون الفراء صفة بسيطة بجينات قليلة وفئات واضحة. ✗ النمو والبقاء وإنتاج اللبن معقدة متعددة الجينات والبيئة."],
+["Lecture MCQ","Which is an example of a complex trait?",["Blood type","Black versus red coat color","Presence of horns","Growth"],3,"✓ النمو صفة معقدة متعددة الجينات ومتأثرة بالبيئة. ✗ فصيلة الدم ولون الفراء والقرون صفات نوعية بسيطة."],
+["Lecture MCQ","Objective traits are usually assessed using:",["Only coat-color categories","Only pedigree names","Measurements such as weight or length","Only personal preferences"],2,"✓ الموضوعية تُقاس عدديًا مثل الوزن والطول. ✗ فئات لون وأسماء نسب وأذواق شخصية تقييم ذاتي/وصفي."],
+["Lecture MCQ","Which trait can be measured directly in kilograms?",["Comb shape","Aggressiveness score","Fleece weight","Coat-color category"],2,"✓ وزن الصوف يُوزن بالكيلوجرام مباشرة. ✗ شكل العرف وسلوك ولون فئات لا وحدة وزن لها."],
+["Lecture MCQ","Conformation and structural soundness are typically evaluated by:",["Scores or grades","Allele frequencies only","Chromosome counts","Milk volume only"],0,"✓ تقييم شكلي بدرجات/تقييمات. ✗ ترددات أو كروموسومات أو لبن ليس تقييم تركيب."],
+["Lecture MCQ","Simply inherited Mendelian traits are usually called:",["Environmental effects","Quasi-continuous traits","Quantitative traits","Qualitative traits"],3,"✓ المندلية البسيطة = نوعية بفئات منفصلة. ✗ شبه المستمرة والكمية متعددة الجينات، والبيئية ليست موروثة ببساطة."],
+["Lecture MCQ","Black versus red coat color in Angus cattle is an example of a:",["Maternal environmental effect","Quasi-continuous trait","Qualitative trait","Quantitative trait"],2,"✓ أسود/أحمر فئتان نوعيتان بجين رئيسي. ✗ ليست أثر أم ولا كمية مستمرة التوزيع."],
+["Lecture MCQ","Why is observed milk yield not a reliable indicator of genotype alone?",["Its value never changes","It is determined by one gene only","It is influenced by many genes and environmental factors","Its inheritance depends entirely on coat color"],2,"✓ اللبن يتأثر بجينات كثيرة وبيئة وتغذية وإدارة. ✗ يتغير، وليس جينًا واحدًا، ولا علاقة له بلون الفراء."],
+["Lecture MCQ","Survival to a specified age recorded as 0 or 1 is classified as:",["An allele frequency","A permanent environment","Simply Mendelian","Quasi-continuous"],3,"✓ بقاء 0/1 رغم تعقده جينيًا/بيئيًا شبه مستمر. ✗ ليس تردد أليل ولا بيئة دائمة ولا مندليًا بسيطًا."],
+["Lecture MCQ","Why is litter size considered quasi-continuous?",["It is controlled by one allele with complete dominance","It is expressed in fractional offspring","It cannot be influenced by environment","It is influenced by many genes and environment, but recorded in whole numbers"],3,"✓ حجم البطن معقد السبب لكن يُسجل أعدادًا صحيحة. ✗ ليس أليلًا واحدًا مهيمنًا ولا كسورًا ولا بلا بيئة."],
+["Lecture MCQ","Quantitative traits are described as characters of:",["Species origin only","Degree","Kind only","Chromosome number only"],1,"✓ الكمية صفات درجة (مقدار). ✗ النوعية صفات نوع، والأصل/العدد لا يصفانها."],
+["Lecture MCQ","Which gene pattern commonly controls quantitative traits?",["Many gene pairs","No genes","Exactly one gene in every case","Only a single dominant allele"],0,"✓ صفات كمية متعددة الجينات (polygenic). ✗ جين واحد أو أليل مهيمن نموذج النوعية البسيطة."],
+["Lecture MCQ","Which factor usually has a major influence on quantitative trait expression?",["Environment","The alphabetical order of alleles","The breed's name alone","A fixed phenotypic category"],0,"✓ البيئة (تغذية/صحة/إدارة) تؤثر بقوة في الأداء الكمي. ✗ ترتيب أبجدي واسم سلالة وفئة ثابتة لا تفسر الأداء."],
+["Lecture MCQ","Which statistical measures are commonly used to analyze quantitative traits?",["Number of species and genera","Chromosome length and DNA color","Mean and standard deviation","Counts and simple Mendelian ratios only"],2,"✓ الكمية تُحلَّل بمتوسط وانحراف معياري. ✗ النسب المندلية البسيطة وعدّ الأنواع ليست أساليبها."],
+["Lecture MCQ","Qualitative traits are commonly analyzed using:",["Feed conversion measurements only","Mean milk yield only","Counts and ratios","Variance of growth rate only"],2,"✓ النوعية تُعدّ وتُحسب نسب فئاتها. ✗ قياسات لبن/علف/نمو أدوات الصفات الكمية."],
+["Lecture MCQ","Qualitative trait studies commonly focus on:",["Individual matings and their progeny","Mean growth rates of all species","Climate changes independent of inheritance","Only average production of large herds"],0,"✓ دراسات بسيطة تتتبع تزاوجًا وذريته. ✗ متوسطات أنواع ومناخ وإنتاج عام خارج نطاقها."],
+["Lecture MCQ","Which is a quantitative economic trait?",["Blood type","Presence or absence of horns","Comb shape category","Efficiency of feed conversion"],3,"✓ كفاءة التحويل كمية اقتصادية مستمرة. ✗ الدم والقرون والعرف فئات نوعية."],
+["Lecture MCQ","Which is listed as a qualitative trait in the lecture?",["Blood type","Birth weight","Weaning weight","Milk yield"],0,"✓ فصيلة الدم نوعية بجينات رئيسية. ✗ الأوزان واللبن كمية."],
+["Lecture MCQ","In hypothetical fleece-weight model, how many gene pairs control the trait?",["2","8","1","4"],0,"✓ النموذج بجينين A وB. ✗ 1 مندلي أحادي، و4/8 تكبير بلا أساس للنموذج."],
+["Lecture MCQ","What is basic fleece weight of genotype aabb in the model?",["4.8 kg","5.0 kg","5.2 kg","5.4 kg"],1,"✓ خط الأساس بلا أي A/B = 5.0 كجم. ✗ كل زيادة 0.1 لكل أليل إضافي."],
+["Lecture MCQ","In the model, each copy of allele A or B adds how much fleece weight?",["0.1 kg","0.4 kg","1.0 kg","0.2 kg"],0,"✓ كل نسخة A/B تضيف 0.1 كجم بإضافية متساوية. ✗ الباقي مضاعفات لا تنطبق على النموذج."],
+["Lecture MCQ","Expected fleece weight of genotype AABb?",["5.4 kg","5.3 kg","5.2 kg","5.1 kg"],1,"✓ 5.0 + 3 أليلات ×0.1 = 5.3. ✗ 5.4 لأربعة أليلات، و5.2 لاثنين، و5.1 لواحد."],
+["Lecture MCQ","Expected F1 genotype from aabb × AABB?",["aaBB","AABb","AAbb","AaBb"],3,"✓ كل أب يعطي نوعًا واحدًا: ab × AB = AaBb. ✗ الباقي يتطلب أليلات لم يعطها أحد الآباء."],
+["Lecture MCQ","Mean fleece weight of both F1 and F2 in additive model?",["5.3 kg","5.2 kg","5.4 kg","5.0 kg"],1,"✓ متوسط الأبوين (5.0+5.4)/2=5.2، وF2 بنفس الترددات المتعادلة. ✗ 5.4 و5.0 أقصيان و5.3 لثلاثة أليلات."],
+["Lecture MCQ","Fleece-weight range in F2 in hypothetical example?",["5.4-5.8 kg","5.1-5.2 kg","5.2-5.2 kg","5.0-5.4 kg"],3,"✓ F2 من 0 إلى 4 أليلات = 5.0–5.4 بالتفكيك. ✗ 5.2 فقط للمتوسط، والباقي نطاقات مخترعة."],
+["Lecture MCQ","Under two-locus additive model with independent assortment, proportion of F2 offspring weighing 5.2 kg?",["8/16","1/16","6/16","4/16"],2,"✓ وزن 5.2 يحتاج أليلين: AAbb(1)+AaBb(4)+aaBB(1)=6/16. ✗ 1/16 للطرفيات و8/16 و4/16 لا تطابق التوزيع."],
+["Lecture MCQ","Besides additive effects, which gene actions can influence quantitative traits?",["Only mutation in every generation","Dominance, overdominance and epistasis","Only chromosome number changes","None; all quantitative inheritance is strictly additive"],1,"✓ قد تضاف سيادة وتفوق وتفاعل بين الجينات. ✗ طفرة/عدد كروموسوم حدثان، والإضافية الخالصة ليست كل الحقيقة."],
+["Lecture MCQ","Under multiplicative model, deviation of F1 from geometric mean of parents indicates possible:",["Strict additive effects only","Absence of genetic influence","Dominance and epistasis","Equal environmental effects only"],2,"✓ انحراف عن المتوسط الهندسي يوحي بسيادة وتفاعل بين الجينات (epistasis). ✗ الإضافية الخالصة تلتزم بالمتوسط ولا تعني انعدام وراثة."],
+["Lecture MCQ","Observable or measurable differences among individuals for a particular trait are called:",["Genotype frequency","Random mating","Maternal inheritance","Phenotypic variation"],3,"✓ فروق ملاحظة في صفة = phenotypic variation. ✗ تردد طرز ونوع تزاوج ووراثة أم مفاهيم أخرى."],
+["Lecture MCQ","Why is phenotypic variation important to animal breeders?",["It makes all animals genetically identical","It prevents inheritance of all traits","It makes selection unnecessary","It provides raw material for selection and culling"],3,"✓ التباين هو مادة الاختيار والحذف. ✗ لا يوّحد الجينات ولا يمنع الوراثة ولا يلغي الحاجة للانتخاب."],
+["Lecture MCQ","Which statement best describes additive gene action?",["Genes at different loci cannot affect a trait","The effect of one gene adds to effects of other contributing alleles","Alleles always mask each other completely","Only environment determines the trait"],1,"✓ الإضافية جمع آثار الأليلات. ✗ الحجب الكلي سيادة، ونفي تأثير الجينات أو البيئة وحدها خطأ."],
+["Lecture MCQ","Interaction between alleles at the same locus is called:",["Migration","Epistasis","Dominance","Genetic drift"],2,"✓ تفاعل داخل الموقع = سيادة. ✗ Epistasis بين مواقع مختلفة، والهجرة/الانحراف حركتان."],
+["Lecture MCQ","Interaction between genes at different loci is called:",["Panmixia","Maternal environment","Dominance","Epistasis"],3,"✓ تفاعل بين مواقع = epistasis. ✗ سيادة داخل موقع، والباقي أنظمة/بيئة."],
+["Lecture MCQ","Which genetic effects are most predictably transmitted as breeding value across generations?",["Additive effects","Temporary environmental effects","Dominance deviations","Epistatic deviations"],0,"✓ الإضافية تنتقل بثبات كقيمة تربية. ✗ انحرافات السيادة/التفاعل تتغير بالتركيبة وبيئة مؤقتة لا تورث."],
+["Lecture MCQ","Which trait is mainly associated with additive gene action in lecture?",["Fertility","Carcass quality and quantity","Maternal nutrition","Liveability"],1,"✓ صفات الذبيحة غالبًا إضافية عالية الوراثة. ✗ الخصوبة والحيوية غير إضافية، والتغذية بيئة."],
+["Lecture MCQ","Traits mainly influenced by non-additive gene action often show:",["High heritability and no hybrid vigor","No environmental influence","Low heritability and considerable hybrid vigor","Identical performance after every mating"],2,"✓ غير الإضافية: وراثة منخفضة وقوة هجين كبيرة. ✗ عالية الوراثة بلا هجين عكسها، والبيئة تؤثر دايمًا."],
+["Lecture MCQ","Which trait is example of predominantly non-additive gene action?",["Fertility","Carcass quality","Blood group","Carcass quantity"],0,"✓ الخصوبة غالبًا غير إضافية. ✗ الذبيحة إضافية وفصيلة الدم نوعية بسيطة."],
+["Lecture MCQ","A trait improving considerably with crossbreeding and declining with inbreeding likely involves:",["Only temporary environmental effects","No genetic variation","Non-additive gene action","Only additive gene action"],2,"✓ تحسن تهجين وتدهور داخلي علامة غير إضافية. ✗ البيئة المؤقتة لا تفسر النمط عبر الأجيال والإضافية لا تنتج هجينًا."],
+["Lecture MCQ","Which trait is influenced by both additive and non-additive effects?",["Fertility","Carcass quality","Carcass quantity","Weaning weight in beef cattle"],3,"✓ وزن الفطام خليط إضافي وغير إضافي. ✗ باقيها يميل لجهة واحدة غالبًا حسب تصنيف المحاضرة."],
+["Lecture MCQ","Traits mainly influenced by additive gene action generally have heritability of:",["Exactly zero","0.3 or above","0-0.1","Exactly 1.0 for every trait"],1,"✓ مؤشر المحاضرة: إضافية غالبًا h² ≥0.3. ✗ صفر و1.0 متطرفان دائمًا، و0–0.1 لنقص غير الإضافية."],
+["Lecture MCQ","What heritability range is associated with mainly non-additive gene action?",["0.3 or above","0.1-0.3","0-0.1","0.8-1.0 only"],2,"✓ غير الإضافية في التصنيف h²≈0–0.1. ✗ ≥0.3 للإضافية و0.8–1.0 مبالغة."],
+["Lecture MCQ","Which type of gene action is associated with large sex differences?",["Mainly additive","Both additive and non-additive equally","Environmental variance only","Mainly non-additive"],0,"✓ فروق جنسية كبيرة ترتبط بالإضافية في جدول المحاضرة. ✗ تصنيفات مساواة/بيئة/غير إضافية لا تطابق الجدول."],
+["Lecture MCQ","Major sources of phenotypic variation discussed are:",["Environment, chromosome number and migration only","Genetics, breed name and age only","Dominance and epistasis only","Genetics, environment and their interaction or association"],3,"✓ VP من وراثة وبيئة وتفاعل/ارتباط بينهما. ✗ قوائم جزئية أو أسماء سلالات لا تكفي."],
+["Lecture MCQ","Which components make up genetic variance in lecture model?",["Permanent and temporary environment","Additive, dominance and epistatic variance","Nutrition and housing only","Migration and random mating"],1,"✓ VG = VA+VD+VI. ✗ بيئة دائمة/مؤقتة وتغذية وسكن مكونات بيئية، والهجرة تزاوج لا تباين."],
+["Lecture MCQ","Environmental variance can be divided into:",["Allele and genotype frequency","Permanent and temporary environmental variance","Dominance and epistatic variance","Additive and dominance variance"],1,"✓ VE تنقسم دائمة ومؤقتة. ✗ الباقي مكونات وراثية/ترددات لا بيئية."],
+["Lecture MCQ","In lecture illustrative breakdown of phenotypic variance, approximately what portion is genetic?",["100%","75%","50%","25%"],3,"✓ في مثال المحاضرة الوراثي حوالي ربع التباين والبيئة والارتباط باقيه. ✗ 100% ينفي البيئة وأرقام أخرى لا تطابق المثال الإيضاحي."],
+["Lecture MCQ","Which event can create new genetic variation?",["Hair clipping","Mutation","Dehorning","Improved feeding"],1,"✓ الطفرة فقط تغير المادة الوراثية وتخلق تباينًا جديدًا. ✗ قص/نزع قرون/تحسين علف تعديلات ظاهرية لا تورث."],
+["Lecture MCQ","An Aa × Aa mating may produce which genotypes?",["AA, Aa and aa","AA and aa only","Aa only","AA and Aa only"],0,"✓ انفصال الأليلات يعطي 1AA:2Aa:1aa. ✗ حصرٌ في طرز ناقص يخالف انفصال الأليلات (segregation)."],
+["Lecture MCQ","What is actually transmitted through a parent's gamete at a particular autosomal locus?",["One allele from the pair","Both alleles together in every gamete","The environmental variance","The entire phenotypic value"],0,"✓ كل مشيج يحمل أليلًا واحدًا من كل زوج. ✗ الزوجان معًا مستحيل في مشيج طبيعي، والباقي ظاهر/بيئة لا يُورث."],
+["Lecture MCQ","Which is a typical permanent environmental influence on production records?",["A brief change in weather","A temporary hair clipping","Long-term herd feeding and housing system","A short-lived accident"],2,"✓ نظام علف وسكن طويل الأجل أثر دائم. ✗ طقس عابر وقص وحادث قصير مؤقتات."],
+["Lecture MCQ","Which procedure is presented as a temporary environmental effect?",["Dehorning cattle","Chromosome mutation","Transmission of a dominant allele","Selection for polledness"],0,"✓ نزع القرون تعديل مؤقت لا يغير الجينات. ✗ طفرة وانتقال أليل وانتخاب آليات وراثية."],
+["Lecture MCQ","Why does dehorning horned cattle not prevent offspring from developing horns?",["Dehorning doubles chromosome number","All offspring inherit acquired characteristics","Dehorning creates a recessive allele","The environmental modification does not change the inherited horn genotype"],3,"✓ التعديل البيئي لا يغير طراز القرون الموروث. ✗ لا مضاعفة كروموسوم ولا وراثة مكتسبات ولا يخلق أليلًا."],
+["Lecture MCQ","Why should breeding animals be maintained under comparable conditions during performance evaluation?",["To make every animal's genotype identical","To eliminate Mendelian segregation","To reduce environmental masking of genetic differences","To prevent all mutations"],2,"✓ توحيد الظروف يكشف الفروق الوراثية. ✗ لا يوحّد الجينات ولا يلغي الانفصال ولا الطفرات."],
+["Lecture MCQ","Genotype × environment interaction means:",["A genotype can never differ in performance by environment","Environmental effects are inherited as unchanged alleles","Genotypes respond differently to different environments","All animals respond identically to all environments"],2,"✓ طرز مختلفة تستجيب مختلفًا لنفس البيئات. ✗ عكسها تمامًا أو توريث بيئة كأليلات."],
+["Lecture MCQ","Which cattle breed in lecture example performed well in both temperate and tropical climates?",["Hereford","Brahman","Angus","Shire"],1,"✓ براهمان تحمل الحرارة وأدت جيدًا في المناخين. ✗ الهريفورد والأنجوس معتدلتان والشاير حصان لا بقرة."],
+["Lecture MCQ","Why did Hereford perform poorly in example tropical environment?",["Heat stress","A lack of chromosomes","The absence of alleles","Presence of maternal inheritance only"],0,"✓ الإجهاد الحراري خفض أداء الهريفورد الاستوائي. ✗ الباقي تفسيرات غير منطقية وراثيًا."],
+["Lecture MCQ","Maternal environment is environment provided by mother from conception until:",["Weaning","End of offspring's life","Fertilization","Sexual maturity only"],0,"✓ بيئة الأم من الحمل حتى الفطام. ✗ قبل الحمل وبعده وحتى البلوغ تخطي الحدود المحددة."],
+["Lecture MCQ","In reciprocal Shire-Shetland crosses, why were foals from large Shire mares heavier?",["Only Shire stallions pass growth alleles","A new species was produced","The maternal environment supported greater growth","The smaller mare supplied no genetic material"],2,"✓ رحم/حجم أم أكبر وفر بيئة نمو أفضل رغم تساوي الجينات تقريبًا. ✗ الأب يمرر جينات والطرفان يمرران مادة والأنواع لم تتغير."],
+/* ===== 2022 Exam MCQ (Q1-60) ===== */
+["2022 Exam","The heterozygote is the most numerous genotype if allelic frequencies are between ___.",["0.33 and 0.36","0.33 and 0.66","0.66 and 0.76","0.50 and 0.66"],1,"✓ عند 0.33–0.66 يكون 2pq أكبر من p² وq². ✗ المجالات الضيقة أو الشاذة تجعل أحد المتجانسات غالبًا."],
+["2022 Exam","Animals are more closely related than average when they have common ancestors within ___ of their pedigree.",["The first two generations","The first three generations","Both (a) and (b) are correct","The first five generations"],3,"✓ مفتاح الامتحان: أول خمسة أجيال في النسب. ✗ جيلان/ثلاثة أضيق من حد العلاقة المقصود."],
+["2022 Exam","For the first six weeks, quails should be fed diet containing approximately ___ % protein.",["13","15","25","35"],2,"✓ عليقة سمان البداية حوالي 25% بروتين لنمو سريع. ✗ 13–15 صيانة/لاحق و35% زيادة تخالف الاحتياج."],
+["2022 Exam","If percent of selected parents is 100%, intensity of selection equals ___.",["Zero","0.195","0.350","0.497"],0,"✓ اختيار الكل يعني لا فروق منتقاة وi=0. ✗ القيم الموجبة لانتخاب جزئي فقط."],
+["2022 Exam","Which factor tends to change gene frequency predictably both in amount and direction?",["Migration, chance and selection","Migration, mutation and selection","Selection, mutation and drift","Mutation, panmixia and selection"],1,"✓ هجرة وطفرة وانتخاب اتجاهية قابلة للتوقع. ✗ الصدفة/الانحراف عشوائية والـ panmixia لا تغير التردد."],
+["2022 Exam","___ show that as one trait goes up then so does the other.",["Repeatability","Regression","Positive correlations","Negative correlations"],2,"✓ زيادة متزامنة = ارتباط موجب. ✗ سالب عكسي، وتكرارية لنفس الصفة، وانحدار لتوقع لا للاتجاه المشترك."],
+["2022 Exam","___ broiler ration should contain 22-25% crude protein and 12.65 MJ/kg.",["Growing","Starter","Finisher","All of the above"],1,"✓ عليقة البادئ الأغنى بالبروتين للأسابيع الأولى. ✗ نامي ونهائي أقل بروتينًا."],
+["2022 Exam","Accuracy of selection depends largely on ___.",["Association between true breeding value and phenotype","Amount of information from relatives","Heritability","All of the above"],3,"✓ كلها تحدد ارتباط التقدير بالقيمة الحقيقية. ✗ حصرها في عامل واحد ناقص."],
+["2022 Exam","Which traits are frequently referred to as Mendelian traits?",["Quantitative","Polygenic","Simply inherited","Objective"],2,"✓ بسيطة التوريث بجين أو قليل. ✗ كمية/متعددة جينات وأهداف قياس ليست مندلية."],
+["2022 Exam","Which has proportion of genes in common because one is ancestor/descendant of other?",["Direct relationship","Collateral relationship","Simple relationship","Inbreeding"],0,"✓ علاقة مباشرة سلف-خلف. ✗ جانبية لأقارب عبر وسيط وغيرها أوصاف مختلفة."],
+["2022 Exam","Increasing frequency of desirable genes and decreasing undesirable genes is ___.",["Random genetic drift","Genetic improvement","Mutation","Inbreeding"],1,"✓ تحسين وراثي بانتخاب موجه. ✗ انحراف عشوائي وطفرة وداخلي لا يضمن الاتجاه المرغوب."],
+["2022 Exam","Humidity for first three days of broiler brooding should be ___.",["60-70%","70-80%","30-40%","40-50%"],0,"✓ رطوبة أول 3 أيام 60–70%. ✗ أقل جفاف وأكثر مفرط للرطوبة."],
+["2022 Exam","___ genetics is primarily concerned with processes within individuals and how genes pass from one individual to another.",["Transmission","Molecular","Population","Biometrical"],0,"✓ انتقالية فردية تناقلية. ✗ جزيئية للمادة، وعشائرية وبيومترية للعشيرة/الكمية."],
+["2022 Exam","In-crossbreeding usually refers to ___.",["Grading up","Crossing inbred lines","Species crossing","Topcrossing"],1,"✓ تهجين خطوط داخلية متجانسة. ✗ تدرج داخل سلالة وعبر أنواع وتزاوج عام ليست تعريفه."],
+["2022 Exam","Breast feathers of male quail show dark ___ devoid of dark spots.",["Yellow","Brown","Red","Reddish brown"],3,"✓ ريش صدر الذكر بني محمر بلا بقع داكنة مميزة. ✗ ألوان أخرى لا تطابق وصف الصفة."],
+["2022 Exam","Number of progeny a parent can produce in a breeding season is ___.",["Fertility","Fitness","Fecundity","Viability"],2,"✓ الخصوبة العددية fecundity لعدد النسل. ✗ fertility أوسع، واللياقة والبقاء مفاهيم مختلفة."],
+["2022 Exam","Term expressing set of genetic information carried by all interbreeding members is ___.",["Gene array","Allelic frequency","Genotype","Gene pool"],3,"✓ مجموع جينات العشيرة المتناسلة = gene pool. ✗ ترتيب/تردد فرد/طراز منظور أضيق."],
+["2022 Exam","Which increases number of pairs of heterozygous genes in individual?",["Inbreeding","Linebreeding","Grading up","Outbreeding"],3,"✓ خارجي بجمع أليلات مختلفة يرفع التغاير. ✗ داخلي عكسه وخطي/تدرجي لا يضمنانه."],
+["2022 Exam","Deficiency of ___ in female quail breeders gives lean chicks with weak legs.",["Protein and fat","Vitamins and protein","Vitamins and minerals","Minerals and protein"],2,"✓ نقص فيتامينات/معادن الأمهات يضعف نمو وسلامة الأرجل. ✗ بروتين/دهن وحده لا يفسر الصورة النوعية."],
+["2022 Exam","When heritability is medium to high, selection is based upon ___.",["Individual's own performance","Progeny performance","Sibling performance","Relative performance"],0,"✓ وراثة عالية تجعل سجل الفرد نفسه دليلًا قويًا. ✗ نسل/أشقاء/أقارب لوراثة منخفضة غالبًا."],
+["2022 Exam","Head shape is considered example for ___ traits.",["Observable","Measurable","Performance","Species specific"],0,"✓ شكل الرأس يُرى ظاهريًا. ✗ قياسي رقمي وأدائي ونوعي عام تصنيفات أخرى."],
+["2022 Exam","Rapid decline in reproductive performance in quail after ___ of age.",["A year","5 months","8 months","10 months"],2,"✓ تدهور سريع بعد 8 أشهر حسب المفتاح. ✗ أبكر/متأخر لا تطابق منحنى القطيع."],
+["2022 Exam","___ is example for trait specific to species or breed.",["Carcass quantity","Staple length","Litter size","Weaning weight"],1,"✓ طول الخٌصلة (staple) صفة نوع/سلالة كالأغنام. ✗ كمية ذبيحة وحجم بطن ووزن فطام عامة."],
+["2022 Exam","Factor defined as change in allele frequency caused by sampling variation generation to generation is ___.",["Selection","Mutation","Drift","Migration"],2,"✓ Sampling variation = genetic drift. ✗ انتخاب موجه وطفرة وهجرة أسباب منهجية مختلفة."],
+["2022 Exam","Which type of non-random mating depends on phenotype?",["Inbreeding and outbreeding","Disassortative and inbreeding","Outbreeding and assortative","Assortative and disassortative mating"],3,"✓ تجانس/عدم تجانس بحسب الشكل الظاهري. ✗ داخلي/خارجي يعتمد على القرابة لا النمط وحده."],
+["2022 Exam","Infrared lamps (250 watts) are required for ___.",["1 for 100 chick","1 for 250 chick","1 for 500 chick","1 for 1000 chick"],1,"✓ مصباح 250 واط لكل 250 كتكوت بالمفتاح. ✗ الأعداد الأخرى تخل بتوازن الحرارة."],
+["2022 Exam","Which trait is considered an objective trait?",["Muscling","Aggressiveness","Comb shape","Weaning weight"],3,"✓ وزن الفطام يُقاس رقميًا موضوعيًا. ✗ عضلة/عدوانية/شكل عرف تقييم ذاتي أو وصفي."],
+["2022 Exam","Individual's gene direct effect on its performance is called ___.",["Direct component","Maternal component","Paternal component","Indirect component"],0,"✓ أثر مباشر لجينات الفرد نفسه في أدائه. ✗ مكونات أم/أب/غير مباشرة آثار آخرين."],
+["2022 Exam","Phenotype of ___ trait changes continually throughout life in response to environment.",["Quantitative","Simple","Qualitative","Mendelian"],0,"✓ كمية متأثرة بالعمر والبيئة باستمرار. ✗ بسيطة/نوعية/مندلية ثابتة الفئة غالبًا."],
+["2022 Exam","Type of selection favouring both extremes, lower reproduction near average, is ___.",["Directional selection","Disruptive selection","Stabilizing selection","None of them"],1,"✓ disruptive يفضل الطرفين ضد الوسط. ✗ اتجاهي لطرف واحد واستقراري للوسط."],
+["2022 Exam","Quail meat is ___.",["Less fat and cholesterol","High fat and protein","Promotes body and brain development in children","Both (a) and (c) are correct"],3,"✓ لحم سمان قليل دهون/كوليسترول ومفيد لنمو الأطفال. ✗ عالي الدهن يناقض ميزته."],
+["2022 Exam","Term referring to observable/measurable differences in individuals for a trait is ___.",["Genetic variation","Genetic correlation","Phenotypic variation","Phenotypic correlation"],2,"✓ فروق ظاهرة في صفة = phenotypic variation. ✗ وراثية للمصدر وارتباطات لعلاقة صفتين."],
+["2022 Exam","Phenotypic effect of one gene adds to effect of its allele/other genes affecting trait is ___.",["Phenotype","Non-additive gene action","Phenotypic variation","Additive gene action"],3,"✓ تعريف الإضافية جمع الآثار. ✗ غير إضافية تفاعل/حجب لا جمع بسيط."],
+["2022 Exam","High heritable traits such as ___.",["Reproductive efficiency","Fitness traits","Carcass traits","Fertility"],2,"✓ ذبيحة عالية الوراثة غالبًا. ✗ خصوبة/لياقة منخفضتا الوراثة لغير إضافيتها."],
+["2022 Exam","Animals of certain genotype performing better in one environment than another describe ___.",["Environmental variation","Interaction of G and E","Genetic variation","Genetic correlation"],1,"✓ اختلاف استجابة الطرز بالبيئات = G×E. ✗ تباينات منفردة وارتباط لا تصف التفاعل."],
+["2022 Exam","Correlation between two records/measurements on same animal is ___.",["Repeatability","Heritability in broad sense","Correlation","Heritability in narrow sense"],0,"✓ تكرارية بين سجلين لنفس الفرد. ✗ وراثتان لعلاقة ظاهر بجينات لا لسجلين."],
+["2022 Exam","Genetic drift is random, so we cannot predict what ___ will be after it.",["Genetic frequencies","Zygotic frequencies","Allelic frequencies","Genotypic frequencies"],2,"✓ العشوائية في ترددات الأليلات تحديدًا. ✗ مصطلحات عامة/مشتقة لا تصف متغير الانحراف الأساسي."],
+["2022 Exam","Really genetic worth animal breeding is all about is ___.",["Breeding value","Inbreeding","Selection","None of them"],0,"✓ قيمة التربية هي الجوهر الوراثي القابل للانتقال. ✗ تزاوج/انتخاب وسائل لا مقياس القيمة."],
+["2022 Exam","Genetic gain is cumulative over generations through ___.",["Hybrid vigor","Outbreeding","Crossbreeding","Continuous selection"],3,"✓ انتخاب مستمر يراكم مكاسب جيلًا بعد جيل. ✗ هجين/تهجين مكاسب لحظية لا تراكم دائم."],
+["2022 Exam","Relationship is based on fraction of what?",["1/4","1/2","One","Two"],1,"✓ يرث النسل نصف جينات كل أب، أساس علاقات القرابة. ✗ كسور/أعداد أخرى لا تمثل الانتقال الطبيعي."],
+["2022 Exam","First ___ period is most critical brooding period for broiler chick (2022 key).",["7-10 days","18 days","20 days","25 days"],1,"✓ مفتاح الورقة: 18 يومًا. ✗ مجالات أخرى لا تطابق المفتاح المعطى."],
+["2022 Exam","Offspring would not be inbred if parents unrelated, even if each parent was itself ___.",["Outbred","Inbred","Both (a) and (b)","Non-inbred"],1,"✓ تربية الأب نفسه داخليًا لا تورث إلا بقرابة بين الأبوين. ✗ خارجي/غير داخلي حالات لا تلزم الاستنتاج."],
+["2022 Exam","___ is science using population genetics principles to improve livestock production efficiency.",["Animal breeding","Animal production","Genetic population","Genetics"],0,"✓ تربية الحيوان تطبق وراثة العشائر للتحسين. ✗ إنتاج أوسع وعام وراثة لا تختص بالتطبيق."],
+["2022 Exam","Which usually improves traits related to physical fitness?",["Inbreeding","Linebreeding","Grading up","Outbreeding"],3,"✓ خارجي يرفع الهجين ويحسن اللياقة. ✗ داخلي/خطي يدهورها وتدرج لا يضمن."],
+["2022 Exam","Incubation period of quail egg is ___.",["30 days","25 days","14 days","18 days"],3,"✓ بيض السمان 18 يومًا. ✗ 14 دجاج قصير و25–30 أطول كطيور أخرى."],
+["2022 Exam","Average of crossbreds exceeding average of pure breeds producing cross is ___.",["Inbreeding","Hybrid vigor","Crossing species","Outbreeding"],1,"✓ تفوق الهجين على الأبوين = hybrid vigor/heterosis. ✗ تهجين عام أو نوعي أو داخلي لا يصف التفوق."],
+["2022 Exam","Efficiency of transmission of parental superiority to next generation is ___.",["Breeding value","Selection index","Heritability","Selection intensity"],2,"✓ الوراثة نسبة ما ينتقل من التفوق. ✗ قيمة التربية مقدار الفرد ودليل الانتخاب أداة وشدته ضغط."],
+["2022 Exam","Traits with ___ heritabilities exhibit more heterosis from outbreeding.",["Higher","Lower","Moderate","None"],1,"✓ منخفضة الوراثة (غير إضافية) تستجيب أكثر للتهجين. ✗ عالية وراثية إضافية لا تنتج هجينًا غالبًا."],
+["2022 Exam","Phenotype gives good indication of genetic composition in ___ trait.",["Qualitative","Quantitative","Biometrical","Measurable"],0,"✓ نوعية بفئات واضحة ظاهرها يدل على الطراز. ✗ كمية بيئتها تحجب الطراز."],
+["2022 Exam","Crossing breeds of widely different characteristics to produce new breed with best of each is ___.",["Relationship","Heterosis","Breed complementation","Crossbreeding"],2,"✓ تكامل سلالات لسلالة جديدة بمزايا الأبوين. ✗ علاقة/هجين/تهجين عام لا يصف الغاية التركيبية."],
+["2022 Exam","Most breed associations accept ___ generations of crossing with registered sire as purebred.",["Four","Five","Six","Seven"],0,"✓ أربع أجيال تدرج للاعتراف النقي بالمفتاح. ✗ أطول/أقصر تخالف القاعدة المعتمدة."],
+["2022 Exam","Term for all factors individual encounters from conception to death (disease, nutrient supply...) is ___.",["Genotype","Phenotype","Variation","Environment"],3,"✓ كل مؤثر خارجي طوال الحياة = بيئة. ✗ طراز وظاهر وتباين شيء آخر."],
+["2022 Exam","Genetic gain is inversely proportional to ___.",["Selection differential","Heritability","Selection intensity","Generation interval"],3,"✓ فاصل جيل أطول يبطئ المكسب السنوي. ✗ الباقي يزيد المكسب كلما ارتفع."],
+["2022 Exam","Quail egg collected several times a day and stored at ___.",["15 °C","20 °C","25 °C","5 °C"],0,"✓ تخزين بيض مخصب عند 15°م. ✗ حرارة غرفة/دافئ يفسد، و5°م تبريد مفرط."],
+["2022 Exam","___ is total genetic variation as proportion of total phenotypic variation.",["Repeatability","Heritability in broad sense","Correlation","Heritability in narrow sense"],1,"✓ واسعة = كل الوراثي/الظاهري. ✗ ضيقة للإضافي فقط وتكرارية لنفس الحيوان."],
+["2022 Exam","Average age of parents when progeny born is called ___.",["Accuracy","Generation length","Selection intensity","Selection differential"],1,"✓ فاصل/طول الجيل بمتوسط أعمار الآباء عند الولادة. ✗ مفاهيم دقة وضغط وفارق انتخاب."],
+["2022 Exam","Environment mother provides from conception to weaning is best described as ___.",["Environmental variation","Permanent environment","Maternal environment","Temporary environment"],2,"✓ بيئة أمية محددة الفترة. ✗ عام/دائم/مؤقت لا يخصص دور الأم."],
+["2022 Exam","___ show that as one trait goes up the other goes down.",["Repeatability","Regression","Positive correlations","Negative correlations"],3,"✓ اتجاهان متعاكسان = سالب. ✗ موجب متزامن وتكرارية لسجلين وانحدار لتوقع."],
+["2022 Exam","Measure of confidence in estimated breeding value is called ___.",["Broad sense heritability","Selection index","Accuracy","Narrow sense heritability"],2,"✓ Accuracy ثقة في EBV. ✗ وراثتان ودليل اختيار مقاييس أخرى."],
+["2022 Exam","Selection method meaning first for one trait, then a second, and so on is ___.",["Selection index","Independent culling level","Tandem method","Performance test"],2,"✓ تتابعي صفة بعد صفة = tandem. ✗ دليل يجمعها معًا وعتبات مستقلة واختبار أداء أسماء مختلفة."],
+/* ===== 2022 True/False (converted to 2-choice MCQ) ===== */
+["True/False","When all chicks huddled under brooder, this indicates correct environmental conditions.",["True","False"],1,"✗ إنكماش تحت مصدر الحرارة دليل برد، الصح ظروف باردة جدًا لا صحيحة."],
+["True/False","Inbreeding is mating of phenotypically similar individuals at rates greater than expected under random mating.",["True","False"],1,"✗ هذا تعريف Assortative mating، أما Inbreeding فبتزاوج الأقارب."],
+["True/False","Feeder space/bird is about 1.5 cm up to 18 days in broilers.",["True","False"],1,"✗ الصح حوالي 3 سم حتى 18 يومًا لا 1.5 سم."],
+["True/False","With lots of variation, range between best and worst animals is small.",["True","False"],1,"✗ تباين كبير = مدى واسع بين الأفضل والأسوأ لا صغير."],
+["True/False","Hardy-Weinberg principle can be used to estimate allele frequencies of recessive disorders.",["True","False"],0,"✓ من q² نستخرج q ثم الحاملين 2pq، استخدام أساسي للقانون."],
+["True/False","Fitness is measure of rate of elimination of genotypes under natural selection.",["True","False"],1,"✗ هذا Selection coefficient، أما fitness فنسبة بقاء/توارث نسبية."],
+["True/False","For maximum egg production, 14-18 hours lighting daily required in quails.",["True","False"],0,"✓ إضاءة 14–18 ساعة تحفز إنتاج بيض السمان الأقصى."],
+["True/False","When traits have negative genetic correlation, easy to select simultaneously for both.",["True","False"],1,"✗ سالب يعني تحسين صفة يدهور الأخرى، صعب لا سهل."],
+["True/False","Most economic traits breeders consider in farm animals are not simple.",["True","False"],0,"✓ اقتصادية كمية/معقدة متعددة جينات وبيئة غالبًا."],
+["True/False","Outbreeding and assortative mating decrease homozygosity and increase heterozygosity.",["True","False"],1,"✗ عكس assortative: يزيد التماثل والتجمع، وخارجي وحده يرفع التغاير."],
+["True/False","Genetic drift arises when population size remains small over many generations.",["True","False"],0,"✓ صغر حجم مستمر يضخم أثر الانحراف العشوائي."],
+["True/False","Differences among genotypes constitute genetic variation in a species at any time.",["True","False"],0,"✓ تباين الطرز المتاح زمنيًا هو التباين الوراثي."],
+["True/False","Lower heritability means lower heterotic response from outbreeding.",["True","False"],1,"✗ العكس: منخفضة وراثة (غير إضافية) أكبر استجابة هجينة."],
+["True/False","Artificial insemination decreases female-to-male ratio dramatically.",["True","False"],1,"✗ الصح تزيد نسبة إناث لكل ذكر إذ يكفي سائل ذكر واحد لإناث كثيرة."],
+["True/False","Variation due to non-genetic sources will not be passed to progeny.",["True","False"],0,"✓ تعديلات بيئية لا تدخل المادة الوراثية الموروثة."],
+["True/False","Continuous light and 50% humidity for first 3 days broiler brooding.",["True","False"],1,"✗ الرطوبة الصحيحة 60–70% في أول 3 أيام."],
+["True/False","Grading up is successive matings of grade cattle to registered animals within same breed.",["True","False"],0,"✓ تدرج متكرر لذكور مسجلة داخل السلالة تعريفه."],
+["True/False","Broiler origin is male White Plymouth Rock × female double-breasted Cornish.",["True","False"],1,"✗ الترتيب معكوس: ذكر Cornish × أنثى White Plymouth Rock."],
+["True/False","Different parental genotypes may have different fertilities and contribute unequally to next generation.",["True","False"],0,"✓ تفاوت خصوبة الطرز أساس الانتخاب الطبيعي/الاصطناعي."],
+["True/False","Higher heritability means little genetic progress achieved.",["True","False"],1,"✗ العكس: وراثة أعلى تعني مكسبًا وراثيًا أكبر."],
+/* ===== 2025 Exam MCQ (Q1-100) ===== */
+["2025 Exam","Deviation of F1 from geometric mean of two parental groups indicates ___.",["Dominance and additive involved","Additive and non-additive involved","Dominance and epistasis involved","Overdominance and additive involved"],2,"✓ انحراف عن النموذج الضربي يوحي بسيادة وتفاعل بين جينات. ✗ إضافية خالصة تلتزم بالمتوسط وتفوق جيني وحده لا يكفي."],
+["2025 Exam","What happens in large random-mating population with no agencies influencing genetic properties?",["Gene and genotypic frequencies constant","Decrease","Increase","Increase then decrease"],0,"✓ بلا قوى مغيرة ترددات ثابتة (توازن HW). ✗ أي زيادة/نقص تتطلب عاملًا مؤثرًا."],
+["2025 Exam","What happens to maternal environment when there are litters of offspring?",["Limits subsequent genetic expression of growth traits","Improves subsequent genetic expression of growth traits","Limits subsequent expression of reproductive traits","Improves subsequent expression of fitness traits"],0,"✓ تزاحم بطن يحد من تعبير النمو لاحقًا. ✗ تحسين النمو/التكاثر/اللياقة عكس أثر التزاحم."],
+["2025 Exam","Which true when recessive trait such as cystic fibrosis is rare?",["Majority carriers are homozygous dominant","Majority carriers are normal","Majority carriers are homozygous recessive","Majority carriers are heterozygous"],3,"✓ نادر q صغير: الحاملون Aa (2pq) يفوقون aa (q²) بكثير. ✗ طبيعيون بلا معنى وAA لا تحمل الأليل المريض."],
+["2025 Exam","Why does genetic drift seem random?",["Cannot predict genetic frequencies after drift","Cannot predict zygotic frequencies after drift","Cannot predict allelic frequencies after drift","Cannot predict genotypic frequencies after drift"],2,"✓ عشوائية الانحراف في سحب الأليلات جيلًا بجيل. ✗ ترددات مشتقة تتبع الأليلات ولا تصف السبب."],
+["2025 Exam","Third variety of turkey, noticed as small white-feathered bird, is ___.",["Broad Breasted White","Broad Breasted Black","Broad Breasted Bronze","Beltsville White"],3,"✓ بلتسفيل الأبيض الصغير صنف ثالث مميز بالحجم. ✗ عريضة الصدر أنواع كبيرة أخرى."],
+["2025 Exam","Which about brooding in poults is true?",["Brooded at lower temperatures than chicks","Higher temperatures than chicks","Same temperatures as chicks","Higher humidity and temperature"],0,"✓ صغار الرومي تُحضن أبرد من الكتاكيت بالمفتاح. ✗ أعلى/نفس/أعلى رطوبة وحرارة مخالفة."],
+["2025 Exam","Which increases number of pairs of genes in homozygous state regardless of gene action?",["Ordinary inbreeding","Random mating","Outbreeding","Outcross"],0,"✓ داخلي عادي يرفع التماثل مهما كان نمط العمل. ✗ عشوائي وخارجي يرفعان التغاير."],
+["2025 Exam","Age at which juvenile ostrich hens and cocks should be reared separately is ___.",["From one year of age to sexual maturity","After sexual maturity","After breeding season","Not important to separate"],0,"✓ فصل من سنة حتى النضج الجنسي يمنع تزاوجًا مبكرًا/قتالًا. ✗ بعد النضج متأخر والفصل مهم."],
+["2025 Exam","True when Hardy-Weinberg conditions met is ___ attained in one generation of random mating.",["Equilibrium gene frequencies","Equilibrium zygotic frequencies","Equilibrium genetic variation","Equilibrium genetic relationship"],1,"✓ ترددات الطرز (zygotic) تتوازن فورًا في جيل، والجينية ثابتة أصلًا. ✗ تباين/قرابة لا تُبلغان بهذا المعنى."],
+["2025 Exam","When allelic frequencies of immigrants and natives differ, ___.",["Selection changes allelic frequencies in natives","Migration changes genetic array in natives","Migration changes zygotic frequencies in natives","Gene flow changes allelic frequencies in natives"],3,"✓ تدفق جيني يخلط الترددات فيتغير أليل الناتيف باتجاه المهاجر. ✗ اختيار وطرز ومصفوفة تسميات ناقصة/لا تسبب الخلط."],
+["2025 Exam","What happens to progress rate as number of traits in breeding program increases?",["Slower progress in any one trait","Faster progress in any one","Slower in all of them absolutely","Faster in all"],0,"✓ جهد موزع يبطئ تقدم كل صفة على حدة. ✗ أسرع عكس منطق التوزيع."],
+["2025 Exam","True about Hardy-Weinberg equilibrium:",["Explains why dominant alleles do not necessarily replace recessive ones","Applies only with gene flow","Assumes populations are small","Assumes individuals prefer certain genotypes"],0,"✓ الترددات تتوازن رغم السيادة فلا يحل مهيمن محل متنحٍ تلقائيًا. ✗ يشترط غياب تدفق وكبر حجم وعشوائية."],
+["2025 Exam","Quantitative genetics differs from Mendelian in that quantitative differences necessitate ___.",["Classification not distribution","Description not measurement","Distribution not measurement","Measurement not classification"],3,"✓ كمية تُقاس متوسطات/انحرافات لا توصف بفئات. ✗ بقية الخيارات تقلب الأدوات."],
+["2025 Exam","Members of a population must ___.",["Be able to interbreed with each other","Have same allele at at least one locus","Include all plants/animals in geographic area","All have same genotype"],0,"✓ قدرة التزاوج المتبادل شرط العضوية. ✗ أليل مشترك أو مكان أو طراز واحد لا تعريف."],
+["2025 Exam","True about mutations in population genetics:",["Mutation frequencies from homozygous recessive class alone","Except in HW, mutation significantly changes allelic frequencies","Mutation major force generating variability but by itself relatively insignificant in changing allelic frequencies","Mutation does not change gene frequencies, only genotypic"],2,"✓ تصحيح الورقة: تولّد جديدًا لكن معدلها بطيء فأثرها الترددي ضئيل. ✗ باقيها مبالغة أو نفي خاطئ."],
+["2025 Exam","True about mating of parents:",["Only one gene from pair at each locus goes to gamete","Pair of genes at each locus goes to gamete","Only one genotype from pair goes to gamete","Only one phenotype from pair goes to gamete"],0,"✓ انفصال مندلي: أليل واحد لكل مشيج. ✗ زوج كامل أو طراز أو نمط لا يُمرر كوحدة."],
+["2025 Exam","True about genetic drift:",["More likely in large than small population","May fix allele when alternative lost","Increases heterozygotes","Increases level of rare alleles"],1,"✓ تصحيح الورقة: صغيرة معرضة للتثبيت والفقد. ✗ كبيرة مقاومة وتنقص لا تزيد التغاير/النادر."],
+["2025 Exam","Type of non-random mating depending on phenotype is ___.",["Inbreeding and outbreeding","Assortative and disassortative mating","Outbreeding and assortative mating","Disassortative and inbreeding"],1,"✓ تشابه/اختلاف ظاهري أساس تجانسي/لاتجانسي. ✗ أزواج تقرن قرابة لا نمطًا وحده."],
+["2025 Exam","Environment affects genotype indirectly by ___.",["Alteration of gene frequency","Alteration of performance","Alteration of genotype correlation","Alteration of mating system"],0,"✓ بخلط/انتحاب يغير تردد الجينات في العشيرة. ✗ أداء وارتباط ونظام آثار مباشرة/أخرى."],
+["2025 Exam","Equation calculating genetic variation is ___.",["σ²EP + σ²ET","σ²A + σ²NA + σGE","σ²A + σ²D + σ²I","σ²A + σ²NA + σ²E + σGE"],2,"✓ وراثي = إضافي + سيادة + تفاعل. ✗ بيئة وتفاعل GE لا تُدخل في الوراثية الخالصة."],
+["2025 Exam","Term best describing inter-herd differences is ___.",["Environmental correlations","Phenotypic variations","Permanent environment effects","Temporary environment effects"],2,"✓ فروق قطيع ثابتة = أثر بيئة دائم. ✗ ارتباطات وظواهر عامة وعابرة لا تميز القطعان."],
+["2025 Exam","Two entirely separate pairs of genes interacting to produce phenotype is ___.",["Inter allelic interaction","Additive gene action","Non-additive gene action","Intra allelic interaction"],0,"✓ مفتاح الامتحان: تفاعل بين جينات متقابلة المواقع ينتج أثرًا مشتركًا. ✗ إضافية جمع وسيادة داخل موقع."],
+["2025 Exam","Mutation offering no advantage now but may benefit if environment changes is ___.",["Non-recurrent","Neutral","Harmful","Lethal"],1,"✓ محايدة حاليًا مرشحة مفيدة مستقبلًا. ✗ ضارة/قاتلة لا ميزة محتملة معروفة ولا تكرار."],
+["2025 Exam","Trait exemplified by efficiency of feed conversion is ___.",["Subjective","Simple","Qualitative","Quantitative"],3,"✓ كفاءة تحويل مقدار مستمر كمي. ✗ ذاتي/بسيط/نوعي لا يصف القياس المستمر."],
+["2025 Exam","Which changes genotypic frequencies but not allelic frequencies?",["Migration","Non-random mating","Random mating","Selection"],1,"✓ تزاوج غير عشوائي يعيد ترتيب الطرز دون تغيير نسخ الأليلات. ✗ هجرة وانتخاب يغيران الأليلات وعشوائي يعيد للتوازن."],
+["2025 Exam","Change in gene frequency due to one-direction recurrent mutation A1→A2 at rate μ is ___.",["μp0","−νq0","−μp0","νq0"],2,"✓ A1 يفقد μp0 فتغيره سالب. ✗ موجبات للطرف الخاطئ وبـ q للأليل الآخر."],
+["2025 Exam","Non-random mating tending to increase variation in population is ___.",["Outbreeding","Disassortative","Both (a) and (b)","Neither"],2,"✓ خارجي ولاتجانسي يزيدان التغاير والتباين. ✗ نفيهما يناقض أثرهما المعروف."],
+["2025 Exam","Which would NOT alter gene frequency in a population?",["Selection","Migration","Bottleneck effect","Panmixia"],3,"✓ عشوائية تزاوج توازن الطرز ولا تغير نسخ الأليلات. ✗ باقيها قوى مغيرة فعلًا."],
+["2025 Exam","Drift form when population established by small number of breeding individuals is ___.",["Bottleneck effect","Effective population size","Inbreeding effect","Founder effect"],3,"✓ مؤسسون قلائل = founder effect. ✗ عنق زجاجة تقلص لاحق كبير وناتج فعال مقياس لا حدث."],
+["2025 Exam","Term meaning any individual equally likely to mate with any other is ___.",["Non-random mating","Mating system","Panmixia","Chance"],2,"✓ تساوي فرص التزاوج panmixia. ✗ غير عشوائي عكسه ونظام/صدفة عامان."],
+["2025 Exam","Origin of turkey from which about eight varieties emerged is ___.",["The wild Bronze","The wild Breasted Black","The wild Breasted Bronze","Beltsville White"],0,"✓ برونزي بري أصل التنوعات الثمانية. ✗ أسود/بريستد أسماء مخترعة وبلتسفيل سلالة حديثة."],
+["2025 Exam","Largest variety of ostrich is ___.",["White Neck","Hybrid Blue","Red Neck","Blue Neck"],3,"✓ أزرق العنق أكبر الأنواع. ✗ أبيض/أحمر أصغر وهجين إنتاج لا حجم نوعي أقصى."],
+["2025 Exam","Used in estimation for traits not measurable well until after death is ___.",["Relationship","Crossbreeding","Grading up","Outbreeding"],0,"✓ قرابة/سجلات أقارب تقدر صفات الذبيحة بعد الذبح. ✗ أنظمة تزاوج لا أدوات تقدير."],
+["2025 Exam","Which usually improves traits related to physical fitness?",["Inbreeding","Linebreeding","Random mating","Outbreeding"],3,"✓ خارجي يرفع لياقة وهجينًا. ✗ داخلي وخطي يدهوران وعشوائي محايد."],
+["2025 Exam","Expected length of ostrich productive life under normal conditions is ___ years.",["30","25","20","15"],0,"✓ عمر إنتاجي 30 سنة بالمفتاح. ✗ أقصر لا تطابق طول العمر الاقتصادي."],
+["2025 Exam","Disease with no good treatment, prevented only by buying poults from hatchery testing breeder flock, is ___.",["Blackhead","Coccidiosis","Air sacculities","Navel ill"],2,"✓ التهاب أكياس هوائية يُمنع بالاختبار لا علاجًا فعالًا دايمًا. ✗ أخرى وقائية/علاجية مختلفة."],
+["2025 Exam","Inbreeding level (%) where Prof. Lush said stop look and listen is ___.",["10","6","16","4"],1,"✓ 6% حد التحذير عند لاش بالمفتاح. ✗ أرقام أخرى لا تطابق القاعدة المحفوظة."],
+["2025 Exam","Not widely exploited due to difficulty crossing species with different chromosome numbers is ___.",["Inbreeding","Hybrid vigor","Crossing species","Outbreeding"],2,"✓ تهجين أنواعي يعاقه اختلاف العدد الكروموسومي. ✗ باقي مصطلحات لا تتطلب عبر أنواع."],
+["2025 Exam","Which increases probability offspring possess same genes as ancestor bred to is ___.",["Outbreeding","Linebreeding","Grading up","Outcrossing"],1,"✓ خطي يكرر جينات سلف مميز. ✗ خارجي/تدرج/عابر تخفف هذا التركيز."],
+["2025 Exam","Suitable age for sexing an ostrich is ___.",["9 months","9 years","9 weeks","2 weeks"],0,"✓ تمييز جنس عند 9 أشهر. ✗ أسابيع مبكر جدًا وسنوات تسع متأخر."],
+["2025 Exam","Traits analyzed by making counts and ratios are ___.",["Objective","Qualitative","Quantitative","Polygenic"],1,"✓ نوعية فئات تعد وتحسب. ✗ موضوعية/كمية قياسات ومتعددة جينات لا عدًّا بسيطًا."],
+["2025 Exam","Sheep as prolific wool types exemplify ___.",["Karyotypes","Genotypes","Phenotypes","Biological types"],3,"✓ تصنيف بيولوجي بحسب نمط إنتاجي. ✗ مجموعات كروموسوم/جين/ظاهر لا تصف النمط."],
+["2025 Exam","Ne with 50 males and 50 females equals ___.",["100","50","8","4NmNf/(Nm+Nf)"],0,"✓ 4×50×50/100=100. ✗ 50 لطرف واحد و8/صيغة بلا حساب قيم."],
+["2025 Exam","Trait measured rather than observed with eye describes ___.",["Genotype","Performance","Appearance","Phenotype"],1,"✓ أداء رقمي مقاس لا مرئي وصفي. ✗ طراز خفي ومظهر مرئي وظاهر أوسع."],
+["2025 Exam","Traits concerned with population of all possible kinds of matings are ___.",["Quantitative","Simple","Qualitative","Subjective"],0,"✓ مفتاح الورقة يربط العشيرة الكمية بكل تزاوجاتها. ✗ بسيطة/نوعية/ذاتية تصنيفات فردية."],
+["2025 Exam","Mutation rate A→a μ=10⁻⁵ no reverse. Frequency of a at equilibrium is ___.",["0.0","0.5","10⁻⁵","1.0"],3,"✓ تصحيح الورقة: بلا عكس يتثبت a في q=1.0. ✗ صفر و0.5 ومعدل الطفرة نفسه ليست تردد توازن."],
+["2025 Exam","Trait whose phenotype gives good indication of genetic composition is ___.",["Qualitative","Quantitative","Biometrical","Measurable"],0,"✓ نوعية قليلة البيئة فالظاهر يدل على الجين. ✗ كمية/بيومترية/قابلة قياس تحجبها البيئة والجينات الكثيرة."],
+["2025 Exam","HW formula for frequency of heterozygotes/carriers among all individuals including homozygotes is ___.",["2q/(1+q)","2p/(1+q)","2p/(1+p)","2pq"],3,"✓ كل الأفراد Aa=2pq. ✗ المقسومة بــ(1+q) لحاملين بين غير المصابين فقط."],
+["2025 Exam","Movement of individuals out of a population is ___.",["Emigration","Migration","Gene flow","Immigration"],0,"✓ مغادرة للخارج emigration. ✗ migration عام وداخل عكسه وتدفق جيني حركة أليلات."],
+["2025 Exam","Unique mutation, A1 frequency p0, newly mutated A2 by v next generation frequency is ___.",["μp0","−μp0","−vp0","vp0"],3,"✓ تصحيح الورقة بالرمز v: جديد = vp0 موجب. ✗ μ رمز آخر وسالبات تعبر عن فقد المصدر."],
+["2025 Exam","Traits measured by scores, grades, proportions are ___.",["Objective","Complex","Subjective","Quantitative"],2,"✓ ذاتية تقديرية بدرجات. ✗ موضوعية/معقدة/كمية قياس عددي مباشر."],
+["2025 Exam","Factor predictable in magnitude but unpredictable in direction is ___.",["Selection","Mutation","Drift","Migration"],2,"✓ انحراف مقدار تغيره متوقع إحصائيًا واتجاهه صدفة. ✗ انتخاب وطفرة وهجرة اتجاهية مفهومة."],
+["2025 Exam","Superior herd/flock will not result from best environment unless what applied?",["Proper environment","Proper inheritance","Selection","Mating system"],1,"✓ وراثة سليمة شرط حتى مع بيئة مثالية. ✗ بيئة مكررة وانتخاب/تزاوج لا تغني غياب الوراثة."],
+["2025 Exam","Phenotype of birth weight trait equals ___.",["Environment effect","Genetic effect","G + E","NA + D + E"],2,"✓ نموذج أساسي ظاهر = جين + بيئة. ✗ مكون منفرد أو تجميع تباينات لا قيمة فردية."],
+["2025 Exam","Genotype performing better in one environment than another describes ___.",["Environmental variation","Interaction of G and E","Genetic variation","Genetic correlation"],1,"✓ تفاعل طراز×بيئة. ✗ تباينات وارتباط أحادي المصدر."],
+["2025 Exam","Unit of study for biometrical genetics is ___.",["Population","Individual","Cell","Animal"],0,"✓ بيومترية عشيرة/جماعة. ✗ فرد/خلية/حيوان مفرد لوحدات أخرى."],
+["2025 Exam","Process changing gene frequency predictably in amount and direction is ___.",["Artificial","Dispersive","Systematic","Disruptive"],2,"✓ عمليات منهجية كانتخاب/طفرة/هجرة. ✗ اصطناعي وصف أداة وتفكيكي نوع انتخاب ومشتت عشوائي."],
+["2025 Exam","Equation for t generations migration rate m with q0,qm known is ___.",["qt=(1-m)²(q0-qm)+qt","qt=(1-m)^t(q0-qm)+qm","qt=(1-m)^t(qm-q0)","qt=(1-m)³(qt-qm)"],1,"✓ تردد متبقٍ يتناقص بـ(1-m)^t حول مصدر المهاجر qm. ✗ أسس ثابتة/معكوسة أو دائري بلا qm."],
+["2025 Exam","Trait whose nature (many genes + environment) makes genotype hard determine is ___.",["Qualitative","Simple","Subjective","Quantitative"],3,"✓ كمية متعددة أسباب فتحجب الطراز. ✗ نوعية/بسيطة واضحة وذاتية مسألة قياس لا وراثة."],
+["2025 Exam","Gene action not stable/not regularly passed generation to generation is ___.",["Multiplicative","Non-additive","Phenotypic expression","Additive"],1,"✓ غير إضافية تعتمد تركيبة فتتفكك بالتناسل. ✗ إضافية ثابتة وضربي/تعبير ليسا تصنيف الاستقرار هنا."],
+["2025 Exam","Generations to change frequency 0.50 to 0.49 by gene mutation approx ___.",["10,000","1000","100,000","2000"],1,"✓ بمعدل ~10⁻⁵ التغير 0.01 يحتاج نحو 1000 جيل. ✗ أعداد أخرى بعيدة حسابيًا/زمنيًا."],
+["2025 Exam","Gametic array when maximum heterozygote frequency is 0.5 is ___.",["0.8 and 0.2","0.7 and 0.3","0.5 and 0.5","0.6 and 0.4"],2,"✓ 2pq=0.5 فقط عند p=q=0.5. ✗ غير متساوية تنتج هيتروزيجوت أقل."],
+["2025 Exam","Factor enabling comparisons across populations varying in size/sex composition (2025 key) is ___.",["Selection","Mutation","Migration","Chance"],3,"✓ مفتاح الورقة Chance كمقياس عشوائية قابل للمقارنة. ✗ قوى مغيرة لا توحد المقارنات، راجع ملاحظة Ne في التصحيحات."],
+["2025 Exam","Basic to all models describing genetic structure of natural populations is ___.",["Genotype frequency","Gene frequency","Zygotic frequency","Gene pool"],1,"✓ كل نموذج يبنى على تردد الجين. ✗ طرز/zygotic نتائج ومجموع أمهات لا أساس حسابي."],
+["2025 Exam","Mendelian population is group with relatively close degree of ___.",["Outbreeding","Superiority","Genetic relationship","Inferiority"],2,"✓ قرابة وراثية قريبة نسبيًا تعريفها. ✗ تزاوج وتفوق/دونية أحكام لا علاقة."],
+["2025 Exam","Science using population genetics principles to improve livestock production efficiency is ___.",["Animal production","Animal breeding","Genetic population","Genetics"],1,"✓ تربية حيوان تطبيق عملي للمبادئ. ✗ إنتاج عام وعلمي ووراثة عامة أو مصطلح عشيرة."],
+["2025 Exam","Genetics primarily concerned with processes within individuals and passage between individuals is ___.",["Transmission","Molecular","Population","Quantitative"],0,"✓ انتقالية بين الأفراد. ✗ جزيئية مادة وعشائرية تجمع وكمية متعددة جينات."],
+["2025 Exam","Equation √(pq/2Ne) in random drift measures ___.",["Standard error of allelic frequency","Variance of allelic frequency","Effective population size","Rate of inbreeding"],0,"✓ جذر تباين تردد = خطأ معياري. ✗ تباين بلا جذر وحجم فعال ومعدل داخلي مقاييس أخرى."],
+["2025 Exam","Likely only for simply-inherited or highly heritable polygenic traits is ___.",["Pleiotropy","Breeding purity","Prepotency","Dominance"],2,"✓ Prepotency قدرة تمرير نمط ثابت بقوة تحتاج بساطة/وراثة عالية. ✗ تعدد آثار وسيادة ظواهر جينية لا النتيجة."],
+["2025 Exam","Amount of parent superiority over contemporaries passed on average to offspring refers to ___.",["Genetic correlation","Environmental correlation","Heritability","Repeatability"],2,"✓ نسبة انتقال التفوق = وراثة. ✗ ارتباطان لعلاقة صفتين وتكرارية لسجلين."],
+["2025 Exam","Selection response as proportion of selection differential is ___.",["Repeatability","Heritability","Selection intensity","Correlation"],1,"✓ R/S = h² تعريف الوراثة الضيقة. ✗ تكرارية وشدتا وضغط وارتباط آخرون."],
+["2025 Exam","Heritability range where mating best animals should produce desirable offspring is ___.",["0-0.1","0.1-0.2","−1 to −2","0.3 or above"],3,"✓ ≥0.3 يضمن انتقال تفوق الأفضل. ✗ منخفضة/سالبة مستحيلة أو غير منتجة."],
+["2025 Exam","Proportion of total phenotypic variance attributable to permanent differences among individuals describes ___.",["Genetic correlation","Narrow sense heritability","Broad sense heritability","Repeatability"],3,"✓ ثبات الفرد عبر سجلات متكررة = repeatability. ✗ وراثتان للجيني وارتباط لصفتين."],
+["2025 Exam","Species looking for opportunity to die rather than live in bad conditions is ___.",["Turkey","Quail","Laying hen","Broilers"],0,"✓ رومي حساس ينهار في ظروف سيئة بالمفتاح. ✗ طيور أخرى أتحمل نسبيًا."],
+["2025 Exam","Individual more likely to transmit same genes to each offspring means ___.",["Heritability","Mating system","Breeding purity","Inbreeding"],2,"✓ نقاء/تماثل وراثي يضمن ثبات مشيجاته. ✗ وراثة انتقال صفة ونظام/داخلي لا يضمن التماثل وحده."],
+["2025 Exam","Synonym for crossing inbred lines is ___.",["Grading up","In-crossbreeding","Species crossing","Top crossing"],1,"✓ تهجين خطوط داخلية = in-crossbreeding. ✗ تدرج وعبر أنواع وتزاوج قمة أسماء لأنظمة أخرى."],
+["2025 Exam","Expected age (months) well-nourished ostrich hens begin laying is ___.",["24","15","12","9-10"],0,"✓ نضج ووضع عند 24 شهرًا بالمفتاح. ✗ أبكر جدا لنضج النعام."],
+["2025 Exam","Better egg layer variety of ostrich is ___.",["White Neck","Hybrid Blue","Red Neck","Blue Neck"],1,"✓ هجين أزرق منتج بيض متفوق. ✗ أنواع نقية أكبر/ألوان لا تخصص إنتاج البيض."],
+["2025 Exam","Distance between ostrich cock pens to prevent fighting is ___.",["6 to 8-foot-wide lane","16 to 18-foot lane","10 to 12-foot lane","100 to 200-foot lane"],0,"✓ ممر 6–8 قدم يمنع قتال الذكور بالمفتاح. ✗ أوسع إهدار والأخير مبالغ."],
+["2025 Exam","Which tends to pair deleterious recessive genes in population?",["Inbreeding","Crossing species","Grading up","Outcrossing"],0,"✓ داخلي يجمع متنحيات ضارة في طرز متماثلة. ✗ خارجي/تدرج/عبر أنواع تفككها."],
+["2025 Exam","Generations accepted for purebred status crossing registered sire is ___.",["Four generations","Five generations","Six generations","Seven generations"],0,"✓ أربع أجيال قاعدة الاعتراف بالمفتاح. ✗ أطوال أخرى مخالفة."],
+["2025 Exam","Inheritance of truly outstanding individuals concentrated in pedigree in ___.",["Ordinary inbreeding","Linebreeding","Grading up","Outcrossing"],1,"✓ خطي يركز جينات سلف مميز. ✗ عادي عشوائي وخارجي يخففان التركيز."],
+["2025 Exam","Which usually declines traits related to survivability?",["Inbreeding","Crisscross","Grading up","Outbreeding"],0,"✓ داخلي يظهر ضارًا متنحيًا فتنخفض الحيوية. ✗ تهجينات خارجية تحسنها."],
+["2025 Exam","Heritability level where trait mainly affected by additive gene action is ___.",["High","Low","Negative","Medium"],0,"✓ إضافية = وراثة عالية غالبًا (≥0.3). ✗ منخفضة لغير إضافية وسالبة مستحيلة."],
+["2025 Exam","Best stocking density of ostrich breeding pen is ___.",["5-6 acres/cock + 3-5 hens","1-3 acres/cock + his hen","11-13 acres/cock + 2-4 hens","1-3 acres/cock + his two to four hens"],3,"✓ فدان–3 و2–4 إناث للذكر توازن مساحة/إنتاج. ✗ قلة إناث أو مساحة مفرطة تخالف المفتاح."],
+["2025 Exam","Average ostrich incubation period (days) is ___.",["28","17","42","21"],2,"✓ تفريخ نعام 42 يومًا تقريبًا. ✗ 21 دجاج و17 سمان و28 بط أطوال طيور أخرى."],
+["2025 Exam","Traits with important maternal components are ___.",["Chest width","Stocking density","Dystocia and survivability","Maturity"],2,"✓ عسر ولادة وبقاء وليد يتأثران بالأم. ✗ عرض صدر وكثافة ونضج صفات/إدارة فردية."],
+["2025 Exam","Light hours/day breeding ostrich cocks first 3-4 weeks age is ___.",["24","14","10","16"],1,"✓ 14 ساعة إضاءة بالمفتاح. ✗ دائمة/10/16 خارج البروتوكول."],
+["2025 Exam","Extension of backcrossing alternating A and B continuously is ___.",["Crossing species","Crisscrossing","Breed complementation","Outbreeding"],1,"✓ تناوب سلالتين A×B ثم B×A = crisscross. ✗ أنواع/تكامل/خارجي عام لا وصف التناوب."],
+["2025 Exam","What determines genetic constitution of a population?",["Gene array","Gene pool","Genotype","Genotype frequency"],1,"✓ مجموع أليلات العشيرة يحدد تركيبها. ✗ ترتيب وطراز فرد وتردداته نواتج لا أصل."],
+["2025 Exam","Mastitis polygenic categorical phenotypes belongs to which traits?",["Quantitative","Subjective","Objective","Quasi-continuous"],3,"✓ متعدد جينات لكن سجل فئوي = شبه مستمر. ✗ كمي مستمر وذاتي/موضوعي أبعاد قياس لا قاعدة وراثية."],
+["2025 Exam","Factors affecting rate of gene frequency change under immigration expressed by ___.",["qt and qm-q0","qm and qt-q0","m and qm-q0","q1 and qm-q0"],2,"✓ سرعة = نسبة مهاجرين m × فرق ترددات qm−q0. ✗ حدود زمنية/مصدر وحده لا تعطي معدلًا."],
+["2025 Exam","Movement of alleles between local populations due to migration/interbreeding is ___.",["Gene frequency","Gene pool","Gene drift","Gene flow"],3,"✓ انتقال أليلات بين عشائر = تدفق جيني. ✗ تردد وpool حالة والانحراف صدفة داخل عشيرة."],
+["2025 Exam","Positively correlated traits pair is ___.",["Yearling body weight and fertility in sheep","Milk yield and fat percent","Fleece weight and milk production","Mortality and milk production"],0,"✓ وزن حولي وخصوبة غنم يتحركان معًا بالمفتاح. ✗ لبن/دهن والصوف/لبن عادة سالبة وبقاء/لبن لا علاقة موجبة."],
+["2025 Exam","Genes affecting one trait also affecting other means ___.",["Selection","Epistasis","Dominance","Pleiotropy"],3,"✓ أثر جين واحد في صفتين = pleiotropy. ✗ تفاعل مواقع/سيادة داخل موقع وانتخاب عملية."],
+["2025 Exam","Causes most allelic frequency changes when breeding individuals small is ___.",["Genetic correlation","Genetic variation","Genetic drift","Genetic array"],2,"✓ صغر عدد يضخم سحب صدفة الأليلات. ✗ ارتباط/تباين/مصفوفة حالات لا قوة تغير."],
+["2025 Exam","To progress, pay more attention to collateral/progeny performance in case of ___.",["High heritability","Weak heritability","Medium heritability","Low correlation"],1,"✓ ضعيفة: سجل الفرد ضعيف الدليل فنلجأ لأقاربه ونسله. ✗ عالية يكفي الفرد ومتوسطة بينهما وارتباط لا يحدد المصدر."],
+["2025 Exam","Proportion of total phenotypic variance attributable to additive genetic variance is ___.",["Genetic correlation","Narrow sense heritability","Broad sense heritability","Repeatability"],1,"✓ ضيقة = VA/VP تحديدًا. ✗ واسعة لكل وراثي وتكرارية وارتباط لصفتين."],
+["2025 Exam","Culling on first record may be ineffective in case of ___.",["Medium repeatability","Low heritability","High repeatability","Low repeatability"],3,"✓ تكرارية منخفضة: أول سجل لا يمثل الأداء الدائم. ✗ عالية موثوقة ومتوسطة/وراثة ليست معيار السجل الأول."],
+/* ===== Lecture True/False (Q91-120) ===== */
+["True/False","Best dairy animal is necessarily same in every production situation.",["True","False"],1,"✗ الأفضل يتغير بتغير هدف التربية وبيئة الإنتاج."],
+["True/False","A genetic population is a breeding group of individuals of same species.",["True","False"],0,"✓ أفراد نوع واحد قادرون على التزاوج المتبادل."],
+["True/False","Improvement of animal populations depends on improving future generations.",["True","False"],0,"✓ الانتخاب والتزاوج يغيران تركيب الأجيال القادمة."],
+["True/False","Gene pool consists only of dominant alleles in a population.",["True","False"],1,"✗ يشمل كل الأليلات سائدة ومتنحية."],
+["True/False","Weaning weight 100 kg is a phenotype, whereas weaning weight is a trait.",["True","False"],0,"✓ القيمة الملاحظة نمط ظاهري والصفة هي الخاصية نفسها."],
+["True/False","Higher phenotypic performance always proves higher genetic merit.",["True","False"],1,"✗ بيئة أفضل قد ترفع أداء وراثة أضعف ظاهريًا."],
+["True/False","At a locus with two alleles, p+q=1.",["True","False"],0,"✓ مجموع ترددات أليلي الموقع يساوي كل النسخ."],
+["True/False","Sampling variation in allele frequency greater in small than large populations.",["True","False"],0,"✓ آباء قلائل = انحراف أقوى."],
+["True/False","HW equilibrium requires strong natural selection and continuous migration.",["True","False"],1,"✗ النموذج يفترض غيابهما وغياب طفرة/انحراف مع عشوائية."],
+["True/False","Carrier frequency among all individuals equals q² under HW.",["True","False"],1,"✗ حاملون = 2pq heterozygotes وq² للمصابين المتنحين."],
+["True/False","Breeding for larger number of traits generally slows progress in each trait.",["True","False"],0,"✓ جهد الانتخاب يتوزع فتباطأ صفة منفردة."],
+["True/False","Objective traits can be measured in weight, length or percentage units.",["True","False"],0,"✓ قياسات عددية مباشرة."],
+["True/False","Both qualitative and quantitative traits always controlled by exactly one gene pair.",["True","False"],1,"✗ كمية بجينات كثيرة ونوعية بجين/قليل غالبًا."],
+["True/False","Qualitative traits usually exhibit sharply distinguished phenotypic categories.",["True","False"],0,"✓ فئات منفصلة واضحة مثل لون الفراء."],
+["True/False","Survival recorded alive/dead cannot be quasi-continuous trait.",["True","False"],1,"✗ رغم 0/1 هو معقد جينيًا وبيئيًا = شبه مستمر."],
+["True/False","Environment usually greater influence on quantitative than simple qualitative traits.",["True","False"],0,"✓ أداء كمي يعتمد بقوة على تغذية وإدارة."],
+["True/False","Quantitative traits typically analyzed only by counting categories and Mendelian ratios.",["True","False"],1,"✗ تُحلل بمتوسط وانحراف معياري ونسب مندلية للنوعية."],
+["True/False","In fleece model each A/B allele increases basic weight by 0.1 kg.",["True","False"],0,"✓ نموذج إضافي متساوٍ وبلا أثر بيئة."],
+["True/False","F2 mean fleece weight in example is 5.4 kg.",["True","False"],1,"✗ F2 متوسطها 5.2 كالF1 لا الأقصى 5.4."],
+["True/False","Equal F1/F2 mean does not mean equal phenotypic variation.",["True","False"],0,"✓ في المثال F2 مدى 5.0–5.4 رغم تساوى المتوسط."],
+["True/False","Without differences among animals, selection on traits would have little value.",["True","False"],0,"✓ بلا تباين لا تمييز ولا انتخاب فعال."],
+["True/False","Epistasis is interaction between alleles at same locus.",["True","False"],1,"✗ سيادة داخل موقع وepistasis بين مواقع مختلفة."],
+["True/False","Purely additive effects generally responsible for considerable hybrid vigor.",["True","False"],1,"✗ غير إضافية تسبب هجينًا وإضافية خالصة لا."],
+["True/False","Low-medium heritability + improvement after crossbreeding may indicate both additive and non-additive.",["True","False"],0,"✓ وزن فطام الأبقار مثال مختلط."],
+["True/False","Genetic variance consists only of dominance variance.",["True","False"],1,"✗ يشمل إضافية وسيادة وتفاعلية."],
+["True/False","Genes received from both parents contribute to offspring genotype.",["True","False"],0,"✓ أليل من كل أب في كل موقع جسمي عادي."],
+["True/False","Acquired changes like clipped hair alter inherited genotype of offspring.",["True","False"],1,"✗ بيئة تغير نمطًا لا طرازًا موروثًا."],
+["True/False","Different genotypes can respond differently to same environmental change.",["True","False"],0,"✓ هذا تفاعل G×E بالتعريف."],
+["True/False","Superior environment sufficient to produce superior genetic stock regardless inheritance.",["True","False"],1,"✗ تتطلب وراثة مفضلة وظروفًا مناسبة معًا."],
+["True/False","Maternal environment can influence offspring growth without changing its genotype.",["True","False"],0,"✓ رحم ورعاية ولبن تؤثر في النمو لا الجينات."],
+/* ===== Short Bank: Arabic summary (24 Q) + short Q&A PDF, unique items converted to MCQ ===== */
+["Short Bank","Best summary of Hardy-Weinberg assumptions is:",["Small population, non-random mating, selection","Large population, random mating, no mutation/migration/selection, equal viability","Gene flow with strong selection","Mutation balancing drift in small herds"],1,"✓ كبيرة وعشوائية بلا طفرة/هجرة/انتخاب وبقاء متساوٍ. ✗ صغر واختيار وتدفق ينتهكون الشروط."],
+["Short Bank","Importance of Hardy-Weinberg law is:",["To prove mutation fixes alleles fast","Baseline to detect evolution, estimate carriers, predict genotypes from alleles","To replace selection programs","To measure feed conversion"],1,"✓ نموذج صفري لكشف تغير وراثي وتقدير حاملين وتوقع طرز. ✗ طفرة سريعة واستبدال انتخاب وعلف خارج القانون."],
+["Short Bank","Equilibrium condition of HW is:",["p and q change every generation","ALLELE p,q and genotypes p²+2pq+q²=1 constant if assumptions hold","Dominant allele reaches 1.0","Heterozygotes disappear"],1,"✓ ثبات ترددات أليل وطراز عبر الأجيال. ✗ تغير/هيمنة تامة/اختفاء هيتروزيجوت تكسر التوازن."],
+["Short Bank","Applications/uses of HW law include:",["Genetic counseling, carrier screening, conservation genetics, breeding baseline","Only ostrich incubation","Only turkey diseases","Only feed formulation"],0,"✓ استشارات ومسح حاملي وحفظ وبداية تربية. ✗ تفريخ نعام وأمراض رومي وعلف تطبيقات إدارة لا HW."],
+["Short Bank","Three genetic diseases analyzed with HW (from summary) are:",["Blackhead, coccidiosis, navel ill","Cystic fibrosis, sickle-cell anemia, phenylketonuria (PKU)","Mastitis, dystocia, prolapse","Newcastle, sinusitis, mycoplasmosis"],1,"✓ أليلات متنحية تٌقدّر تردداتها بـ q². ✗ أمراض طيور/ولادة/عدوى ليست أمثلة HW الكلاسيكية هنا."],
+["Short Bank","Four major types/branches of genetics are:",["Transmission, molecular, population, quantitative","Cytology, anatomy, physiology, nutrition","Inbreeding, outbreeding, grading up, crossing","Selection, drift, migration, mutation"],0,"✓ أربعة فروع أكاديمية. ✗ أنظمة تزاوج وقوى تغير وإدارات أخرى."],
+["Short Bank","Biological type examples given are:",["Bos taurus, Gallus gallus, Ovis aries, Meleagris gallopavo","Only one breed of cattle","Any animals in one geographic area","Animals with identical DNA"],0,"✓ أبقار ودجاج وغنم ورومي أنواع بيولوجية مميزة. ✗ سلالة واحدة/منطقة/تطابق DNA لا تعريف المجموعة."],
+["Short Bank","Agencies changing genetic properties of population are:",["Mutation, selection, migration, drift, non-random mating","Only feeding and housing","Only age and sex","Only breed name"],0,"✓ خمسة عوامل وراثية عشائرية. ✗ إدارة وعمر/جنس/اسم سلالة ليست عوامل جينية."],
+["Short Bank","Correct qualitative vs quantitative contrast is:",["Qualitative: one/few genes, little environment, discrete; Quantitative: polygenic, large environment, continuous","Qualitative polygenic continuous; Quantitative one gene discrete","Both one-gene discrete","Both many-gene continuous"],0,"✓ فروق تحكم وبيئة وتوزيع وأمثلة (لون/قرون مقابل وزن/لبن/بيض). ✗ عكس/تسوية التصنيفين غلط."],
+["Short Bank","Additive vs non-additive use in breeding is:",["Additive exploited by selection; non-additive by crossbreeding/heterosis","Both only by inbreeding","Non-additive by selection response stable","Additive only by heterosis"],0,"✓ إضافية تورث بثبات فانتخاب، وغير إضافية بهجين. ✗ عكس الاستخدامين أو حصرهما بداخلي."],
+["Short Bank","Two breeder decisions in mating systems are:",["(1) Which parents keep/cull (selection) (2) Which males mate which females","Only feed choice","Only housing choice","Only culling old animals"],0,"✓ اختيار آباء ثم تخصيص تزاوجات. ✗ علف وسكن وحذف عمر وحده لا يمثل نظام التزاوج."],
+["Short Bank","Knowledge of mating systems important because it:",["Controls heterozygosity, prevents inbreeding depression, maximizes gain","Eliminates genetic variation","Makes environment irrelevant","Prevents all selection"],0,"✓ تحكم تغاير ومنع تدهور داخلي وتعظيم مكسب. ✗ إلغاء تباين/بيئة/انتخاب عكس أهداف التربية."],
+["Short Bank","Knowing relationships helps to:",["Estimate inbreeding F, avoid close mating, improve EBV accuracy, plan conservation","Ignore pedigrees","Mate closest relatives always","Replace performance records"],0,"✓ حساب F وتجنب أقارب ضارين وEBV وحفظ. ✗ تجاهل نسب/تزاوج أقرب دائمًا/إلغاء سجلات أخطاء."],
+["Short Bank","Types of outbreeding listed are:",["Outcrossing, grading-up, crossbreeding, species hybridization","Inbreeding, linebreeding, assortative","Only grading-up","Only species crossing"],0,"✓ أربع درجات خروجية. ✗ داخلي/خطي/تجاني عكسها وحصر نوع واحد ناقص."],
+["Short Bank","Genetic effect of inbreeding is:",["Increases heterozygosity and vigor","Increases homozygosity, exposes deleterious recessives, causes depression","Changes allele frequencies directionally always","Creates new mutations"],1,"✓ تجميع متنحيات ضارة وخفض خصوبة/بقاء. ✗ رفع تغاير/طفرات لا أثر داخلي، وترددات قد لا تتغير اتجاهيًا."],
+["Short Bank","Consequences of outbreeding are:",["Always depression, never vigor","Increases heterozygosity/heterosis; excessive distance may cause outbreeding depression","Only increases homozygosity","No effect on variation"],1,"✓ هجين قوي مع تحذير تباعد مفرط بين الخطوط. ✗ دائمًا تدهور/تماثل/لا أثر خاطئة."],
+["Short Bank","Ways to start ostrich business include:",["Hatchery/chick rearing, grow-out meat/hide, breeding flock, integrated model","Only selling eggs","Only racing","Only feather shops"],0,"✓ نماذج إنتاج متعددة من تفريخ لتسمين لأمهات متكامل. ✗ بيض/سباق/ريش أنشطة جانبية لا خطة مشروع."],
+["Short Bank","Breeding flock management of ostrich requires:",["Balanced sex ratio (trios/colonies), spacious paddocks, high-protein/calcium feed, biosecurity","Crowded tiny pens, low calcium","Single birds isolated","No parasite control"],0,"✓ قطعان متوازنة ومراع واسعة وعلف أمهات وحماية. ✗ ازدحام/نقص كالسيوم/عزل/لا مكافحة تخالف الإدارة."],
+["Short Bank","Ostrich incubation requirements are approx:",["36.0-36.5°C, 20-30% RH monitored weight loss, turning, ~42 days","38°C, 80% RH, 21 days","35°C, 60% RH, 18 days","40°C, 10% RH, 28 days"],0,"✓ حرارة ورطوبة منخفضة وتقليب و42 يومًا. ✗ أرقام طيور أخرى/متطرفة."],
+["Short Bank","Turkey breeds listed include:",["Broad Breasted White/Bronze, Beltsville Small White, Bourbon Red, Narragansett","Blue Neck, Red Neck, White Neck","Hybrid Blue only","Cornish and Plymouth Rock"],0,"✓ سلالات رومي مسماة. ✗ أنواع نعام ولحم دجاج سلالات أخرى."],
+["Short Bank","Turkey diseases & cannibalism: correct pairing is:",["Newcastle/Mycoplasma/Blackhead/Coccidiosis/Sinusitis; cannibalism from crowding, bright light, heat, nutrition deficits","Only blackhead; cannibalism genetic always","Only coccidiosis; light irrelevant","No diseases listed"],0,"✓ أمراض مذكورة ومحفزات افتراس بيئية/غذائية تعالج بمساحة وإضاءة خافقة وتوازن علف. ✗ حصر/نفي المحفزات خطأ."],
+["Short Bank","Decision breeders make selecting best dairy animal/breed/species is to ___.",["Determine direction of genetic change","Change adult genotypes directly","Eliminate environment","Increase species number"],0,"✓ تحديد اتجاه التحسين الوراثي هو القرار المحوري. ✗ خيارات إعادة طرح أهداف خاطئة."],
+["Short Bank","Contemporary group is defined as ___.",["Group similar age, same sex and management","All animals ever on farm","Animals with same genotype","Unrelated species together"],0,"✓ معاصرة متجانسة عمر/جنس/إدارة للمقارنة العادلة. ✗ كل تاريخ/طراز واحد/أنواع مختلطة تكسر التعريف."],
+["Short Bank","Unit of study: transmission = individual; molecular = cell; population/quantitative/biometrical = ___.",["Population","Individual only","Cell","Species name"],0,"✓ جماعات وعشائر وحدة للكمية والبيومترية والعشائرية. ✗ فرد/خلية لوحدتي انتقال/جزيئية."],
+["Short Bank","Type genetics introducing concepts of genetic properties of population is ___.",["Population genetics","Transmission only","Molecular only","Cytology"],0,"✓ ترددات وتركيب عشيرة موضوعها. ✗ فردي/جزيئي/خلوي مجالات أخرى."],
+["Short Bank","Genetics studying heredity in group determined by one/few genes is ___.",["Population genetics","Quantitative genetics","Biometrical genetics","Molecular genetics"],0,"✓ عشائرية لصفات قليلة الجينات في جماعة. ✗ كمية/بيومترية لمتعددة والجزيئية للمادة."],
+["Short Bank","Observable traits examples include ___.",["Leg set, head shape, muscling","Only milk kg","Only allele frequencies","Only DNA sequence"],0,"✓ مظهر مرئي يوصف بالعين. ✗ مقاس رقمي وترددات وتسلسل ليست ملاحظة شكلية."],
+["Short Bank","Measurable/performance trait example is ___.",["Lactation yield","Coat color","Comb shape","Head shape"],0,"✓ إنتاج لبن يُقاس كميًا. ✗ لون/عرف/رأس أوصاف مرئية."],
+["Short Bank","Genotype fixed at conception barring mutation means it remains ___ life.",["Same for remainder of","Changing with feed","Identical to phenotype","Only maternal"],0,"✓ ثابت طوال العمر تقريبًا. ✗ علف/ظاهر/أم وحده لا يغير/يصنع الطراز."],
+["Short Bank","What is transmitted to progeny is ___.",["Gene (one allele per locus per gamete)","Acquired hair clipping","Temporary environment","Phenotypic value itself"],0,"✓ أليلات في مشيجات. ✗ مكتسبات وبيئة وقيم ظاهر لا تورث كوحدات."],
+["Short Bank","Chronic mastitis best described as ___.",["Permanent environmental effect","Temporary effect like dehorning","Additive gene action","Mutation"],0,"✓ حالة/أثر طويل يلازم الحيوان والقطيع. ✗ مؤقت قصير أو وراثي/طفرة لا تصنيف أثره البيئي المزمن."],
+["Short Bank","Dehorning cattle, docking sheep tail, clipping horse hair are examples of ___.",["Temporary environmental effects","Permanent genetic changes","New mutations","Selection responses"],0,"✓ إجراءات قصيرة لا تغير الجينات الموروثة. ✗ دائمة/طفرة/انتخاب ليست تعديلات جسدية عابرة."],
+["Short Bank","Reproductive problems in cows best described as (in short bank) ___.",["Permanent environmental effect","Temporary clipping effect","HW equilibrium","Panmixia"],0,"✓ مشاكل مزمنة/مستمرة أثر بيئي دائم في مثال المقرر. ✗ قص مؤقت وتوازن وعشوائية لا تصف الحالة."],
+["Short Bank","Most of ~75% non-heredity phenotypic variance is due to ___.",["Environment","Breed name","Alphabetical alleles","Hormone names"],0,"✓ بيئة تسود غير الوراثي في مثال المحاضرة. ✗ أسماء/حروف لا تباينًا فعليًا."],
+["Short Bank","Five sources of variation during gene transmission enumerated are ___.",["Recombination, gene interactions, mutation, chromosomal aberrations, chromosome number change","Feeding, housing, clipping, dehorning, docking","Only weather events","Only management changes"],0,"✓ مصادر وراثية تكوّن مشيج/طراز جديد. ✗ إجراءات مزرعة وطقس وإدارة لا آليات انتقال جيني."],
+["Short Bank","Permanent vs temporary environmental effects examples correctly paired are ___.",["Permanent: herd feeding/housing/chronic disease; Temporary: dehorning/docking/hair clipping","Permanent: clipping; Temporary: housing system","Both: mutation","Both: selection"],0,"✓ طول أثر يميز التصنيف. ✗ عكس أو وراثي آليات ليست بيئية."],
+["Short Bank","Environment has indirect effect on genotype by ___.",["Altering gene frequency via selection/migration","Directly rewriting DNA in every cell","Changing phenotype only","Eliminating alleles alphabetically"],0,"✓ عبر قوى عشيرة تغير الترددات. ✗ تعديل بيئي مباشر للجينات/فنط لا."],
+["Short Bank","Variability in breeding value within population under selection is called ___.",["Genetic variation","Temporary environment","Phenotypic identicality","No variation"],0,"✓ تباين قيم تربية قابل للانتخاب. ✗ بيئة عابرة/تطابق/انعدام تباين لا."],
+["Short Bank","Maternal environment true statement is ___.",["Affects offspring phenotype not genotype","Changes offspring DNA sequence","Is inherited as allele","Ends at fertilization"],0,"✓ رحم ولبن يعدلان نموًا لا جينات. ✗ تسلسل/أليل/انتهاء مبكر أخطاء زمنية ووراثية."],
+["Short Bank","Inbreeding depression considerable in traits with ___.",["Non-additive gene action","Pure additive action","No gene action","Only environmental action"],0,"✓ سيادة/تفاعل تفقد بالتماثل. ✗ إضافية ثابتة ولا جين/بيئة لا تنتج تدهورًا داخليًا وراثيًا."],
+["Short Bank","Narrow-sense heritability will be: high if ___, moderate if ___, low if ___.",["Additive; additive+non-additive; non-additive","Non-additive; additive; additive","Always high; always low; always moderate","Environmental; mutation; drift"],0,"✓ نسبة إضافية تحدد h² الضيقة. ✗ عكس/ثوابت/عمليات عشيرة لا."],
+["Short Bank","Gene action where F1=F2 mean in lecture model is ___.",["Additive gene action","Non-additive only","Temporary environment","Mutation only"],0,"✓ إضافية تحفظ المتوسط رغم ظهور تباين F2. ✗ غير إضافية تغير المتوسط وبيئة/طفرة لا نموذج."],
+["Short Bank","Improved by crossbreeding and declined by inbreeding traits are mainly ___.",["Non-additive gene action","Additive gene action","Temporary effects","No genetic action"],0,"✓ هجين يعالج سيادة ضارة وداخلي يعريها. ✗ إضافية لا هجين كبير ومؤقتات لا وراثة."],
+["Short Bank","Trait mainly additive with large sex differences and h≈0.3+ example focus is ___.",["Carcass quality/quantity","Fertility/liveability","Blood group","Coat color category"],0,"✓ ذبيحة إضافية عالية وراثة. ✗ خصوبة غير إضافية ودم/لون نوعية بسيطة."],
+];
+const DATA = { items: RAW.map((r,i)=>({id:"q"+i, src:r[0], q:r[1], opts:r[2], ans:r[3], exp:r[4]})) };
+const $ = s => document.querySelector(s);
+const ARK = ["أ","ب","ج","د"];
+let pool=[], idx=0, right=0, answered=0, mode="all";
+const byId = Object.fromEntries(DATA.items.map(x=>[x.id,x]));
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(m){ if(m!==undefined) mode=m;
+  const src=DATA.items.filter(x=>mode==="all"||x.src===mode);
+  pool=shuffle(src.map(x=>x.id)); idx=0; right=0; answered=0; renderQ(); }
+function renderQ(){ const box=$("#qbox");
+  if(idx>=pool.length) return renderEnd();
+  const q=byId[pool[idx]];
+  $("#qcount").textContent=`سؤال ${idx+1} من ${pool.length}`;
+  $("#score").textContent=`الدرجة ${right} من ${answered}`;
+  $("#prog").style.width=(idx/pool.length*100)+"%";
+  box.innerHTML=`<div class="bar"><span class="chip">${q.src}</span></div>
+    <div class="qtext">${q.q}</div><div id="opts"></div><div id="fb"></div>`;
+  const wrap=$("#opts");
+  q.opts.forEach((o,i)=>{ const b=document.createElement("button"); b.className="opt en";
+    b.innerHTML=`<span class="k">${ARK[i]}</span>${o}`; b.onclick=()=>answer(q,i,wrap); wrap.appendChild(b); }); }
+function answer(q,pick,wrap){ const btns=[...wrap.children];
+  btns.forEach((b,i)=>{ b.onclick=null; if(i===q.ans)b.classList.add("ok"); else if(i===pick)b.classList.add("bad"); else b.classList.add("dim"); });
+  answered++; const correct=pick===q.ans; if(correct)right++;
+  $("#score").textContent=`الدرجة ${right} من ${answered}`;
+  const fb=$("#fb"); fb.className="fb"+(correct?"":" bad");
+  fb.innerHTML=`<b>${correct?"إجابة صحيحة":"إجابة غلط"}</b>
+    ${correct?"":`<div class="trueans">الصح: ${q.opts[q.ans]}</div>`}
+    <div class="ar">${q.exp}</div>
+    <button class="btn" id="next">${idx+1<pool.length?"السؤال اللي بعده":"شوف النتيجة"}</button>`;
+  $("#next").onclick=()=>{idx++; renderQ(); window.scrollTo({top:0,behavior:"smooth"});}; }
+function renderEnd(){ $("#prog").style.width="100%"; $("#qcount").textContent="خلصت";
+  const pct=answered?Math.round(right/answered*100):0;
+  $("#qbox").innerHTML=`<div class="end"><div class="big">${right} من ${answered}</div><div class="pct">${pct}% صح</div>
+    <p style="color:var(--muted)">${pct>=90?"ممتاز، كده جاهز للامتحان.":pct>=75?"كويس، راجع الأسئلة اللي غلطت فيها.":"راجع الملخص تاني وجرب مرة كمان."}</p>
+    <button class="btn" id="again">جرب تاني بترتيب عشوائي</button></div>`;
+  $("#again").onclick=()=>start(mode); }
+document.querySelectorAll("#filters [data-src]").forEach(b=>b.onclick=()=>start(b.dataset.src));
+$("#restart").onclick=()=>start(mode);
+
+/* numbers & notes filled below (placeholders replaced by script data) */
+const NUMBERS = [
+ {group:"Hardy-Weinberg", rows:[["Equation","p² + 2pq + q² = 1"],["p + q","1"],["Heterozygote (Aa)","2pq"],["Max Aa","0.50 at p=q=0.5"],["Aa most numerous","allele freq. between 0.33 and 0.66"],["Carrier among unaffected","2q / (1+q)"]]},
+ {group:"Mutation & migration", rows:[["One-way mutation Δp (A1→A2, rate μ)","−μp0"],["Newly mutated freq. (symbol v)","vp0"],["Generations 0.50→0.49 by mutation","≈1000"],["q after t generations of migration","qt=(1−m)^t(q0−qm)+qm"],["Rate depends on","m and (qm − q0)"]]},
+ {group:"Effective population size (Ne)", rows:[["Ne (50 males, 50 females)","100"],["General formula","4NmNf/(Nm+Nf)"],["Drift SE of allele freq.","√(pq/2Ne)"]]},
+ {group:"Quail & broiler (exam key)", rows:[["Quail protein, first 6 weeks","≈25%"],["Quail incubation","18 days"],["Quail reproductive decline after","8 months"],["Broiler starter ration","22-25% crude protein, 12.65 MJ/kg"],["Broiler humidity, first 3 days","60-70%"],["Infrared lamp 250W","1 per 250 chicks"],["Brooding critical period (2022 key)","18 days"],["Feeder space to 18 days (corrected)","≈3 cm/bird"],["Quail egg storage","15 °C"],["Quail lighting for max eggs","14-18 h/day"]]},
+ {group:"Ostrich & turkey (exam key)", rows:[["Ostrich incubation","42 days"],["Productive life","30 years"],["Sexing age","9 months"],["Hens begin laying","24 months"],["Better egg layer variety","Hybrid Blue"],["Largest variety","Blue Neck"],["Sexes reared separately","from 1 year to sexual maturity"],["Breeding pen stocking","1-3 acres / cock + 2-4 hens"],["Lane between cock pens","6-8 ft wide"],["Day-old cock lighting (first 3-4 wks)","14 h/day"],["Turkey: poult brooding vs chicks","lower temperature"],["Third turkey variety (small white)","Beltsville White"],["Broiler origin","male Cornish × female White Plymouth Rock"]]}
+];
+$("#numbers").innerHTML = NUMBERS.map(t=>`<div class="card tbl"><h3>${t.group}</h3><table>${t.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table></div>`).join("");
+
+const NOTES = [
+ {kind:"fix",title:"2025 · Q16 mutations in population genetics",text:"الورقة الممسوحة معلّمة (b)، لكن الصح علميًا (c): الطفرة تولّد تباينًا جديدًا لكن تأثيرها وحدها على ترددات الأليلات بطيء جدًا."},
+ {kind:"fix",title:"2025 · Q18 genetic drift",text:"الورقة معلّمة (c)/(d) بـ X، لكن الصح (b): الانحراف قد يثبّت أليلًا بفقدان البديل في العشائر الصغيرة."},
+ {kind:"fix",title:"2025 · Q47 mutation equilibrium",text:"بلا طفرة عكسية، الأليل a يتجه للتثبيت q=1.0 (d) رغم أن الورقة أظهرت نقطة عند (a) 0.0."},
+ {kind:"fix",title:"2025 · Q51 newly mutated A2 frequency",text:"الرمز في السؤال v إذن التردد vp0 (d)، لا μp0 كما في ورقة المسح."},
+ {kind:"fix",title:"2025 · Q64 comparisons across populations",text:"في ورقة 2025 الإجابة المميزة Chance، بينما بنك الأسئلة القصيرة يذكر Effective population size. احفظ مفتاح امتحانك ولاحظ التعارض."},
+ {kind:"fix",title:"2022 True/False · common traps",text:"تشبيك تحت المدفأة = برد لا راحة، تشابه ظاهري = Assortative mating لا Inbreeding، مساحة العلف 3 سم لا 1.5 سم، فراخ اللاحم أصلها ذكر Cornish × أنثى White Plymouth Rock."},
+ {kind:"note",title:"Duplicates merged",text:"الأسئلة المكررة بنفس المضمون عبر الملفات الأربعة (مثل gene pool وP=G+E وcasein...) دُمجت مرة واحدة مع تغيير مصدرها أحيانًا، لتجنب تكرار مزعج أثناء المراجعة."},
+ {kind:"note",title:"2022 Q41 brooding period",text:"مفتاح 2022 يذكر 18 days للفترة الحرجة الأولى للتحضين. اتبع مفتاح امتحانك إن اختلف عن مرجعك."},
+ {kind:"info",title:"How to use explanations",text:"كل شرح يبدأ بالإجابة الصحيحة وسببها في جملة، ثم يوضح لماذا تنفي باقي الاختيارات (تعريف آخر، حساب مخالف، أو نقض شرط). اقرأ الشرح حتى عندما تجيب صح."}
+];
+const NTAG={fix:"تصحيح",note:"ملاحظة",info:"معلومة"};
+$("#notes").innerHTML = NOTES.map(n=>`<div class="card ncard ${n.kind}"><div class="ntag">${NTAG[n.kind]||"ملاحظة"}</div><div class="ntitle">${n.title}</div><div class="ntext">${n.text}</div></div>`).join("");
+
+function showTab(v){ document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.v===v));
+  document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id===v)); window.scrollTo({top:0}); }
+document.querySelectorAll("nav button").forEach(b=>{ b.onclick=()=>showTab(b.dataset.v); });
+if(location.hash){ const v=location.hash.slice(1); if(document.getElementById(v)) showTab(v); }
+window.addEventListener("load",()=>{ if(location.hash) setTimeout(()=>window.scrollTo(0,0),80); });
+
+start("all");
+</script>
+</body>
+</html>

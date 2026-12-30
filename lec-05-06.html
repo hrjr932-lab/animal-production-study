@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animal Production – File 3 | StudyFlow</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1e2530;
+    --border: #30363d;
+    --accent: #58a6ff;
+    --accent2: #3fb950;
+    --accent3: #f78166;
+    --accent4: #d2a8ff;
+    --accent5: #ffa657;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --warn: #f0883e;
+    --danger: #ff7b72;
+    --correct: #3fb950;
+    --wrong: #ff7b72;
+    --tag-bg: #1f3a5f;
+    --tag-text: #79c0ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', Tahoma, Arial, sans-serif; font-size: 16px; line-height: 1.7; }
+  
+  /* HEADER */
+  .header { background: linear-gradient(135deg, #0d1117 0%, #1a2332 50%, #0d1117 100%); border-bottom: 2px solid var(--accent); padding: 30px 20px; text-align: center; position: relative; overflow: hidden; }
+  .header::before { content:''; position:absolute; inset:0; background: radial-gradient(ellipse at 50% 0%, rgba(88,166,255,0.12) 0%, transparent 70%); pointer-events:none; }
+  .header h1 { font-size: clamp(1.4rem, 4vw, 2.2rem); color: var(--accent); font-weight: 800; letter-spacing: 1px; }
+  .header p { color: var(--muted); margin-top: 6px; font-size: 0.95rem; }
+  .parts-badge { display: inline-flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; justify-content: center; }
+  .parts-badge span { background: var(--tag-bg); color: var(--tag-text); border: 1px solid var(--accent); border-radius: 20px; padding: 4px 14px; font-size: 0.82rem; font-weight: 700; }
+
+  /* NAV */
+  .nav { display: flex; gap: 8px; padding: 16px 20px; overflow-x: auto; border-bottom: 1px solid var(--border); background: var(--surface); flex-wrap: wrap; }
+  .nav-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--muted); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; white-space: nowrap; transition: all .2s; }
+  .nav-btn:hover, .nav-btn.active { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 700; }
+
+  /* MAIN */
+  .main { max-width: 900px; margin: 0 auto; padding: 24px 16px 60px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* TOPIC CARD */
+  .topic-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 20px; overflow: hidden; }
+  .topic-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; cursor: pointer; user-select: none; transition: background .2s; }
+  .topic-header:hover { background: var(--surface2); }
+  .topic-header h2 { font-size: 1.1rem; color: var(--accent); display: flex; align-items: center; gap: 10px; }
+  .topic-header h2 .icon { font-size: 1.3rem; }
+  .toggle-icon { color: var(--muted); font-size: 1.2rem; transition: transform .3s; }
+  .topic-body { padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height .4s ease, padding .3s; }
+  .topic-body.open { max-height: 9999px; padding: 0 20px 24px; }
+
+  /* BLOCKS */
+  .block { margin-bottom: 22px; }
+  .block-label { font-size: 0.78rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .explain-box { background: var(--surface2); border-right: 4px solid var(--accent); border-radius: 8px; padding: 14px 16px; font-size: 0.97rem; line-height: 1.8; }
+  .warn-box { background: rgba(240,136,62,0.1); border: 1px solid var(--warn); border-radius: 8px; padding: 14px 16px; }
+  .warn-box .warn-title { color: var(--warn); font-weight: 800; margin-bottom: 6px; }
+  .memory-box { background: rgba(63,185,80,0.08); border: 1px solid var(--accent2); border-radius: 8px; padding: 14px 16px; }
+  .memory-box .mem-title { color: var(--accent2); font-weight: 800; margin-bottom: 6px; }
+  .exam-box { background: rgba(210,168,255,0.07); border: 1px solid var(--accent4); border-radius: 8px; padding: 14px 16px; }
+  .exam-box .exam-title { color: var(--accent4); font-weight: 800; margin-bottom: 8px; }
+
+  /* ENGLISH TERM */
+  .en { color: var(--accent); font-weight: 700; }
+  .en2 { color: var(--accent5); font-weight: 700; }
+  .en3 { color: var(--accent4); font-weight: 700; }
+  .highlight { color: var(--accent3); font-weight: 700; }
+
+  /* TABLE */
+  .comp-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.9rem; }
+  .comp-table th { background: var(--surface2); color: var(--accent); padding: 10px 12px; border: 1px solid var(--border); text-align: right; }
+  .comp-table td { padding: 9px 12px; border: 1px solid var(--border); vertical-align: top; }
+  .comp-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+
+  /* STEPS */
+  .steps { counter-reset: step; }
+  .step { display: flex; gap: 14px; margin-bottom: 14px; align-items: flex-start; }
+  .step-num { background: var(--accent); color: #000; font-weight: 900; min-width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; flex-shrink: 0; margin-top: 2px; }
+  .step-content { flex: 1; }
+  .step-title { color: var(--accent5); font-weight: 700; margin-bottom: 4px; }
+
+  /* CYCLE VISUAL */
+  .cycle-visual { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px; margin: 16px 0; }
+  .cycle-step { background: var(--surface2); border: 2px solid var(--border); border-radius: 10px; padding: 10px 14px; text-align: center; font-size: 0.82rem; min-width: 90px; }
+  .cycle-step .temp { color: var(--accent3); font-weight: 800; font-size: 1rem; }
+  .cycle-step .name { color: var(--text); margin-top: 2px; }
+  .cycle-step .time { color: var(--muted); font-size: 0.75rem; }
+  .cycle-arrow { color: var(--accent); font-size: 1.3rem; }
+  .cycle-step.special { border-color: var(--accent2); }
+  .cycle-step.special .temp { color: var(--accent2); }
+
+  /* DNA VISUAL */
+  .dna-box { background: var(--surface2); border-radius: 10px; padding: 16px; font-family: monospace; font-size: 0.9rem; overflow-x: auto; margin: 10px 0; }
+  .dna-box .strand1 { color: var(--accent); }
+  .dna-box .strand2 { color: var(--accent3); }
+  .dna-box .cut { color: var(--warn); font-weight: bold; }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+  /* NIGHT REVISION */
+  .night-section { background: linear-gradient(135deg, #0d2137, #0d1117); border: 2px solid var(--accent); border-radius: 16px; padding: 24px; margin-bottom: 30px; }
+  .night-title { color: var(--accent); font-size: 1.3rem; font-weight: 900; text-align: center; margin-bottom: 20px; }
+  .night-item { background: rgba(88,166,255,0.07); border-right: 3px solid var(--accent); border-radius: 6px; padding: 10px 14px; margin-bottom: 10px; font-size: 0.92rem; }
+  .night-item strong { color: var(--accent5); }
+
+  /* MCQ */
+  .mcq-container { }
+  .mcq-progress { background: var(--surface2); border-radius: 20px; height: 8px; margin-bottom: 20px; overflow: hidden; }
+  .mcq-progress-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .3s; border-radius: 20px; }
+  .mcq-stats { display: flex; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+  .stat-box { background: var(--surface2); border-radius: 10px; padding: 10px 16px; text-align: center; flex: 1; min-width: 80px; }
+  .stat-box .stat-num { font-size: 1.4rem; font-weight: 900; }
+  .stat-box .stat-label { font-size: 0.75rem; color: var(--muted); }
+  .stat-box.correct .stat-num { color: var(--correct); }
+  .stat-box.wrong .stat-num { color: var(--wrong); }
+  .stat-box.total .stat-num { color: var(--accent); }
+  
+  .question-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+  .question-num { font-size: 0.78rem; color: var(--muted); font-weight: 700; letter-spacing: 2px; margin-bottom: 8px; }
+  .question-text { font-size: 1rem; color: var(--text); margin-bottom: 16px; line-height: 1.6; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); padding: 12px 16px; border-radius: 10px; cursor: pointer; text-align: right; font-size: 0.9rem; transition: all .2s; display: flex; align-items: center; gap: 10px; }
+  .option-btn:hover:not(:disabled) { border-color: var(--accent); background: rgba(88,166,255,0.08); }
+  .option-btn .opt-letter { background: var(--border); color: var(--muted); width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; flex-shrink: 0; }
+  .option-btn.correct-ans { background: rgba(63,185,80,0.15); border-color: var(--correct); }
+  .option-btn.correct-ans .opt-letter { background: var(--correct); color: #000; }
+  .option-btn.wrong-ans { background: rgba(255,123,114,0.15); border-color: var(--wrong); }
+  .option-btn.wrong-ans .opt-letter { background: var(--wrong); color: #000; }
+  .option-btn:disabled { cursor: default; }
+  .feedback { margin-top: 14px; padding: 14px 16px; border-radius: 10px; font-size: 0.9rem; display: none; }
+  .feedback.show { display: block; }
+  .feedback.correct { background: rgba(63,185,80,0.1); border: 1px solid var(--correct); }
+  .feedback.wrong { background: rgba(255,123,114,0.1); border: 1px solid var(--wrong); }
+  .feedback-icon { font-size: 1.1rem; font-weight: 900; margin-bottom: 6px; }
+  .feedback.correct .feedback-icon { color: var(--correct); }
+  .feedback.wrong .feedback-icon { color: var(--wrong); }
+
+  .mcq-nav { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+  .mcq-nav button { background: var(--surface2); border: 1px solid var(--border); color: var(--text); padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 0.9rem; transition: all .2s; }
+  .mcq-nav button:hover { border-color: var(--accent); color: var(--accent); }
+  .mcq-nav button.primary { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 700; }
+
+  /* CONFUSE LIST */
+  .confuse-item { background: rgba(255,123,114,0.07); border: 1px solid rgba(255,123,114,0.3); border-radius: 8px; padding: 12px 16px; margin-bottom: 10px; }
+  .confuse-item .confuse-title { color: var(--danger); font-weight: 800; margin-bottom: 4px; }
+
+  /* RESPONSIVE */
+  @media(max-width:600px) {
+    .cycle-visual { flex-direction: column; align-items: center; }
+    .cycle-arrow { transform: rotate(90deg); }
+    .comp-table { font-size: 0.8rem; }
+  }
+
+  /* LIST STYLE */
+  .ar-list { padding-right: 20px; margin: 8px 0; }
+  .ar-list li { margin-bottom: 6px; line-height: 1.7; }
+
+  .tag { display: inline-block; background: var(--tag-bg); color: var(--tag-text); border-radius: 4px; padding: 1px 7px; font-size: 0.8rem; font-weight: 700; margin: 0 2px; }
+
+  .breadcrumb { color: var(--muted); font-size: 0.82rem; margin-bottom: 16px; }
+
+  footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 30px 20px; border-top: 1px solid var(--border); margin-top: 40px; }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  /* English runs inside Arabic text: keep them left-to-right and isolated */
+  .en, .en2, .en3 { direction: ltr; unicode-bidi: isolate; display: inline-block; text-align: left; }
+  .comp-table .en { display: inline; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🐄 Animal Production – File 3</h1>
+  <p>StudyFlow | شرح بالعربي مع كل المصطلحات العلمية بالإنجليزي</p>
+  <div class="parts-badge">
+    <span>Lecture 5 – Quantitative &amp; Qualitative Traits</span>
+    <span>Lecture 6 – Variation in Economic Traits</span>
+  </div>
+</div>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="showSection('lec5')">📘 المحاضرة الخامسة</button>
+  <button class="nav-btn" onclick="showSection('lec6')">📗 المحاضرة السادسة</button>
+  <button class="nav-btn" onclick="showSection('revision')">🔥 ليلة الامتحان</button>
+  <button class="nav-btn" onclick="showSection('mcq')">📝 100 MCQ</button>
+</nav>
+
+<div class="main">
+
+<div id="lec5" class="section active">
+  <div class="breadcrumb">File 3 → Lecture 5 → Quantitative &amp; Qualitative Traits Inheritance</div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🎯</span> المبدأ الأساسي: كتر الصفات بيبطّأ التقدم</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body open">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          أكبر صعوبة في تربية حيوانات المزرعة إن المربي بيحاول يحسّن حاجات كتير في نفس الوقت، وفي الآخر بيتفاجئ إن التقدم بطيء.
+          <br><br>
+          والقاعدة: <span class="highlight">كل ما عدد الصفات في برنامج التربية يزيد، كل ما معدل التقدم في أي صفة منهم يقل</span>. لأن الجهد والاختيار بيتوزعوا على صفات كتير.
+          <br><br>
+          والتحدي الحقيقي للمربي إنه <span class="highlight">يرتب الصفات بالأولوية</span>، ويخلي القائمة قصيرة، ويثبت على القرار ده.
+        </div>
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>صفات أكتر = تقدم أبطأ في كل صفة</strong> → عشان كده: أولويات + قائمة قصيرة + ثبات.
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🗂️</span> تصنيف الصفات: بسيطة/معقدة وموضوعية/ذاتية</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">التصنيف الأول: بسيطة ولا معقدة</div>
+        <div class="explain-box">
+          • <b>صفات بسيطة</b> (<span class="en">simple traits</span>): زي لون الشعر (<span class="en">coat color</span>).
+          <br>• <b>صفات معقدة</b> (<span class="en">complex traits</span>): زي النمو (<span class="en">growth</span>) والبقاء (<span class="en">survival</span>).
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">التصنيف التاني: موضوعية ولا ذاتية</div>
+        <table class="comp-table">
+          <tbody><tr><th>النوع</th><th>بيتقاس إزاي؟</th><th>أمثلة</th></tr>
+          <tr><td><b>Objective traits</b><br>(= Quantitative / polygenic)</td><td>بيتقاس بأرقام موجبة: وزن، طول، مساحة، نسبة مئوية</td><td>Milk yield – Birth weight – Weaning weight – Fleece weight – Fertility number</td></tr>
+          <tr><td><b>Subjective traits</b><br>(= Qualitative / Mendelian)</td><td>بيتقاس بالدرجات أو التقييم أو النسب (<span class="en">scores, grades, proportions</span>)</td><td>Conformation – Muscling – Structural soundness – Comb shape – Aggressiveness</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="explain-box">
+        والنقطة المهمة: <span class="highlight">الاتنين (الموضوعية والذاتية) بيستخدموا في تحسين حيوانات المزرعة</span>.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>Objective = رقم</strong> (وزن/نسبة) | <strong>Subjective = درجة/تقييم</strong> (شكل/عضلات/سلوك)
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🧩</span> تعقيد الصفات: ليه وراثة مندل مش كفاية؟</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          معظم الصفات الاقتصادية اللي المربي بيتعامل معاها <span class="highlight">مش بسيطة</span>، ووراثتها مش ممكن تتفسّر بتقنيات وراثة مندل.
+          <br><br>
+          المثال في السلايد: <span class="en">weaning weight in sheep</span> (وزن الفطام في الأغنام). الوزن ده مش صفة واحدة بجين واحد، ده نتيجة جينات كتير + بيئة.
+        </div>
+      </div>
+
+      <div class="explain-box">
+        الصفات البسيطة الوراثة بيتقال عليها <span class="en">Mendelian traits</span>، والأدق إنها تتسمى <span class="highlight">صفات نوعية</span> (<span class="en">qualitative traits</span>)، لأن الطُرز الظاهرة بتقع في فئات منفصلة بفرق واضح بينها. مثال: الفرق بين لون الشعر الأسود والأحمر في أبقار <span class="en">Angus</span>.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>Mendelian = Qualitative = فئات منفصلة</strong> | <strong>Economic = Quantitative = أرقام مستمرة</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🔵</span> الصفات النوعية (Qualitative) بالتفصيل</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الخصائص</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">جين واحد أو جينات قليلة</div>لها تأثير كبير على الصفة.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">صفات نوع (Characters of kind)</div>يعني بتفرّق بين أنواع، مش بتقيس درجات.</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">تباين غير مستمر</div><span class="en">Discontinuous variation</span> — فئات منفصلة بفرق واضح بين الطُرز.</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">البيئة دورها صغير</div>بتأثر بشكل محدود في الفئة الظاهرة.</div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-content"><div class="step-title">الطراز الظاهري بيعكس الطراز الجيني</div>فالصفة دي مؤشر جيد على الجينات.</div></div>
+          <div class="step"><div class="step-num">6</div><div class="step-content"><div class="step-title">بتتعامل مع الأفراد</div>وبتتحلل بالعدّ والنسب (<span class="en">counts &amp; ratio</span>).</div></div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">الأمثلة التسعة في السلايد</div>
+        <div class="explain-box">
+          1) لون الشعر (<span class="en">coat color</span>) — 2) وجود القرون (<span class="en">presence of horns</span>) — 3) فصيلة الدم (<span class="en">blood type</span>) — 4) الشكل العام (<span class="en">conformation</span>) — 5) العضلات (<span class="en">muscling</span>) — 6) سلامة التركيب (<span class="en">structural soundness</span>) — 7) شكل العرف (<span class="en">comb shape</span>) — 8) العدوانية (<span class="en">aggressiveness</span>) — 9) العيوب الوراثية زي <span class="en">spider syndrome</span> في الأغنام.
+        </div>
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>«جين قليل + فئات منفصلة + بيئة ضعيفة + phenotype = genotype»</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">📈</span> الصفات الكمية (Quantitative) بالتفصيل</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الخصائص</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">بيأثر عليها أزواج كتير من الجينات</div><span class="en">influenced by many pairs of genes</span> — وبتسمى <span class="en">polygenic traits</span>.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">صفات درجة (Measurement)</div><span class="en">Characters of degree</span> — بتتقاس بدرجة أو رقم.</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">تباين مستمر</div><span class="en">Continuous variation</span> — التعبير الظاهري بيعتمد بقوة على البيئة.</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">البيئة تأثيرها كبير</div>على التعبير عن معظم الصفات الكمية.</div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-content"><div class="step-title">بتتعامل مع المجتمع</div>والتحليل الإحصائي بيدّي تقديرات لمعاملات المجتمع زي <span class="en">mean</span> و<span class="en">standard deviation</span>.</div></div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">أمثلة الصفات الاقتصادية</div>
+        <div class="explain-box">
+          1) إنتاج اللبن وتركيبه — 2) وزن الميلاد — 3) وزن الفطام — 4) وزن الصوف (<span class="en">fleece weight</span>) — 5) كفاءة التحويل الغذائي — 6) مقاومة الأمراض — 7) زمن الجري لمسافة معينة.
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ خلي بالك</div>
+        الصفة الكمية اسمها كمان <b>polygenic</b> (جينات كتير) و<b>economic</b> (اقتصادية) و<b>objective</b> (موضوعية بتتقاس بأرقام). نفس الصفة بأربع أسماء.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>«جينات كتير + درجة + تباين مستمر + بيئة قوية + مجتمع»</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🔗</span> الصفات شبه المستمرة (Quasi-continuous)</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          فيه صفات بتتحسب <span class="highlight">كمية</span> (جينات كتير + بيئة بتأثر)، لكن الطُرز الظاهرة بتقع في <span class="highlight">فئات منفصلة</span>. النوع ده اسمه <span class="en">quasi-continuous traits</span>.
+          <br><br>
+          • مثال 1: البقاء لعمر معين (<span class="en">survival to a given age</span>): الملاحظة صفر لو الحيوان مات، و1 لو عاش.
+          <br>• مثال 2: حجم البطن (<span class="en">litter size</span>): مينفعش فيه كسور، العدد صحيح بس.
+          <br><br>
+          وفي الحالتين، الطراز الجيني بيشمل جينات في مواضع كتير، والبيئة بتأثر في الملاحظة.
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ الفخ</div>
+        Quasi-continuous = <b>بتتحسب كمية</b> لكن <b>شكلها فئات</b>. مش نوعية، ومش كمية بالمعنى الكامل. وفي السلايد مثال <b>dystocia</b> (عسر الولادة) كصفة polygenic بفئات.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>Quasi = كمية في الأصل + فئات في الشكل</strong> (survival / litter size / dystocia)
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">⚖️</span> جدول المقارنة الكامل: نوعية مقابل كمية</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="comp-table" style="overflow-x:auto">
+          <table class="comp-table" style="min-width:560px">
+            <tbody><tr><th>الوجه</th><th>Qualitative (نوعية)</th><th>Quantitative (كمية)</th></tr>
+            <tr><td>عدد الجينات</td><td>جين واحد أو قليلة (تأثير كبير)</td><td>أزواج كتير من الجينات</td></tr>
+            <tr><td>نوع الصفة</td><td>Character of kind</td><td>Character of degree (measurement)</td></tr>
+            <tr><td>التباين</td><td>غير مستمر، فئات منفصلة بفرق واضح</td><td>مستمر</td></tr>
+            <tr><td>دور البيئة</td><td>صغير نسبيًا</td><td>تأثير كبير</td></tr>
+            <tr><td>الطراز الظاهري والجيني</td><td>الظاهري بيعكس الجيني</td><td>الظاهري بيقول معلومات قليلة عن الجيني</td></tr>
+            <tr><td>مستوى التعامل</td><td>الأفراد (بالعدّ والنسب)</td><td>المجتمع (إحصاء: mean &amp; SD)</td></tr>
+            <tr><td>أسماء أخرى</td><td>Mendelian – simply inherited – subjective</td><td>Polygenic – economic – objective</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ فخ السؤال</div>
+        في الصفات الكمية، التغيرات البيئية (خصوصًا من قطيع لقطيع) بتغيّر الطراز الظاهري زي إنتاج اللبن. عشان كده <b>الظاهري مش مؤشر موثوق للجيني</b> في الكمية.
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🐑</span> مثال وزن الصوف: إزاي بتتحسب الوراثة الكمية؟</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          في الحقيقة وزن الصوف في الأغنام: أزواج جينات كتير ممكن تكون داخلة، وتأثيرها ممكن يكون <span class="en">additive</span> أو <span class="en">non-additive</span>، ومش كل جين بيساهم بالتساوي، والبيئة ليها دور كبير.
+          <br><br>
+          بس عشان التبسيط، السلايد استخدم <span class="highlight">زوجين بس من الجينات (Aa و Bb)</span>، وافترض إن كل جين بيساهم بالتساوي، وإن البيئة ملهاش تأثير.
+          <br><br>
+          الافتراضات: كل جين A أو B بيضيف <span class="en">0.1 kg</span> على القيمة الأساسية <span class="en">5.0 kg</span> للطراز <span class="en">aa bb</span>، والجينات a و b مش بتضيف حاجة. يعني <span class="en">aa bb</span> بيدي 5.0 كجم صوف.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">نتائج الـ F2</div>
+        <div class="comp-table" style="overflow-x:auto">
+          <table class="comp-table" style="min-width:520px">
+            <tbody><tr><th>العدد</th><th>Genotype</th><th>Fleece</th></tr>
+            <tr><td>4</td><td>AABB</td><td>5.0 + (4 × 0.1) = 5.4</td></tr>
+            <tr><td>8</td><td>AABb</td><td>5.0 + (3 × 0.1) = 5.3</td></tr>
+            <tr><td>4</td><td>AAbb</td><td>5.0 + (2 × 0.1) = 5.2</td></tr>
+            <tr><td>8</td><td>AaBB</td><td>5.0 + (3 × 0.1) = 5.3</td></tr>
+            <tr><td>16</td><td>AaBb</td><td>5.0 + (2 × 0.1) = 5.2</td></tr>
+            <tr><td>8</td><td>Aabb</td><td>5.0 + 0.1 = 5.1</td></tr>
+            <tr><td>4</td><td>aaBB</td><td>5.0 + (2 × 0.1) = 5.2</td></tr>
+            <tr><td>8</td><td>aaBb</td><td>5.0 + 0.1 = 5.1</td></tr>
+            <tr><td>4</td><td>aabb</td><td>5.0 + 0.0 = 5.0</td></tr>
+            <tr><th>64</th><th>Average</th><th>5.2</th></tr>
+          </tbody></table>
+        </div>
+      </div>
+
+      <div class="explain-box">
+        والتمرين ده بيوضح نقطتين مهمين:
+        <br>1) متوسط الـ F2 هو <span class="en">5.2 kg</span>، وهو نفس متوسط الـ F1.
+        <br>2) لكن في الـ F2 ظهر <span class="highlight">تباين كبير</span>: أوزان الصوف من <span class="en">5.0 kg</span> لحد <span class="en">5.4 kg</span>.
+        <br><br>
+        وده بالظبط معنى الصفة الكمية: المتوسط ثابت، لكن فيه مدى واسع من الاختلاف.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>القاعدة 5.0 + (عدد الجينات الكبيرة × 0.1)</strong> — والمتوسط 5.2، والمدى 5.0 → 5.4.
+      </div>
+    </div>
+  </div>
+
+</div><!-- end lec5 -->
+
+<div id="lec6" class="section">
+  <div class="breadcrumb">File 3 → Lecture 6 → Variation in Economic Traits</div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🧮</span> P = G + E + GE: من فين بييجي الاختلاف؟</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          ليه حيوانين في نفس المزرعة بيختلفوا في الإنتاج؟ الإجابة: التباين الظاهري الكلي (<span class="en">total phenotypic variation</span>) جاي من تلات حاجات:
+          <br>• <span class="highlight">الوراثة</span> (<span class="en">Heredity / Genetics</span>).
+          <br>• <span class="highlight">البيئة</span> (<span class="en">Environment</span>).
+          <br>• <span class="highlight">التفاعل بينهم</span> (<span class="en">the interaction of both</span>).
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">المعادلة</div>
+        <div class="explain-box">
+          <span class="highlight">P = G + E + GE</span>
+          <br><br>
+          Phenotypic variation = Genetic variation + Environment variation + Interaction &amp; association of G &amp; E
+          <br><br>
+          وبالتباين (variance): <span class="highlight">σ²P = σ²G + σ²E + σ²GE</span>
+        </div>
+      </div>
+
+      <div class="explain-box">
+        مثال يوضح الفكرة من السلايد: الطالب الدحيح جيناته كويسة، لكن لو الظروف اللي بيذاكر فيها وحشة، النتيجة مش هتعكس جيناته. والبيئة لوحدها من غير جينات كويسة مش هتعمل معجزة. والاتنين مع بعض + تفاعلهم هو اللي بيحدد النتيجة.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>P = G + E + GE</strong> — و«الظاهري = جينات + بيئة + تفاعلهم».
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">📊</span> مكونات التباين: 25% و 75%</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">التقسيم</div>
+        <div class="explain-box">
+          التباين الوراثي والبيئي بينقسموا كمان:
+          <br><br>
+          • <b>Genetic variation (σ²G):</b> <span class="en">Additive genetic effects (σ²A)</span> + <span class="en">Non-additive genetic effects (σ²NA)</span>، والغير إضافي بينقسم لـ <span class="en">Dominance effects (σ²D)</span> و<span class="en">Epistatic effects (σ²I)</span>.
+          <br><br>
+          • <b>Environmental variation (σ²E):</b> <span class="en">Permanent environmental effects (σ²EP)</span> + <span class="en">Temporary environmental effects (σ²ET)</span>.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">النسب</div>
+        <div class="explain-box">
+          • التباين الوراثي = <span class="highlight">25%</span> من التباين الظاهري.
+          <br>• التباين البيئي + التغاير بين الوراثة والبيئة = <span class="highlight">حوالي 75%</span>.
+          <br><br>
+          والأبحاث قالت إن <span class="en">covariance</span> بين الوراثة والبيئة عادةً صغير جدًا وقليل الأهمية في تربية الأبقار. يعني معظم الـ75% دي فعليًا راجعة لتأثيرات <span class="highlight">البيئة</span>.
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ الرقم اللي بيتسأل</div>
+        <b>25% وراثي</b> و<b>75% بيئة (+ تغاير)</b>. ولو السؤال سأل: «معظم الـ75% دي راجعة لإيه؟» الإجابة: البيئة، لأن التغاير صغير.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>25 / 75</strong> — والوراثي جوّاه: Additive + Dominance + Epistatic. والبيئي: Permanent + Temporary.
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🧬</span> التباين الوراثي (Genetic Variation)</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          • الطراز الجيني للفرد <span class="highlight">ثابت عند التخصيب</span>، وبيفضل زي ما هو طول حياته إلا لو حصلت طفرة.
+          <br>• تكوينه الوراثي بيتحدد بالجينات اللي بياخدها من الأب والأم.
+          <br>• والاختلاف في الطُرز الجينية نتيجة الفروق بين الجينات المزدوجة على نفس الموضع (<span class="en">locus</span>) من حيوان لحيوان.
+          <br>• ولما نزوّج اتنين متخالفين (Aa)، بيطلعوا تلات طُرز جينية: <span class="en">Aa</span> و<span class="en">AA</span> و<span class="en">aa</span> — وده بحد ذاته دليل على التباين الوراثي.
+        </div>
+      </div>
+
+      <div class="explain-box">
+        وعدد المواضع الجينية في أي نوع مش معروف بالظبط، لكن التقدير المتحفظ بيوصل لـ<span class="highlight">آلاف</span>، وده غالبًا أقل من الحقيقة. وفي الأبقار اتعرّف على أكثر من <span class="en">300 أليل</span> في موضع واحد، وأليلات متعددة اتسجلت في مواضع تانية كتير.
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ نقطة مهمة للامتحان</div>
+        <span class="highlight">الجينات هي اللي بتنتقل للنسل، مش الطُرز الجينية</span> — لأن جين واحد بس من كل زوج في كل موضع بيروح للجاميت (<span class="en">gamete</span>). وهدف المربي هو تقليل الطُرز الجينية غير المرغوبة.
+      </div>
+
+      <div class="block">
+        <div class="block-label">مصادر التباين الوراثي عند انتقال الجينات (5)</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content">إعادة تركيب الجينات (<span class="en">Recombination of genes</span>)</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content">تفاعلات الجينات (<span class="en">Gene interactions</span>)</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-content">الطفرة (<span class="en">Mutation</span>)</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-content">انحرافات الكروموسومات (<span class="en">Chromosome aberrations</span>)</div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-content">تغيّر عدد الكروموسومات (<span class="en">Chromosome number changes</span>)</div></div>
+        </div>
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>«Recombination – Interactions – Mutation – Aberrations – Number»</strong> = RIMAN
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🌾</span> التباين البيئي: دائم ومؤقت</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          البيئة (<span class="en">Environment</span>) بتشمل كل العوامل اللي الفرد بيقابلها من وقت التخصيب لحد موته: التغذية، الإمداد بالعناصر، الحرارة، الحوادث، وغيرها.
+        </div>
+        <table class="comp-table">
+          <tbody><tr><th>النوع</th><th>معناه</th><th>أمثلة</th></tr>
+          <tr><td><b>Permanent environmental effect</b> (دائم)</td><td>تأثيرات بتفضل مع الحيوان</td><td>الفروق بين القطعان: نظم تغذية مختلفة، إسكان، تجهيزات وطرق الحلب، رعاية العجلات والأبقار الجافة، والأمراض خصوصًا <span class="en">chronic mastitis</span> والمشاكل التناسلية</td></tr>
+          <tr><td><b>Temporary environmental effect</b> (مؤقت)</td><td>تأثيرات بتستمر فترة قصيرة وبتتغير بسرعة</td><td>ظروف مؤقتة بتتبدل من وقت للتاني</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="block">
+        <div class="block-label">أمثلة تثبت إن البيئة مش بتتورث</div>
+        <div class="explain-box">
+          • إزالة قرون الماشية لعدة أجيال ما منعتش ظهور القرون في نسل الآباء اللي عندهم قرون.
+          <br>• قطع ذيول الأغنام، وتقصير شعر الخيل، وقطع أذن الحيوانات (<span class="en">notching of ears</span>) — كل دي تغييرات ظاهرية مش بتنتقل للجيل اللي بعده.
+          <br><br>
+          والخلاصة: <span class="highlight">تأثيرات البيئة (دائمة أو مؤقتة) مش بتنتقل للأجيال الجاية ومش بتغيّر التكوين الوراثي للحيوان</span> بشكل مباشر.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">ليه التباين البيئي مهم؟ (4 أسباب)</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content">مش بيتنقل من الآباء للنسل (زي <span class="en">chronic mastitis</span>).</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content">بيطغى على التباين الوراثي (<span class="en">overshadow variations due to heredity</span>).</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-content">البيئة المناسبة ضرورية عشان الفرد يوصل لإمكانياته الوراثية (<span class="en">genetic potential</span>).</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-content">تحسينات سريعة ممكنة لو وفّرنا ظروف بيئية موحّدة وأفضل لحيوانات التربية والإنتاج التجاري.</div></div>
+        </div>
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>Permanent = قطيع/نظام/مرض مزمن</strong> | <strong>Temporary = فترة قصيرة متغيرة</strong> | والاتنين <b>مش بيتورثوا</b>.
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🔄</span> تفاعل الجين × البيئة (G × E)</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          التفاعل (<span class="en">G × E interaction</span>) معناه إن حيوانات بطراز جيني معين ممكن تنجح في بيئة وتفشل في بيئة تانية. يعني <span class="highlight">بيئة بتسمح بإظهار الصفة، وبيئة تانية لأ</span>.
+          <br><br>
+          واللبس بيحصل لما نخلط بين تأثير البيئة على <span class="en">phenotype</span> وتأثيرها على <span class="en">genotype</span>:
+          <br>• البيئة ليها تأثير <span class="highlight">مباشر على الطراز الظاهري</span> (تغذية، أمراض، إدارة) لكن <span class="highlight">مفيش تأثير مباشر على الطراز الجيني</span>.
+          <br>• الطراز الجيني بيتأثر بشكل <span class="highlight">غير مباشر</span> لو البيئة غيّرت تكرار الجينات، بمعنى إن فيه أنواع اتختارت كآباء وأنواع اتهملت.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">مثال السلايد الافتراضي</div>
+        <table class="comp-table">
+          <tbody><tr><th>السلالة</th><th>Temperate climate</th><th>Tropical climate</th></tr>
+          <tr><td>Hereford (B. taurus)</td><td>Good</td><td>Bad</td></tr>
+          <tr><td>Brahman (B. indicus)</td><td>Good</td><td>Good</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="explain-box">
+        الهيرفورد فشلت في المناطق الحارة (بسبب إجهاد الحرارة)، بينما البراهمان نجح في البيئتين. والخلاصة العملية من شغل كتير: <span class="highlight">الأفضل إنك تختار وتُربّي الحيوانات في البيئة اللي هي هتشتغل فيها</span>.
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ قاعدتان لازم تتحفظوا مع بعض</div>
+        • أفضل وراثة مش هتعمل قطيع ممتاز لو مفيش بيئة مناسبة تسمح للحيوان يوصل للحد اللي ورّثه.<br>
+        • وأفضل بيئة مش هتعمل قطيع ممتاز لو مفيش وراثة مناسبة في الحيوانات.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>Hereford: Good/Bad</strong> | <strong>Brahman: Good/Good</strong> → اختار في البيئة اللي هتشتغل فيها.
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <h2><span class="icon">🤱</span> البيئة الأمية (Maternal Environment)</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="block">
+        <div class="block-label">الفكرة الأساسية</div>
+        <div class="explain-box">
+          البيئة الأمية هي البيئة اللي الأم بتوفّرها للنسل من التخصيب لحد الميلاد، وبعدها لحد الفطام. وهي <span class="highlight">بتأثر على الطراز الظاهري للنسل، مش على طرازه الجيني</span>.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">مثال السلايد الكلاسيكي</div>
+        <div class="explain-box">
+          <span class="en">Large Shire Mare × Small Shetland Horse</span> (الأم فرس شاير كبيرة، والأب حصان شيتلاند صغير):
+          <br><br>
+          النسل الـF1 طلع <span class="highlight">أثقل 3 مرات عند الميلاد</span>، و<span class="highlight">أثقل 1.5 مرة عند أربع سنين</span>، مقارنةً بنسل <span class="en">Shire Stallion × Shetland Mare</span> (الأم صغيرة والأب كبير).
+          <br><br>
+          يعني نفس الجينات تقريبًا، لكن حجم الأم غيّر النتيجة. وده بيبين إن تحسّن الأداء في النسل ممكن يبان كأنه جينات أحسن، لكنه في الحقيقة <span class="highlight">بيئة أمية أحسن</span>.
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-title">⚠️ خلي بالك</div>
+        مشكلة البيئة الأمية مهمة جدًا لما يكون عندنا <b>بطن كبيرة</b> (litters): حجم البطن والتنافس جوه الرحم قبل الميلاد ممكن يحد من التعبير الجيني بعد كده لصفات النمو.
+      </div>
+
+      <div class="memory-box">
+        <div class="mem-title">🧠 طريقة الحفظ</div>
+        <strong>أم كبيرة × أب صغير = نسل أثقل</strong> (3× عند الميلاد، 1.5× عند 4 سنين) — والسبب بيئة أمية مش جينات.
+      </div>
+    </div>
+  </div>
+
+</div><!-- end lec6 -->
+
+<div id="revision" class="section">
+  <div class="night-section">
+    <div class="night-title">🔥 ليلة الامتحان في 10 دقايق</div>
+
+    <div class="night-item"><strong>مبدأ التربية:</strong> كل ما عدد الصفات في البرنامج يزيد → معدل التقدم في أي صفة يقل. والحل: أولويات + قائمة قصيرة + ثبات على القرار</div>
+    <div class="night-item"><strong>Simple traits:</strong> coat color | <strong>Complex traits:</strong> growth &amp; survival</div>
+    <div class="night-item"><strong>Objective (= Quantitative = polygenic):</strong> بتتقاس بأرقام — milk yield, birth weight, weaning weight, fleece weight, fertility number</div>
+    <div class="night-item"><strong>Subjective (= Qualitative = Mendelian):</strong> بتتقاس بدرجات/تقييم — conformation, muscling, structural soundness, comb shape, aggressiveness</div>
+    <div class="night-item"><strong>الاتنين</strong> (objective &amp; subjective) مستخدمين في تحسين حيوانات المزرعة</div>
+    <div class="night-item"><strong>Qualitative خصائص:</strong> جين/جينات قليلة – character of kind – تباين غير مستمر (فئات منفصلة) – البيئة دورها صغير – phenotype يعكس genotype – بتتعامل مع الأفراد (counts &amp; ratio)</div>
+    <div class="night-item"><strong>أمثلة Qualitative:</strong> coat color – horns – blood type – conformation – muscling – structural soundness – comb shape – aggressiveness – genetic defects (spider syndrome in sheep)</div>
+    <div class="night-item"><strong>Quantitative خصائص:</strong> جينات كتير – character of degree – تباين مستمر – البيئة تأثيرها كبير – بتتعامل مع المجتمع (mean &amp; SD)</div>
+    <div class="night-item"><strong>أمثلة Quantitative:</strong> milk yield &amp; composition – birth weight – weaning weight – fleece weight – feed conversion efficiency – disease resistance – time to run a distance</div>
+    <div class="night-item"><strong>Quasi-continuous:</strong> كمية في الأصل لكن فئات منفصلة — survival to a given age (0 أو 1) – litter size – dystocia</div>
+    <div class="night-item"><strong>Fleece weight:</strong> 5.0 kg أساس (aa bb) + 0.1 لكل جين كبير → المدى 5.0–5.4، والمتوسط في F2 = 5.2 (نفس متوسط F1) لكن التباين زاد</div>
+
+    <div class="divider"></div>
+
+    <div class="night-item"><strong>المعادلة:</strong> P = G + E + GE — وبالتباين σ²P = σ²G + σ²E + σ²GE</div>
+    <div class="night-item"><strong>النسب:</strong> التباين الوراثي = 25% | التباين البيئي + التغاير = حوالي 75%، والتغاير صغير جدًا فمعظمها بيئة</div>
+    <div class="night-item"><strong>σ²G تنقسم لـ:</strong> Additive (σ²A) + Non-additive (σ²NA) = Dominance (σ²D) + Epistatic (σ²I)</div>
+    <div class="night-item"><strong>σ²E تنقسم لـ:</strong> Permanent (σ²EP) + Temporary (σ²ET)</div>
+    <div class="night-item"><strong>Permanent:</strong> فروق بين القطعان — تغذية، إسكان، حلب، رعاية، chronic mastitis ومشاكل تناسلية</div>
+    <div class="night-item"><strong>البيئة مش بتتورث:</strong> إزالة القرون لعدة أجيال ما منعتش ظهورها — قطع الذيول — تقصير الشعر — notching of ears</div>
+    <div class="night-item"><strong>Genetic variation:</strong> الطراز الجيني ثابت عند التخصيب — الأبقار فيها أكثر من 300 أليل في موضع واحد — والجينات هي اللي بتنتقل مش الطُرز</div>
+    <div class="night-item"><strong>مصادر التباين الوراثي (5):</strong> Recombination – Gene interactions – Mutation – Chromosome aberrations – Chromosome number changes</div>
+    <div class="night-item"><strong>G × E:</strong> Hereford (Good/Bad) | Brahman (Good/Good) → اختار وربّي في البيئة اللي هتشتغل فيها</div>
+    <div class="night-item"><strong>Maternal environment:</strong> Shire Mare × Shetland = نسل أثقل 3× عند الميلاد و1.5× عند 4 سنين — تأثير على phenotype مش genotype</div>
+
+    <div class="divider"></div>
+
+    <div class="night-item"><strong>أرقام متتغيّرش:</strong> 25% / 75% – 300 أليل – 5.0 و 0.1 و 5.4 و 5.2 – 64 في جدول F2 – 3× و 1.5×</div>
+  </div>
+</div>
+
+<div id="mcq" class="section">
+  <div class="mcq-stats">
+    <div class="stat-box total"><div class="stat-num" id="totalCount">0</div><div class="stat-label">Answered</div></div>
+    <div class="stat-box correct"><div class="stat-num" id="correctCount">0</div><div class="stat-label">Correct</div></div>
+    <div class="stat-box wrong"><div class="stat-num" id="wrongCount">0</div><div class="stat-label">Wrong</div></div>
+  </div>
+  <div class="mcq-progress"><div class="mcq-progress-bar" id="progressBar" style="width:0%"></div></div>
+  <div id="mcq-container"></div>
+  <div class="mcq-nav">
+    <button onclick="prevQ()">← Previous</button>
+    <button onclick="nextQ()">Next →</button>
+    <button class="primary" onclick="resetMCQ()">🔄 Restart</button>
+  </div>
+</div>
+
+</div><!-- end .main -->
+
+<footer>
+  صُنع بـ ❤️ لطلاب الطب البيطري | StudyFlow
+</footer>
+
+<script>
+// ===================== NAVIGATION =====================
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+// ===================== TOGGLE =====================
+function toggle(header) {
+  const body = header.nextElementSibling;
+  const icon = header.querySelector('.toggle-icon');
+  body.classList.toggle('open');
+  icon.style.transform = body.classList.contains('open') ? 'rotate(180deg)' : '';
+}
+
+// ===================== MCQ DATA =====================
+const questions = [{"q": "As the number of traits included in a breeding programme increases, the rate of progress in any one of them:", "o": ["Becomes slower", "Becomes faster", "Stays the same", "Becomes zero"], "a": 0, "e": "The larger the number of traits, the slower the progress in any one of them."}, {"q": "The main challenge to the breeder is to:", "o": ["Decide a priority order for required characters, keep the list short and stick to the decision", "Include as many traits as possible", "Ignore all traits except one", "Change priorities every generation"], "a": 0, "e": "The slide states the challenge is priority order, a short list and commitment."}, {"q": "Which of the following is a simple trait?", "o": ["Coat colour", "Growth", "Survival", "Growth and survival"], "a": 0, "e": "Coat colour is given as an example of a simple trait."}, {"q": "Which of the following are complex traits?", "o": ["Growth and survival", "Coat colour", "Blood type", "Comb shape"], "a": 0, "e": "Growth and survival are given as complex traits."}, {"q": "Objective traits can be measured in positive terms such as:", "o": ["Weight, length, area and percentage", "Scores and grades", "Proportions only", "Discrete categories"], "a": 0, "e": "Objective traits are measured as weight, length, area, percentage."}, {"q": "Subjective traits can be measured by:", "o": ["Scores, grades and proportions", "Weight and length", "Percentage only", "Gene counts"], "a": 0, "e": "Subjective traits are measured by scores, grades and proportions."}, {"q": "Which of the following is an objective trait?", "o": ["Milk yield", "Muscling", "Conformation", "Aggressiveness"], "a": 0, "e": "Milk yield is measured in positive terms, so it is objective."}, {"q": "Comb shape is an example of:", "o": ["Qualitative traits", "Quantitative traits", "Objective traits", "Economic traits"], "a": 0, "e": "Comb shape is a qualitative (subjective) trait."}, {"q": "Weaning weight is an example of:", "o": ["An objective (quantitative) trait", "A subjective trait", "A qualitative trait", "A Mendelian trait"], "a": 0, "e": "Weaning weight is measured numerically, so it is objective/quantitative."}, {"q": "Fertility number is an example of:", "o": ["A quantitative and objective trait", "A qualitative trait", "A subjective trait", "A Mendelian trait"], "a": 0, "e": "Fertility number is measured as a number, so it is quantitative and objective."}, {"q": "Which of the following is a subjective trait?", "o": ["Conformation", "Fat percent", "Fleece weight", "Milk yield"], "a": 0, "e": "Conformation is assessed by scoring, so it is subjective."}, {"q": "Aggressiveness of an animal is considered:", "o": ["A qualitative trait", "An objective trait", "A quantitative trait", "An economic trait"], "a": 0, "e": "Aggressiveness is a behavioural qualitative trait."}, {"q": "All of the following are objective traits EXCEPT:", "o": ["Milk yield", "Birth weight", "Fertility number", "Comb shape"], "a": 3, "e": "Comb shape is subjective; the rest are measured numerically."}, {"q": "Both objective and subjective traits are:", "o": ["Used in farm animal improvement", "Ignored in breeding programmes", "Only used in laboratory animals", "Measured in kilograms"], "a": 0, "e": "The slide states both are used in farm animal improvement."}, {"q": "Most economic traits that breeders consider:", "o": ["Are not simple and cannot be explained by Mendelian techniques", "Are simple Mendelian traits", "Are controlled by one gene", "Are unaffected by environment"], "a": 0, "e": "Most economic traits are complex and not explained by Mendelian genetics."}, {"q": "Weaning weight in sheep is given in the lecture as an example of:", "o": ["A complex (quantitative) trait", "A simple trait", "A Mendelian trait", "A subjective trait"], "a": 0, "e": "Weaning weight is used as the example of a complex trait."}, {"q": "Traits that are most simply inherited are frequently referred to as:", "o": ["Mendelian traits", "Economic traits", "Biometrical traits", "Continuous traits"], "a": 0, "e": "Simply inherited traits are called Mendelian traits."}, {"q": "Qualitative traits are most accurately named so because:", "o": ["Their phenotypes fall into discrete categories with a sharp distinction between phenotypes", "They are measured in kilograms", "They are affected strongly by the environment", "They are controlled by many genes"], "a": 0, "e": "Discrete categories with sharp distinction are the defining feature."}, {"q": "The distinction between black and red coat colour in Angus cattle is an example of:", "o": ["Qualitative traits", "Quantitative traits", "Quasi-continuous traits", "Economic traits"], "a": 0, "e": "The slide uses this as an example of qualitative variation."}, {"q": "Quantitative traits are influenced by:", "o": ["Large numbers of genes and changes in the environment", "One gene only", "No genes", "Only the environment"], "a": 0, "e": "Quantitative traits are influenced by many genes and by the environment."}, {"q": "For quantitative traits, the animal's phenotype tells us:", "o": ["Very little about the genotype", "Everything about the genotype", "Nothing about the environment", "Only about mutation rate"], "a": 0, "e": "In quantitative traits the phenotype is a poor indicator of genotype."}, {"q": "Environmental changes, especially from one herd to another, can change the phenotype for:", "o": ["Milk yield", "Coat colour", "Presence of horns", "Blood type"], "a": 0, "e": "Milk yield is the example given for environmental influence."}, {"q": "Traits whose phenotypes fall into discrete categories but which are still considered quantitative are called:", "o": ["Quasi-continuous traits", "Qualitative traits", "Mendelian traits", "Subjective traits"], "a": 0, "e": "These are quasi-continuous traits."}, {"q": "Survival to a given age is recorded as:", "o": ["Zero if the animal died and 1 if it lived", "A continuous weight", "A score from 1 to 10", "A percentage of the herd"], "a": 0, "e": "The observation is 0 or 1 for survival."}, {"q": "Litter size is an example of a trait where:", "o": ["Fractional observations are not possible", "Continuous measurement is possible", "The environment has no effect", "One gene is responsible"], "a": 0, "e": "Litter size is a whole number; fractional observations are impossible."}, {"q": "For quasi-continuous traits, the genotype comprises:", "o": ["Genes at many loci and the environment can influence the observation", "One locus only", "No loci", "Only maternal genes"], "a": 0, "e": "Many loci plus environmental influence."}, {"q": "Qualitative traits are controlled by:", "o": ["One or a few genes with a major effect", "Many genes with small effects", "The environment only", "Maternal environment only"], "a": 0, "e": "One or a few genes have a major effect on qualitative traits."}, {"q": "Qualitative traits are described as characters of:", "o": ["Kind", "Degree", "Measurement", "Performance"], "a": 0, "e": "Qualitative traits are characters of kind."}, {"q": "The variation shown by qualitative traits is:", "o": ["Discontinuous, with discrete categories and a sharp distinction", "Continuous", "Random with no categories", "Entirely environmental"], "a": 0, "e": "Qualitative traits show discontinuous variation."}, {"q": "In qualitative traits, the environment plays:", "o": ["A relatively minor role in influencing the phenotypic category", "A major role", "The only role", "No role at all"], "a": 0, "e": "The environment has a relatively minor role."}, {"q": "In qualitative traits, the phenotype of the animal:", "o": ["Reflects its genotype", "Tells nothing about its genotype", "Is determined only by environment", "Is always intermediate"], "a": 0, "e": "The phenotype reflects the genotype in qualitative traits."}, {"q": "Qualitative traits are analysed by:", "o": ["Making counts and ratios", "Calculating means and standard deviations", "Measuring weights", "Estimating variance components"], "a": 0, "e": "Counts and ratios are used for qualitative traits."}, {"q": "Which of the following is NOT an example of a qualitative trait?", "o": ["Milk yield", "Presence of horns", "Blood type", "Comb shape"], "a": 0, "e": "Milk yield is a quantitative trait."}, {"q": "Spider syndrome in sheep is an example of:", "o": ["A genetic defect (qualitative trait)", "A quantitative trait", "An objective trait", "A quasi-continuous trait"], "a": 0, "e": "The slide lists it among qualitative examples as a genetic defect."}, {"q": "Quantitative traits are influenced by:", "o": ["Many pairs of genes", "One pair of genes only", "No genes", "Only the mother's genes"], "a": 0, "e": "Quantitative traits are influenced by many pairs of genes."}, {"q": "Quantitative traits are described as characters of:", "o": ["Degree (measurement)", "Kind", "Category", "Type"], "a": 0, "e": "Quantitative traits are characters of degree."}, {"q": "The variation shown by quantitative traits is:", "o": ["Continuous", "Discontinuous", "Categorical", "Absent"], "a": 0, "e": "Quantitative traits show continuous variation."}, {"q": "In quantitative traits, the environment:", "o": ["Has a great influence on the expression of most traits", "Has no influence", "Has a minor influence", "Only affects the genotype"], "a": 0, "e": "Environment greatly influences quantitative trait expression."}, {"q": "Quantitative traits are concerned with:", "o": ["The population", "The individual only", "The single mating only", "The cell only"], "a": 0, "e": "Quantitative traits are studied at population level."}, {"q": "Statistical analysis of quantitative traits gives estimates of:", "o": ["Population parameters such as the mean and standard deviation", "Counts and ratios", "Mendelian ratios", "Mutation rates"], "a": 0, "e": "Mean and standard deviation are population parameters."}, {"q": "Which of the following is a quantitative (economic) trait?", "o": ["Efficiency of feed conversion", "Comb shape", "Aggressiveness", "Presence of horns"], "a": 0, "e": "Feed conversion efficiency is listed among economic traits."}, {"q": "All of the following are quantitative traits EXCEPT:", "o": ["Coat colour", "Birth weight", "Weaning weight", "Disease resistance"], "a": 0, "e": "Coat colour is qualitative."}, {"q": "Qualitative traits are also known as:", "o": ["Simply inherited or Mendelian traits", "Polygenic traits", "Economic traits", "Biometrical traits"], "a": 0, "e": "Qualitative traits are simply inherited (Mendelian)."}, {"q": "Quantitative traits are also known as:", "o": ["Polygenic, economic, objective and continuous traits", "Mendelian traits", "Simply inherited traits", "Discrete traits"], "a": 0, "e": "All these names refer to quantitative traits."}, {"q": "A large amount of environmental variation will increase the overlap between genotype and phenotype for:", "o": ["Quantitative traits", "Qualitative traits", "Mendelian traits", "Subjective traits"], "a": 0, "e": "Environmental noise blurs the genotype-phenotype link in quantitative traits."}, {"q": "The phenotype gives a good indication of the genetic composition of an individual in:", "o": ["Qualitative traits", "Quantitative traits", "Biometrical traits", "Measurable traits"], "a": 0, "e": "Qualitative phenotypes reflect genotypes well."}, {"q": "Economic traits are influenced by:", "o": ["Several to many pairs of genes", "One pair of genes", "No genes", "Only mutation"], "a": 0, "e": "Economic traits are polygenic."}, {"q": "Which statement about qualitative traits is correct?", "o": ["They are controlled by one or few genes, show discontinuous variation and are little affected by environment", "They are controlled by many genes and strongly affected by environment", "They show continuous variation", "They are measured by scores of performance"], "a": 0, "e": "All three features describe qualitative traits."}, {"q": "Dystocia is a polygenic trait that exhibits categorical phenotypes; such traits are called:", "o": ["Quasi-continuous traits", "Qualitative traits", "Subjective traits", "Objective traits"], "a": 0, "e": "Categorical phenotypes with polygenic inheritance are quasi-continuous."}, {"q": "All of the following about quasi-continuous traits are true EXCEPT:", "o": ["They are considered qualitative traits", "They are considered quantitative traits", "Their phenotypes fall into discrete categories", "Litter size is a good example"], "a": 0, "e": "They are considered quantitative, not qualitative."}, {"q": "In the fleece weight example, the basic genotype aa bb produces:", "o": ["5.0 kg", "5.4 kg", "5.2 kg", "0.1 kg"], "a": 0, "e": "aa bb is the basic line producing 5.0 kg."}, {"q": "In the fleece weight example, each gene A or B adds:", "o": ["0.1 kg", "0.5 kg", "1.0 kg", "0.01 kg"], "a": 0, "e": "Each capital allele adds 0.1 kg to the basic value."}, {"q": "In the fleece weight example, the genotype AABB produces:", "o": ["5.4 kg", "5.0 kg", "5.2 kg", "5.3 kg"], "a": 0, "e": "5.0 + (4 x 0.1) = 5.4 kg."}, {"q": "In the fleece weight example, the average of the F2 is:", "o": ["5.2 kg", "5.0 kg", "5.4 kg", "5.1 kg"], "a": 0, "e": "The average of the F2 is 5.2 kg, the same as the F1 mean."}, {"q": "In the fleece weight example, the F2 fleece weights range from:", "o": ["5.0 kg to 5.4 kg", "5.0 kg to 5.2 kg", "5.2 kg to 5.4 kg", "4.0 kg to 6.0 kg"], "a": 0, "e": "The range in F2 is 5.0 to 5.4 kg."}, {"q": "The fleece weight exercise shows that in the F2:", "o": ["The mean is the same as the F1 but variation has greatly increased", "The mean is higher and variation is unchanged", "There is no variation", "All animals are identical"], "a": 0, "e": "The mean stays at 5.2 kg while the range widens."}, {"q": "In the simplified fleece weight model, the number of gene pairs assumed is:", "o": ["Two pairs (Aa and Bb)", "One pair", "Thirty pairs", "Five pairs"], "a": 0, "e": "Two pairs of alleles were assumed for simplicity."}, {"q": "In reality, fleece weight in sheep is:", "o": ["Influenced by many gene pairs whose action may be additive or non-additive, and by the environment", "Controlled by one gene with no environmental effect", "Controlled only by the environment", "Independent of genes"], "a": 0, "e": "The slide lists many gene pairs, unequal contributions and environmental influence."}, {"q": "In the F2 fleece weight table, the genotype with the highest number of animals is:", "o": ["AaBb (16)", "AABB (4)", "aabb (4)", "AABb (8)"], "a": 0, "e": "AaBb appears 16 times out of 64."}, {"q": "Total phenotypic variation in farm animals is due to:", "o": ["Heredity, environment and the interaction of both", "Heredity only", "Environment only", "Mutation only"], "a": 0, "e": "The three sources are heredity, environment and their interaction."}, {"q": "The basic equation for phenotypic variation is:", "o": ["P = G + E + GE", "P = G + E", "P = G x E", "P = G - E"], "a": 0, "e": "The slide gives P = G + E + GE."}, {"q": "Genetic variation can be divided into:", "o": ["Additive and non-additive genetic effects", "Permanent and temporary effects", "Dominance and environmental effects", "Interaction and association effects"], "a": 0, "e": "σ²G = σ²A + σ²NA."}, {"q": "Non-additive genetic effects include:", "o": ["Dominance and epistatic effects", "Additive and permanent effects", "Temporary and permanent effects", "Interaction and covariance"], "a": 0, "e": "Non-additive = dominance (σ²D) + epistatic (σ²I)."}, {"q": "Environmental variation is divided into:", "o": ["Permanent and temporary environmental effects", "Additive and dominance effects", "Epistatic and interaction effects", "Genetic and phenotypic effects"], "a": 0, "e": "σ²E = σ²EP + σ²ET."}, {"q": "Genetic variance represents approximately what proportion of phenotypic variance?", "o": ["25%", "75%", "50%", "10%"], "a": 0, "e": "Genetic variance is about 25% of phenotypic variance."}, {"q": "Environmental variance plus the covariance between heredity and environment represents about:", "o": ["75%", "25%", "50%", "95%"], "a": 0, "e": "Together they account for about 75% of phenotypic variance."}, {"q": "The covariance between heredity and environment in cattle breeding work is usually:", "o": ["Very small and of relatively little importance", "Very large and dominant", "Equal to genetic variance", "Impossible to estimate"], "a": 0, "e": "The covariance is usually small, so most of the 75% is environmental."}, {"q": "Most of the 75% of phenotypic variance is actually due to:", "o": ["The effects of environment", "Additive genetic effects", "Dominance effects", "Epistatic effects"], "a": 0, "e": "Since covariance is small, most of it is environmental."}, {"q": "The genotype of an individual is fixed:", "o": ["At conception and remains the same for the rest of its life, barring mutation", "At birth", "At weaning", "At maturity"], "a": 0, "e": "The genotype is fixed at conception unless a mutation occurs."}, {"q": "The genetic makeup of an individual is determined by:", "o": ["The genes it receives from both parents", "The environment after birth", "The feed it receives", "The herd it lives in"], "a": 0, "e": "Genes from both parents determine the genotype."}, {"q": "Variation in genotypes results from:", "o": ["Differences among the paired genes at the same locus from one animal to the next", "Differences in feeding", "Differences in housing", "Differences in age"], "a": 0, "e": "Genotypic variation comes from differences in paired genes at the same locus."}, {"q": "Mating two heterozygotes (Aa) produces:", "o": ["Three progeny genotypes: Aa, AA and aa", "Only Aa", "Only AA", "Only aa"], "a": 0, "e": "Aa x Aa gives AA, Aa and aa - a demonstration of genetic variation."}, {"q": "The number of gene loci in farm livestock species is:", "o": ["Not known exactly but estimated to run into thousands", "Exactly known for each species", "Less than one hundred", "Exactly 30"], "a": 0, "e": "The exact number is unknown but a conservative estimate runs into thousands."}, {"q": "More than how many alleles have been identified at one locus of cattle?", "o": ["300", "30", "3", "3000"], "a": 0, "e": "More than 300 alleles have been identified at one cattle locus."}, {"q": "Transmission of genetic variation from one generation to the next is important to the breeder because:", "o": ["His goal is the reduction of unfavourable genotypes", "He wants to increase mutation", "He wants to increase environmental variance", "He wants to fix all genotypes"], "a": 0, "e": "The breeder aims to reduce unfavourable genotypes."}, {"q": "Which of the following is a source of genetic variation during transmission of genes?", "o": ["Recombination of genes", "Permanent environmental effects", "Temporary environmental effects", "Maternal environment"], "a": 0, "e": "Recombination is one of the listed sources."}, {"q": "Which of the following is NOT a listed source of genetic variation during transmission?", "o": ["Feeding regime", "Gene interactions", "Mutation", "Chromosome aberrations"], "a": 0, "e": "Feeding is environmental, not a source of genetic variation."}, {"q": "The five sources of genetic variation during transmission include chromosome aberrations and:", "o": ["Chromosome number changes", "Herd differences", "Milking facilities", "Chronic mastitis"], "a": 0, "e": "The fifth source is chromosome number changes."}, {"q": "Environment includes:", "o": ["All factors the individual encounters from conception until death", "Only the feed", "Only the climate", "Only disease"], "a": 0, "e": "Environment covers all factors from conception to death."}, {"q": "Permanent environmental effects are typified by:", "o": ["Inter-herd differences such as feeding regimes, housing and milking facilities", "Daily temperature changes", "Short-term handling", "Random noise"], "a": 0, "e": "Permanent effects include inter-herd differences."}, {"q": "Chronic mastitis and reproductive problems are examples of:", "o": ["Permanent environmental effects", "Temporary environmental effects", "Genetic effects", "Additive genetic effects"], "a": 0, "e": "The slide lists them among permanent environmental effects."}, {"q": "Temporary environmental effects:", "o": ["Last for relatively short periods and are subject to frequent change", "Last for the whole life", "Are inherited", "Are fixed at conception"], "a": 0, "e": "Temporary effects are short-lived and change frequently."}, {"q": "Removing horns of cattle for many generations has:", "o": ["Not prevented the development of horns on progeny of horned parents", "Permanently removed horns genetically", "Changed the genotype of the herd", "Increased mutation rate"], "a": 0, "e": "This example shows environmental effects do not change heredity."}, {"q": "Docking the tails of sheep and notching ears are examples showing that:", "o": ["Environmental effects do not transmit to future generations", "Such changes are inherited", "The genotype changes with management", "Mutation is common"], "a": 0, "e": "These environmental modifications are not transmitted."}, {"q": "Environmental effects (permanent or temporary):", "o": ["Do not transmit to future generations and do not directly alter the hereditary makeup", "Are transmitted to the next generation", "Directly change the genotype", "Increase genetic variance"], "a": 0, "e": "Environment affects the phenotype, not the transmitted genotype."}, {"q": "Phenotypic variations due to environment are important because they:", "o": ["Are not transmitted from parents to offspring", "Are always inherited", "Increase genetic gain directly", "Change allele frequencies"], "a": 0, "e": "Environmental variation is not transmitted to offspring."}, {"q": "Rapid improvements can be made by:", "o": ["Supplying uniform and superior environmental conditions to breeding animals and commercial production animals", "Changing the genotype directly", "Increasing mutation rate", "Ignoring the environment"], "a": 0, "e": "Uniform superior environment gives rapid improvement."}, {"q": "Genotype x environment interaction means:", "o": ["Animals of a certain genotype may perform better in one environment than in another", "The genotype changes with the environment", "The environment changes the genes", "Genotypes are identical across environments"], "a": 0, "e": "The same genotype can respond differently in different environments."}, {"q": "The environment can have a direct effect on:", "o": ["The phenotype (through nutrition, disease and management) but not on the genotype", "The genotype only", "Both genotype and phenotype equally", "Neither"], "a": 0, "e": "Environment directly affects phenotype only."}, {"q": "The genotype can be affected indirectly by the environment through:", "o": ["Alteration of gene frequency so that certain types are selected as parents", "Direct mutation of DNA", "Direct change of the phenotype", "Maternal behaviour"], "a": 0, "e": "Indirect effect occurs via changes in gene frequency through selection."}, {"q": "In the hypothetical example, Hereford cattle in a tropical climate performed:", "o": ["Badly, because of heat stress", "Well", "The same as in temperate climate", "Better than Brahman"], "a": 0, "e": "Hereford failed in the tropics due to heat stress."}, {"q": "Brahman cattle in the hypothetical example performed:", "o": ["Good in both temperate and tropical climates", "Good only in temperate", "Bad in both", "Good only in tropical"], "a": 0, "e": "Brahman grew well in both environments."}, {"q": "The practical conclusion from genotype-environment work is that:", "o": ["It is best to select and breed animals in the environments in which they have to perform", "Always select in the best environment available", "Environment does not matter", "Always select in temperate climates"], "a": 0, "e": "Selection should be done in the target environment."}, {"q": "The best possible inheritance:", "o": ["Will not result in a superior herd unless the proper environment is also applied", "Always produces a superior herd", "Compensates for any environment", "Is independent of environment"], "a": 0, "e": "Genetic potential needs a proper environment to be expressed."}, {"q": "The best possible environment:", "o": ["Will not develop a superior herd unless the proper inheritance is also present", "Always produces a superior herd", "Replaces the need for good genes", "Changes the genotype"], "a": 0, "e": "Good environment cannot compensate for poor inheritance."}, {"q": "Improved performance in an offspring may appear to be due to a superior genotype but may actually be caused by:", "o": ["The maternal environment", "Mutation", "Recombination", "Chromosome aberration"], "a": 0, "e": "Maternal environment can mimic genetic superiority."}, {"q": "Maternal environment is defined as the environment a mother provides:", "o": ["From conception to birth and then up to weaning", "Only after weaning", "Only during gestation", "Only at birth"], "a": 0, "e": "It covers conception to birth and up to weaning."}, {"q": "The maternal environment affects:", "o": ["The offspring phenotype and not its genotype", "The offspring genotype only", "Both genotype and phenotype", "Neither"], "a": 0, "e": "It affects the phenotype, not the genotype."}, {"q": "In the classic example, the F1 offspring of a Large Shire mare and a Small Shetland stallion were:", "o": ["Three times heavier at birth and 1.5 times heavier at four years", "The same weight as the reciprocal cross", "Lighter at birth", "Identical at all ages"], "a": 0, "e": "These are the figures given in the slide."}, {"q": "The problem of maternal environment is especially important when:", "o": ["Litters of offspring are involved", "Only single births occur", "Animals are kept outdoors", "Animals are fed concentrates"], "a": 0, "e": "Litter size and competition in utero can limit later growth expression."}];
+
+// ===================== MCQ STATE =====================
+let current = 0;
+let answered = 0;
+let correct = 0;
+let wrong = 0;
+const answerState = {};
+
+function renderQuestion(index) {
+  const q = questions[index];
+  const state = answerState[index];
+  const container = document.getElementById('mcq-container');
+  
+  let optionsHTML = q.o.map((opt, i) => {
+    let cls = 'option-btn';
+    if (state !== undefined) {
+      if (i === q.a) cls += ' correct-ans';
+      else if (i === state && state !== q.a) cls += ' wrong-ans';
+    }
+    return `<button class="${cls}" onclick="checkAnswer(${index}, ${i})" ${state !== undefined ? 'disabled' : ''}><span class="opt-letter">${String.fromCharCode(65+i)}</span>${opt}</button>`;
+  }).join('');
+  
+  let feedbackHTML = '';
+  if (state !== undefined) {
+    const isCorrect = state === q.a;
+    feedbackHTML = `<div class="feedback ${isCorrect ? 'correct' : 'wrong'} show">
+      <div class="feedback-icon">${isCorrect ? '✅ Correct!' : '❌ Wrong!'}</div>
+      <div>${q.e}</div>
+    </div>`;
+  }
+  
+  container.innerHTML = `<div class="question-card">
+    <div class="question-num">QUESTION ${index+1} / ${questions.length}</div>
+    <div class="question-text">${q.q}</div>
+    <div class="options">${optionsHTML}</div>
+    ${feedbackHTML}
+  </div>`;
+  
+  // update progress
+  document.getElementById('progressBar').style.width = (answered / questions.length * 100) + '%';
+  document.getElementById('totalCount').textContent = answered;
+  document.getElementById('correctCount').textContent = correct;
+  document.getElementById('wrongCount').textContent = wrong;
+}
+
+function checkAnswer(qIndex, optIndex) {
+  if (answerState[qIndex] !== undefined) return;
+  answerState[qIndex] = optIndex;
+  answered++;
+  if (optIndex === questions[qIndex].a) correct++;
+  else wrong++;
+  renderQuestion(qIndex);
+}
+
+function nextQ() {
+  if (current < questions.length - 1) { current++; renderQuestion(current); }
+}
+function prevQ() {
+  if (current > 0) { current--; renderQuestion(current); }
+}
+function resetMCQ() {
+  current = 0; answered = 0; correct = 0; wrong = 0;
+  for (let k in answerState) delete answerState[k];
+  renderQuestion(0);
+}
+
+// Init MCQ
+document.getElementById('mcq').addEventListener('click', function(e) {
+  if (this.classList.contains('active') && !document.querySelector('#mcq-container .question-card')) {
+    renderQuestion(0);
+  }
+});
+
+// Also init when tab clicked
+document.querySelector('[onclick="showSection(\'mcq\')"]').addEventListener('click', function() {
+  setTimeout(() => { if (!document.querySelector('#mcq-container .question-card')) renderQuestion(0); }, 50);
+});
+
+renderQuestion(0);
+</script>
+
+
+</body></html>
